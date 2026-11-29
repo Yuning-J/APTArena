@@ -1,154 +1,153 @@
-# 策略性回应是否改变规则的选择 · 规格 v7
+# Does strategic response change which rule ranks first? Specification v7
 
-状态：v7.1，于计算前冻结，标签 `freeze/signal-feedback-spec-v7.1`。冻结时没有在登记的种子上计算过任何损失。各版本的改动见第 9 节。
+> English translation prepared after the freeze. The Chinese original is held in the private project archive.
+>
+> - **Freeze tag** `freeze/signal-feedback-spec-v7.1`
+> - **Frozen commit** `08f295671e3f309aea409ae894d2a70a4e25e421`
+> - **Original path** `docs/signal_feedback/RESPONSE_FLIP_SPEC.md`
+> - **SHA-256 of the original file bytes** `1aa421cdecac19dbd2693e6d9059955639e7b71f540c2aeee5e30c743c8132fb`
 
-本规格是一项独立的小检验。v4.3、v5.1、v6.1 的规格、结果与结论保持不变。本规格只使用新的合成实例，不使用真实数据，不使用任何语言模型推理。
+**Status.** Version v7.1 was frozen before computing any losses on the registered seeds. Section 9 records the revisions.
 
-## 1. 研究问题
+This is a separate small test on new synthetic instances, without empirical data or language-model inference. It preserves the protocols, results, and conclusions of v4.3, v5.1, and v6.1.
 
-> 在同一个开发成本下，让两条规则各自面对攻击方对它的回应，与让它们面对同一份回应，得到的"哪条规则损失更低"是否相反？
+## 1. Research question
 
-- **两种比较的含义**：
-  - 面对同一份回应，是模型内的回放对照。取模型在现状政策 θ_0 = 0.8 下生成的计划分布，以及其中每个计划自己触发的收录日历，用它们分别重算两条规则的损失。每个成本档有自己的现状计划分布。
-  - 各自面对回应，是模型预测两条规则分别被采纳时的损失。
-  - 两者都是模型内的量，不是对真实历史日志或真实部署结果的验证。
-- 所以问题也可以表述为：在模型内，按现状政策下的回放选出的规则，与按各自被采纳后的损失选出的规则，是否相同。
-- **来源**：v6.1 结果报告第 3 节的描述性观察。主设定的 252 个格子里有 22 格两种回应下的点估计异号，其中 11 格两个逐点区间都不含 0。那些格子没有登记为检验，这里只用来提名要检验的配置和成本档。
-- 检验不依赖插值得到的反转位置，只检验预先指定的三个成本档上的符号。
+> At the same development cost, does letting the attacker respond separately to each rule reverse the ranking obtained under a common response?
 
-## 2. 沿用的模型与估计量
+- In fixed-response replay, use the plan distribution generated under the model's status quo θ_0 = 0.8. Keep each plan's associated listing calendar and recalculate losses under each candidate rule. Each cost level has its own status-quo plan distribution.
+- In policy-specific evaluation, the model predicts each rule's loss when deployed and facing its own response.
+- Both estimands are model-based. The comparison asks whether replaying the status-quo record and evaluating deployment separately lead to the same choice of rule.
+- The candidates come from Section 3 of the v6.1 results report. Of the 252 main-setting cells, 22 had opposite point-estimate signs and 11 of those had both pointwise intervals excluding 0. These were descriptive observations used to nominate a configuration and cost levels for the new test.
+- The test uses signs at three prespecified costs without relying on interpolated crossing locations.
 
-模型、政策和估计量与 `POLICY_BOUNDARY_SPEC.md` 第 2、3 节相同：
+## 2. Inherited model and estimands
 
-- D 是证据优先（θ = 1）的损失减评分优先（θ = 0）的损失，两条规则各自面对攻击方对它的回应。
-- D_共同 是两条规则面对同一份计划分布时的损失差。这份分布是攻击方在同一成本档上对现状政策 θ_0 = 0.8 的回应，每个计划带着它自己触发的收录日历。
-- 正值表示评分优先的损失更低，负值表示证据优先的损失更低。
-- "现状损失"指现状政策面对攻击方对它的回应时的损失，是各项幅度的分母。
+Use the model, policies, and estimands in Sections 2 and 3 of `POLICY_BOUNDARY_SPEC.md`.
 
-新增一个量：
+- D is evidence-first loss (θ = 1) minus score-first loss (θ = 0), with each rule facing its own response.
+- D_common is the same loss difference when both rules face the attacker response to θ_0 = 0.8 at the same cost level. Each plan retains its own listing calendar.
+- Positive values favor score-first and negative values favor evidence-first.
+- Status-quo loss is the loss of the status quo facing its own response. It is the denominator for relative magnitudes.
 
-- **开发数**：一个计划在期限 T 内完成开发的漏洞个数。因每期数量上限而排不进期限的漏洞不计。
-- **开发数量之差** N_差：每个实例先在攻击方对证据优先的回应分布下、对评分优先的回应分布下分别求开发数的期望，N_差 是前者减后者。区间由各实例的差值做配对 bootstrap 得到。
+The development count of a plan is the number of vulnerabilities whose development completes within T. Count neither developments excluded by the per-period cap nor developments scheduled outside the horizon. For each instance, compute expected counts under the evidence-first and score-first responses. Define N_diff as the former minus the latter. Bootstrap the paired instance-level differences.
 
-## 3. 登记的配置
+## 3. Registered configuration
 
-| 项目 | 取值 |
+| Item | Value |
 | --- | --- |
-| 评分质量 q | 0.70 |
-| 每期开发数量上限 K | 无上限（记作 K = ∞） |
-| 采纳比例 α | 1 |
-| 攻击方理性 β | 4 |
-| 收录时延 L | 1 |
-| 低成本锚点 | k = −10（0.177 F_0） |
-| 中间成本档 | k = −3（0.595 F_0） |
-| 高成本锚点 | k = 0（F_0） |
+| Score quality q | 0.70 |
+| Per-period development cap K | Unlimited (K = ∞) |
+| Adoption share α | 1 |
+| Response sensitivity β | 4 |
+| Listing delay L | 1 |
+| Low-cost anchor | k = −10 (0.177 F_0) |
+| Intermediate cost | k = −3 (0.595 F_0) |
+| High-cost anchor | k = 0 (F_0) |
 
-- 成本档用整数 k 指定，F = F_0 · 2^(k/4)，F_0 = 2^(1/4)。
-- K = ∞ 取消的是每期开发数量的上限。开发成本、发布日期和有限的期限仍然存在。
-- 这个配置和三个成本档取自 v6.1 的数据（400 个实例）。在那批数据上，三个档位的 D 依次是 +86.7、+38.2、−73.9，D_共同 依次是 +39.1、−22.8、−48.3。
-- 在 v6.1 数据里两种回应下点估计异号的格子中，中间档这一格两侧的相对幅度最均衡：D 为现状损失的 4.87%，D_共同 为 2.905%。最接近 2% 门槛的是 D_共同 一侧。
-- **F1 达标的把握**，用旧样本做正态近似，给出两种估计。两种都没有校正"按旧数据挑格子"带来的高估，也都把分母当作固定值。
-  - 旧样本上 D_共同 的标准误是现状损失的 0.738 个百分点。实例数从 400 增到 1,600，标准误减半，为 0.369。
-  - **代入估计**：把旧点估计当作真值。点估计越过 2% 门槛的概率是 Φ((2.905 − 2) / 0.369) ≈ 99.3%。
-  - **预测估计**：把旧点估计自身的抽样误差也计入，标准差是 √(0.738² + 0.369²) ≈ 0.825，概率是 Φ(0.905 / 0.825) ≈ 86%。
-  - D 一侧（4.87%，旧标准误 1.035）按预测估计约为 99%，所以两侧都达标的预测估计约为 85%。
-  - 两个数回答的问题不同：前者假定旧估计就是真值，后者承认旧估计本身有误差。
-- 只登记 K = ∞。K = 1 的旧样本没有给出清楚的候选区间：质量 0.70 时各自回应下的点估计没有反转，但约一半的重抽出现反转。
-- **种子**：1,600 个新实例，种子 42000–43599，全部用于评估。实现阶段的试运行只用 49100–49109。这些种子与此前用过的都不重叠。
+- Use integer cost indices k with F = F_0 · 2^(k/4) and F_0 = 2^(1/4).
+- K = ∞ removes the per-period count cap. Development costs, publication dates, and the finite horizon still apply.
+- The configuration and cost levels come from the 400 v6.1 instances. In ascending cost order their D values were +86.7, +38.2, and −73.9. Their D_common values were +39.1, −22.8, and −48.3.
+- Among the v6.1 cells with opposite point-estimate signs, the intermediate cell had the most balanced relative magnitudes: D was 4.87% of status-quo loss and D_common had magnitude 2.905%. The common-response side was closest to the 2% threshold.
+- Approximate the chance of meeting F1 in two ways using the old sample and a normal approximation. Both estimates treat the denominator as fixed and omit the optimism from selecting this cell using the old data.
+  - The old standard error of D_common was 0.738 percentage points of status-quo loss. Increasing the sample size from 400 to 1,600 halves it to 0.369.
+  - **Plug-in estimate.** Treat the old point estimate as truth. The chance of exceeding 2% is Φ((2.905 − 2) / 0.369) ≈ 99.3%.
+  - **Predictive estimate.** Include the sampling uncertainty of the old estimate. This gives standard deviation √(0.738² + 0.369²) ≈ 0.825 and probability Φ(0.905 / 0.825) ≈ 86%.
+  - On the D side, the old estimate of 4.87% and standard error 1.035 give a predictive probability of about 99%. The predictive estimate for both sides passing is about 85%.
+  - The plug-in estimate assumes the old estimate is the true value. The predictive estimate includes uncertainty in that estimate.
+- Register only K = ∞. The old K = 1 sample provided no clear candidate interval at quality 0.70. The policy-specific point estimates showed no reversal, though about half the resamples did.
+- All 1,600 new instances with seeds 42000–43599 are for evaluation. Implementation pilots use only 49100–49109. These ranges do not overlap earlier runs.
 
-## 4. 检验与结论
+## 4. Tests and conclusions
 
-**统计**：按实例配对做 bootstrap，5,000 次重抽，随机数种子 20261130，取 95% 百分位区间。同一组重抽用于全部量。
+Use 5,000 paired bootstrap resamples of instances with seed 20261130 and 95% percentile intervals. Use the same draws for all quantities.
 
-**"满足"**：区间不含 0 且方向与预期一致，点估计的绝对值不低于该格现状损失的 2%。
+A quantity **meets the criterion** if its interval excludes 0 in the expected direction and the absolute point estimate is at least 2% of status-quo loss in that cell.
 
-**分母过小**：某一格的现状损失低于完全不修补损失平均值的 1% 时，这一格的两个量都计为"不满足"，只报告方向和绝对差。
+If a cell's status-quo loss is below 1% of mean no-patching loss, classify both quantities as failing the criterion. Report their directions and differences in loss units only.
 
-| 编号 | 成本档 | 对 D 的预期 | 对 D_共同 的预期 | 含义 |
+| ID | Cost level | Expected D | Expected D_common | Interpretation |
 | --- | --- | --- | --- | --- |
-| F1 | k = −3 | 正 | 负 | 同一成本下，两种回应给出相反的规则优劣 |
-| F2 | k = −10 | 正 | 正 | 低成本锚点上，两种回应都支持评分优先 |
-| F3 | k = 0 | 负 | 负 | 高成本锚点上，两种回应都支持证据优先 |
+| F1 | k = −3 | Positive | Negative | The two evaluations rank the rules in opposite orders at the same cost |
+| F2 | k = −10 | Positive | Positive | Both evaluations favor score-first at the low-cost anchor |
+| F3 | k = 0 | Negative | Negative | Both evaluations favor evidence-first at the high-cost anchor |
 
-每一项要求 D 和 D_共同 两个量都"满足"。F2 和 F3 要求两种回应在锚点上同向，这比只证明两个反转区间有先后更严格。
+Every test requires both D and D_common to meet the criterion. Requiring agreement at both anchors is stronger than establishing an order for the two reversal intervals alone.
 
-**结论分四种：**
-- **完整确认**：F1、F2、F3 都成立。写作"在登记的配置下，策略性回应翻转了中间成本档的规则优劣；共同回应在 0.177 F_0 与 0.595 F_0 之间、各自回应在 0.595 F_0 与 F_0 之间，各有至少一次反转"。
-- **确认翻转**：F1 成立，F2 或 F3 不成立。写作"确认了中间成本档的翻转，没有确认两个反转区间的先后"。
-- **方向相反、幅度不足**：F1 不成立；k = −3 这一格的分母不过小；D 的区间整体为正、D_共同 的区间整体为负；并且至少一个点估计的绝对值低于现状损失的 2%。写作"两种回应下的方向相反，但至少一侧的差距低于 2%"。
-- **未确认**：其余情况，包括 k = −3 这一格分母过小。
+- **Fully confirmed.** F1, F2, and F3 hold. Report that strategic response reverses the intermediate-cost ranking in the registered configuration. The common-response ranking reverses at least once between 0.177 F_0 and 0.595 F_0, and the policy-specific ranking reverses at least once between 0.595 F_0 and F_0.
+- **Reversal confirmed.** F1 holds and F2 or F3 fails. Report that the intermediate-cost reversal is confirmed and the ordering of the two reversal intervals is unconfirmed.
+- **Opposite directions, insufficient magnitude.** F1 fails, the denominator at k = −3 is not too small, the interval for D is wholly positive, the interval for D_common is wholly negative, and at least one absolute point estimate is below 2% of status-quo loss. Report that the signs differ but at least one gap is below 2%.
+- **Not confirmed.** All other cases, including a small denominator at k = −3.
 
-结论只针对登记的这一个配置。
+The conclusion applies to the single registered configuration.
 
-### 4.1 机制检验（预先指定的次要分析）
+### 4.1 Mechanism test, a prespecified secondary analysis
 
-| 编号 | 成本档 | 对 N_差 的预期 |
+| ID | Cost level | Expected N_diff |
 | --- | --- | --- |
-| M1 | k = −3 | 正：攻击方回应证据优先时开发得更多 |
+| M1 | k = −3 | Positive. The attacker develops more in response to evidence-first. |
 
-- 措辞分三种：
-  - 区间整体为正：写作"在中间成本档，攻击方面对证据优先时开发的漏洞更多"。
-  - 区间整体为负：写作"开发数量的差别与预期方向相反"。
-  - 区间含 0：写作"没有确认开发数量的差别"。
-- 预期来自对已打开的 v6.1 种子的探索性分析（`POLICY_BOUNDARY_RESULTS.md` 第 8 节）：这一格上两个期望是 3.65 和 3.15。
-- **M1 能支持的结论有限。** 它达标只说明规则改变了开发的数量。翻转有多少来自数量、有多少来自选中了哪些漏洞、有多少来自开发和收录发生的时间，单靠它无法区分。
-- 这项检验不参与上面的四种结论，区间是逐点区间。
+- If the interval is wholly positive, report that at the intermediate cost the attacker develops more vulnerabilities under evidence-first.
+- If it is wholly negative, report that the count difference is opposite to the expected direction.
+- If it includes 0, report that the count difference was not confirmed.
+- The expectation comes from exploratory analysis on the opened v6.1 seeds, recorded in Section 8 of the policy-boundary results. The two expected counts were 3.65 and 3.15 in this cell.
+- Passing M1 establishes a change in development count. The contributions of count, vulnerability composition, and the timing of development and listing require other analyses.
+- This test does not enter the four-way classification. Its interval is pointwise.
 
-## 5. 预先指定的描述量（不参与结论）
+## 5. Prespecified descriptive outputs
 
-用同一批种子计算，报告点估计和逐点区间，不做多重比较校正。主判定始终以现状政策下的回应作共同回应。
+Reuse the same seeds and report estimates and pointwise intervals without multiple-comparison correction. The main decision always uses the status-quo response as the common response.
 
-1. 登记配置下全部 21 个成本档（k = −12 至 8）的 D、D_共同 和 N_差。
-2. 邻近评分质量的中间成本档：q = 0.60 的 k = −6，q = 0.80 的 k = −1。
-3. **登记配置改动一处**后的 F1 至 F3 和 N_差：K = 1、2、3；α = 0.3；L = 3；β = 1、16、∞。每次只改这一项，实例和三个成本档不变。
-4. **换一份共同回应**：把 D_共同 里两条规则共用的计划分布，分别换成攻击方对证据优先的回应、对评分优先的回应，重算 F1 至 F3。只换这份共用的分布，D 保持原定义。它用来说明"在哪种政策的回放上比较"对结论的影响。
-5. **全部漏洞都具备收录资格**：把每个漏洞都设为有处置措施，观察时延和收录时延不变，各政策下的回应分布重新计算。重算 F1 至 F3 和 M1。
+1. D, D_common, and N_diff at all 21 costs (k = −12 through 8) in the registered configuration.
+2. Intermediate costs at nearby score qualities, k = −6 for q = 0.60 and k = −1 for q = 0.80.
+3. F1 through F3 and N_diff after changing one setting at a time in the registered configuration: K = 1, 2, or 3, α = 0.3, L = 3, or β = 1, 16, or ∞. Keep the instances and three costs fixed.
+4. Recalculate F1 through F3 with each alternative common response, the response to evidence-first and the response to score-first. Replace only the shared plan distribution in D_common. Keep D unchanged. This describes sensitivity to the policy that supplies the replay.
+5. Make every vulnerability eligible for listing by giving it a remedy. Keep the observation and listing delays and recompute the responses to each policy. Recalculate F1 through F3 and M1.
 
-## 6. 正确性检查
+## 6. Correctness checks
 
-以下各项由运行脚本强制执行，任何一项不通过就终止，不写出结果。
+Enforce the following checks in the runner. Abort without writing results on failure.
 
-1. **单元测试**：运行前先运行测试套件。其中包含一个手算的判定用例，覆盖四种结论，以及"两个方向都成立但分母过小"的情形。
-2. **独立实现核对**：与 v6.1 相同的逐期比对，每期开发数量上限取无上限、1、2、3 四档。
-3. **β = 0 时损失不随成本变化**：在登记配置上把 β 换成 0，各自回应和共同回应两份损失都检查。
-4. **还原 v6.1**（只用来核对代码）：
-   - 先核对已封存的 v6.1 损失数组文件的 SHA-256。
-   - 用封存文件中的 `own_response_losses` 和 `common_response_losses` 两个数组。按取值选出 q = 0.70、α = 1、K = ∞、L = 1、β = 4，实例位置 0–9 对应旧种子 40000–40009。
-   - 比对三个登记成本档（k = −10、−3、0）上 θ = 0、0.8、1 三个政策的损失：出现非有限值即失败；封存值为 0 时新值必须精确为 0；其余相对差不超过 10^-12。
-   - 再比对差值：用本规格的代码算出的 D 和 D_共同，与直接从封存切片相减得到的值，逐实例的绝对差不超过 10^-12 乘以相减的两个封存损失的绝对值之和。差值用绝对容差，是因为两个相近的损失相减会放大相对误差。
-5. **共用随机数**；**最优回应不落在舍入误差内**（间隔不低于 10^-11 个 v_unit）。
+1. Run the unit tests before computation. Include a hand-worked decision example covering all four outcomes and the case where both signs hold but the denominator is too small.
+2. Extend the v6.1 period-by-period reference check to per-period development caps of unlimited, 1, 2, and 3.
+3. **Cost invariance at β = 0.** Under the registered configuration with β changed to 0, require loss to be invariant across costs under both policy-specific and common responses.
+4. Recover v6.1 as a code check.
+   - Verify the sealed v6.1 loss-array file's SHA-256.
+   - In `own_response_losses` and `common_response_losses`, select q = 0.70, α = 1, K = ∞, L = 1, and β = 4 by value. Positions 0–9 correspond to old seeds 40000–40009.
+   - Compare losses at registered costs k = −10, −3, 0 and policies θ = 0, 0.8, 1. Reject nonfinite values. When the sealed value is 0, require exactly 0. For other values require relative difference at most 10^-12.
+   - Compare D and D_common from the new calculation to differences computed directly from the sealed losses. For each instance require absolute error no greater than 10^-12 times the sum of the absolute values of the two sealed losses being subtracted. An absolute bound accounts for the relative error amplification when subtracting nearly equal losses.
+5. Check common random numbers and require a best-response margin of at least 10^-11 v_unit.
 
-## 7. 交付物与流程
+## 7. Deliverables and workflow
 
-- 结果摘要 JSON、原始损失数组的哈希、一段结论。
-- 流程与此前相同：规格审阅、冻结并打标签、实现、实现审阅、运行，全部检查通过后才打开结果。
+Provide a JSON summary, hashes for the raw loss arrays, and a conclusion. Review the protocol, freeze and tag it, implement, review the implementation, and run. Open results only after all checks pass.
 
-## 8. 解释边界
+## 8. Scope
 
-- 结论只针对一个配置：评分质量 0.70、每期开发数量无上限、全采纳、β = 4、收录时延 1 期。
-- **两种比较都在模型内。** D_共同 是用模型生成的现状计划分布做的回放对照，D 是模型对两条规则分别被采纳后的预测。本检验不验证任何真实历史记录上的评估，也不验证真实部署的结果。
-- **每期开发数量无上限是较宽松的设定。** v6.1 的网格里，两个逐点区间都不含 0 且符号相反的 11 格都在 K = ∞。有上限时是否也有翻转，旧数据没有给出答案，本规格只在第 5 节第 3 项做描述。所以本检验即使完整确认，也不说明开发数量受限的攻击者下会出现同样的现象。
-- **这是一个存在性的结论，取决于 F1 是否达标。** 它说明存在一个登记过的条件，在那里两种回应给出相反的规则优劣。上面的 11 格占主设定 252 格的约 4%，是按逐点区间做的描述性计数，集中在两种回应下反转位置之间的成本档。
-- "共同回应"取的是攻击方对现状政策的回应。换一个基准，D_共同 会不同，第 5 节第 4 项给出另外两个基准下的描述。
-- **两条规则的相对排序，与该部署哪条规则，是两个问题。** 本检验只比较两端的规则。v6.1 里"证据加评分"在 252 格中的 201 格比按数量平摊的证据优先损失更低（逐点区间）。
-- 模型和规则的限制与 `POLICY_BOUNDARY_SPEC.md` 第 11 节相同：证据优先指按数量平摊的规则；评分衡量损失权重；成本和评分质量没有按真实数据校准。
-- 配置和成本档参考了 v6.1 的数据，所以全部使用新种子。
+- The conclusions apply to the configuration with q = 0.70, an unlimited per-period development count, full adoption, β = 4, and a listing delay of 1 period.
+- Both evaluations are model-based. D_common replays plans generated by the model's status quo. D predicts each rule's loss under its own deployment. Validation using real historical records or deployments is outside the experiment.
+- The unlimited per-period cap is a permissive setting. All 11 v6.1 cells with opposite signs and both pointwise intervals excluding 0 were at K = ∞. The old data did not establish a reversal under tighter capacity. Item 3 in Section 5 treats capacities descriptively, so full confirmation does not establish a reversal under limited development.
+- F1 tests an existence claim about one registered condition. The 11 v6.1 cells are about 4% of the 252 main-setting cells. That count is descriptive, based on pointwise intervals, and concentrated between the two evaluations' crossing locations.
+- The common response comes from the status quo. Section 5 item 4 describes how D_common changes with two other reference policies.
+- Ranking the two endpoint policies is a narrower question than choosing a policy to deploy. In v6.1, evidence-plus-score had lower loss than proportional evidence-first in 201 of 252 cells by pointwise intervals.
+- The model scope in Section 11 of `POLICY_BOUNDARY_SPEC.md` applies. Evidence-first allocates in proportion to counts. Scores measure loss weights. Costs and score quality are uncalibrated.
+- The configuration and cost levels were motivated by v6.1. Evaluation uses entirely fresh seeds.
 
-## 9. 版本改动（均在登记种子上计算任何损失之前）
+## 9. Revisions before computing losses on the registered seeds
 
-### 草案 → v7
+### Draft → v7
 
-草案第一稿为提交 65c7d6a，第二稿为 c6c3304，均经过独立审阅。v7 相对第二稿的改动：
+The reviewed drafts were commits 65c7d6a and c6c3304. The changes from the second draft were:
 
-1. 把 D_共同 写明为模型内的回放对照，把 D 写明为模型对两条规则分别被采纳后的预测。
-2. 写明开发数的计数口径和 M1 的三种措辞，以及 M1 不能区分的几种来源。
-3. 描述量写明每次只改一处；换共同回应时只换共用的计划分布；全部具备收录资格时只改资格。
-4. "攻击方能力不受限"改为"每期开发数量无上限"。
-5. 第 6 节第 2 项加上每期上限 2 和 3；第 4 项的差值比对改用绝对容差。
-6. 第 3 节加上对把握的估计。
+1. Define D_common as the model-based replay comparison and D as the model's prediction after separate deployment.
+2. State the counting convention for development, the three M1 reporting cases, and what M1 cannot separate.
+3. Specify one-change descriptive variants, a common-response comparison that changes only the shared distribution, and the all-eligible variant that changes only eligibility.
+4. State the capacity assumption as an unlimited per-period development count.
+5. Add caps of 2 and 3 to check 2 in Section 6 and use an absolute tolerance for differences in check 4.
+6. Add the estimates of the chance of passing to Section 3.
 
-### v7 → v7.1（实现 680091d 经审阅后）
+### v7 → v7.1
 
-检验、判据、种子和检查都没有改动。
+The implementation reviewed was 680091d. Tests, criteria, seeds, and checks are unchanged.
 
-1. 第 3 节里"约 85%"没有给出算法，无法复算。现在写出两种估计和各自的算式：代入估计约 99.3%，预测估计约 85%。
+1. Explain the calculation behind the roughly 85% estimate in Section 3, giving equations for the approximately 99.3% plug-in estimate and the approximately 85% predictive estimate.

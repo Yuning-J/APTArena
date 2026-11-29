@@ -1,6 +1,6 @@
 # When Replay Misranks Vulnerability Patching Rules
 
-Code, frozen specifications and archived result summaries for the manuscript
+Code, English translations of the frozen specifications, and archived result summaries for the manuscript
 *When Replay Misranks Vulnerability Patching Rules: A Game-Theoretic Analysis of Attacker Response*.
 
 **Start here:** [reproduce the registered experiments](#rerunning-an-experiment) ·
@@ -21,13 +21,13 @@ evaluation, which lets the attacker respond to the rule itself.
 | `signal_feedback/` | The model and the analysis code: instance generation, plan simulation, attacker response, decision rules for each experiment. |
 | `experiments/` | Runners for the registered comparisons and the descriptive supplements, plus the figure scripts. |
 | `tests/` | Unit tests, including hand-worked cases and a cross-check against an independent reference implementation. |
-| `docs/signal_feedback/` | The English artifact guide, five original-language study protocols, and archived results, figures, checksums and reproduction inputs. |
+| `docs/signal_feedback/` | The artifact guide, five English protocol translations, and archived results, figures, checksums and reproduction inputs. |
 
 [`docs/signal_feedback/ARTIFACT_README.md`](docs/signal_feedback/ARTIFACT_README.md) maps each part of
 the manuscript to its specification, runner, summary file and instance seeds.
 
-The manuscript describes the registered experiments and their results in English. The
-original-language protocols record the prespecified criteria and seeds.
+Each English protocol identifies its frozen commit and the SHA-256 of the Chinese original
+held in the private project archive.
 
 ## Requirements
 

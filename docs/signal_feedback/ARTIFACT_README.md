@@ -1,7 +1,7 @@
 # Supplementary artifact
 
-This bundle holds the frozen specifications, the source code, the tests and the archived result
-summaries behind the manuscript's synthetic patching game. `MANIFEST.sha256` lists the SHA-256
+This bundle holds English translations of the frozen specifications, the source code, the tests
+and the archived result summaries behind the manuscript's synthetic patching game. `MANIFEST.sha256` lists the SHA-256
 digest of every file and names the source revision the bundle was built from.
 
 The same files live in the source repository, where the paths below are relative to its root.
@@ -15,11 +15,12 @@ The same files live in the source repository, where the paths below are relative
 | `signal_feedback/` | The model and the analysis code: instance generation, plan simulation, attacker response, decision rules for each experiment. |
 | `experiments/` | Runners for the registered comparisons and descriptive supplements, plus the figure scripts. |
 | `tests/` | Unit tests, including the hand-worked cases and the cross-check against an independent reference implementation. |
-| `docs/signal_feedback/SPEC.md`, `docs/signal_feedback/*_SPEC.md` | Original-language protocols for the five registered rounds, including the criteria and seeds specified before evaluation. |
+| `docs/signal_feedback/SPEC.md`, `docs/signal_feedback/*_SPEC.md` | English translations of the five study protocols, including the criteria and seeds specified before evaluation. |
 | `docs/signal_feedback/results/` | Result summaries (JSON), the SHA-256 lists of each run's outputs, and the figures. |
 
-The manuscript presents the model, registered comparisons and results in English. This guide
-maps them to the code and outputs. The Chinese protocols are retained as study records.
+The manuscript presents the model, registered comparisons and results. This guide maps them
+to the code and outputs. Each translation identifies the frozen commit and the file digest
+of the Chinese original held in the private project archive.
 
 ## Requirements
 
@@ -76,10 +77,11 @@ without weakening the original archive checks.
 
 ## Identifiers in the specifications
 
-Freeze tags (`freeze/signal-feedback-spec-*`), short commit identifiers and some filenames in the
-protocols refer to the development history. The release includes the protocol files, the
-archived JSON summaries and the code needed to reproduce the results. The development history
-and its working notes are held in the project archive.
+Freeze tags (`freeze/signal-feedback-spec-*`), commit identifiers and some filenames in the
+protocols refer to the private development archive. The source SHA-256 in each translation
+identifies the original Chinese file as stored at its frozen commit. The translations were
+prepared after the freeze. The bundle's `MANIFEST.sha256` identifies the files distributed
+here, including the English translations and the archived JSON summaries.
 
 ## Other items
 

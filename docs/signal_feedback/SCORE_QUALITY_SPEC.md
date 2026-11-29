@@ -1,200 +1,196 @@
-# 事前评分质量与预判价值 · 规格 v5
+# Publication-score quality and the value of anticipation, specification v5
 
-状态：v5.1，于计算前冻结，标签 `freeze/signal-feedback-spec-v5.1`。冻结时没有在登记的种子上计算过任何损失。各版本的改动见第 12 节。
+> English translation prepared after the freeze. The Chinese original is held in the private project archive.
+>
+> - **Freeze tag** `freeze/signal-feedback-spec-v5.1`
+> - **Frozen commit** `1e0bd855275f61b09b0e4a2486f8894f6d1c6622`
+> - **Original path** `docs/signal_feedback/SCORE_QUALITY_SPEC.md`
+> - **SHA-256 of the original file bytes** `1bbee1aa2432b3c1e3d135c49dba10fbbb8cc6a3331be9e4cca97799396b0f8f`
 
-本规格是一项独立的新检验。v4.3 的规格（`SPEC.md`，53ae4c0）、第一轮结果和 C 判定（`ROUND_ONE_RESULTS.md`）保持不变。本规格使用新的合成实例，不使用真实数据，不使用任何语言模型推理。
+**Status.** Version v5.1 was frozen before computing any losses on the registered seeds. Section 12 records the revisions.
 
-## 1. 研究问题
+This is a separate test on fresh synthetic instances. The v4.3 protocol (`SPEC.md`, 53ae4c0), first-round results, and outcome C remain in the development record (`ROUND_ONE_RESULTS.md`). This study uses no empirical data or language-model inference.
 
-> 公开的事前评分只能部分反映漏洞的损失权重时，预判攻击方的回应，能否让防守方选出更好的预算分配？这一收益是否随评分质量变化，能否归因于目录反馈？
+## 1. Research questions
 
-- **来源**：第一轮中，防守方事前层直接按真实的单位损失权重 s_i 排序。第一轮结果报告第 5 节据此提出假设：事前评分不准时，目录和预判的价值可能更大。这是看到结果之后的假设，所以本规格换用新种子检验。
-- **要分开的两件事**：事前评分变弱，可能只提高"及时看到证据"的价值，未必提高"预判对手回应"的价值。本规格对两者分别定义估计量（第 5、6 节），不把前者算作后者。
+> When a public publication score only partially reflects a vulnerability's loss weight, does anticipating attacker response help defenders choose a better budget split? Does the gain vary with score quality, and can it be attributed to catalog feedback?
 
-## 2. 沿用 v4.3 的部分
+- In the first round, the ex ante tier ranked directly by the true unit loss weight s_i. Section 5 of the first-round report proposed after seeing the results that noisier scores might increase the value of the catalog and of anticipation. This specification tests that hypothesis on new seeds.
+- A weaker score may increase the value of receiving evidence sooner without increasing the value of anticipating a response. Sections 5 and 6 give separate estimands for these effects.
 
-除第 3 节的公开评分外，模型与 `SPEC.md` 第 3 至 7 节完全相同，包括：
+## 2. Components carried over from v4.3
 
-- 参与方、8 期、每实例 8 个漏洞、事件链、期内顺序、实例生成分布（第 3 节）；
-- 预算、基线修补、两层政策族 θ ∈ {0, 0.1, …, 1}、采纳组与其余组（第 4 节）；
-- 现状组、固定输入组、预判组、反复重训组、并列规则、选择集与评估集分开（第 5 节）；
-- 内生与外生两种目录环境及其解释边界（第 6 节）；
-- 攻击方计划、排期规则、量化响应、精确枚举（第 7 节）。
+The model follows Sections 3–7 of `SPEC.md` apart from the public score in Section 3. The inherited components are:
 
-## 3. 唯一的新处理：公开评分
+- The players, 8 periods, 8 vulnerabilities per instance, event sequence, within-period order, and generation distributions (Section 3).
+- The budget, baseline repair, two-tier policy family θ ∈ {0, 0.1, …, 1}, and adopting and nonadopting groups (Section 4).
+- The status quo, fixed-input selector, anticipating selector, repeated refitting, tie-breaking, and separate selection and evaluation sets (Section 5).
+- The endogenous and exogenous catalog definitions and limits on interpreting their comparison (Section 6).
+- Development plans and scheduling, quantal response, and exact enumeration (Section 7).
 
-- **公开评分**：每个漏洞有一个公开评分 ŝ_i = s_i · exp(σ ε_i)，ε_i 为独立标准正态。
-- **评分只影响事前层的排序**：两类组织的事前层都按 ŝ_i 从高到低排序，同分按编号。攻击收益、防守方损失、v_unit、开发排期（按 s_i · N_i）、开发成本和证据层，全部仍用真实的 s_i。
-- **评分是公开的**：采纳组和其余组用同一份 ŝ；攻击方回应时也知道 ŝ，计划表按实际抽到的 ŝ 排序计算。
-- **规划者的信息**：与 v4.3 相同，政策 θ 按选择集上的真实平均损失选择，相当于用事后可见的历史损失来调一个政策参数。固定输入组和预判组的信息完全相同，区别仍然只是是否把攻击方回应固定在 R_β(θ_0)。噪声只限制日常排序能用的信息。
-- **抽取方式**：ε 由 `numpy.random.default_rng(numpy.random.SeedSequence(entropy=种子, spawn_key=(1,)))` 一次抽取长度为 n 的向量。实例属性仍由 `default_rng(种子)` 生成，与 v4.3 逐数相同。同一实例在各质量档共用同一组 ε，只改变 σ。
+## 3. Public publication score
 
-**评分质量 q** 定义为：在总体中任取两个 s 不同的漏洞，公开评分把它们排对的概率。按 `SPEC.md` 第 3.1 节的分布，这个概率有闭式：
+- Each vulnerability has public score ŝ_i = s_i · exp(σ ε_i), with independent standard normal ε_i.
+- Both groups' ex ante queues rank by descending ŝ_i, breaking ties by index. Gross attack payoff, defender loss, v_unit, the s_i · N_i scheduling order, development cost, and the evidence tier continue to use the original model with true s_i.
+- Both groups use the same ŝ. The attacker observes the realized score as well, and its plan tables account for the resulting repair order.
+- As in v4.3, selectors choose θ using mean true loss on the selection instances, analogous to tuning a policy parameter using historical losses available in hindsight. They have identical information. The fixed-input selector holds the response at R_β(θ_0). Noise limits the information used in routine ranking.
+- Draw the full length-n ε vector from `numpy.random.default_rng(numpy.random.SeedSequence(entropy=seed, spawn_key=(1,)))`. Generate the other attributes with `default_rng(seed)` exactly as in v4.3. For a given instance use the same ε at all qualities and vary σ.
 
-- s 取 0.25、0.5、1、2，概率为 0.49、0.21、0.21、0.09；
-- s 不同的一对漏洞相差 k 档（每档 2 倍）的权重为 w_1 = 0.3318、w_2 = 0.2436、w_3 = 0.0882；
-- q(σ) = Σ_k w_k · Φ(k · ln 2 / (σ √2)) / 0.6636。
+**Score quality q** is the probability that the public score correctly orders a randomly drawn pair of population vulnerabilities with unequal s. The distribution in Section 3.1 of `SPEC.md` gives:
 
-| 质量 q | 0.55 | 0.70 | 0.90 | 1.00 |
+- The s values 0.25, 0.5, 1, and 2 have probabilities 0.49, 0.21, 0.21, and 0.09.
+- The weights for pairs with unequal s separated by k doublings are w_1 = 0.3318, w_2 = 0.2436, and w_3 = 0.0882.
+- q(σ) = Σ_k w_k · Φ(k · ln 2 / (σ √2)) / 0.6636.
+
+| Quality q | 0.55 | 0.70 | 0.90 | 1.00 |
 | --- | --- | --- | --- | --- |
 | σ | 6.358716 | 1.483250 | 0.527066 | 0 |
 
-实现直接使用表中的常数。q = 1.00 时 ŝ = s，模型退化为 v4.3。四个档位是合成取值，没有按真实评分校准（见第 10 节）。
+Use the constants in the table directly. At q = 1.00, ŝ = s and the model reduces to v4.3. These four levels are synthetic (Section 10).
 
-## 4. 情形网格
+## 4. Grid
 
-| 维度 | 取值 |
+| Dimension | Values |
 | --- | --- |
-| 评分质量 q | 0.55、0.70、0.90、1.00 |
-| F / F_0 | 2^(k/2)，k = −4, …, 4（即 0.25 到 4，共 9 档） |
-| 采纳比例 α | 0.3、1 |
-| 收录时延 L | 1、3 |
-| 攻击方能力上限 K | ∞、1 |
-| 目录环境 | 内生、外生 |
-| 攻击方理性 β | 0、1、4、16、∞ |
+| Score quality q | 0.55, 0.70, 0.90, 1.00 |
+| F / F_0 | 2^(k/2) for k = −4, …, 4, giving 9 levels from 0.25 to 4 |
+| Adoption share α | 0.3, 1 |
+| Listing delay L | 1, 3 |
+| Development capacity K | ∞, 1 |
+| Catalog | Endogenous, exogenous |
+| Response sensitivity β | 0, 1, 4, 16, ∞ |
 
-- **F_0 = 2^(1/4)**，直接沿用 v4.3 的合成锚点，不重新校准。
-- **术语**：一个"配置"指 (q, α, L, K, β)；一个"格子"指一个配置加一个 F 档。
-- **种子**：评估集 30000–30199，选择集 31000–31199，各 200 个实例。实现阶段的试运行只用 39000–39009，不产生任何结果。这些种子与 v4.3 用过的种子、以及第 11 节草案中写过的种子都不重叠。
+- Use F_0 = 2^(1/4), the v4.3 synthetic anchor, without recalibration.
+- A configuration is (q, α, L, K, β). A cell adds one F level.
+- Evaluation uses seeds 30000–30199 and selection uses 31000–31199, with 200 instances in each set. Implementation pilots use only 39000–39009 and produce no study results. The seed ranges do not overlap those used in v4.3 or those named in the draft discussed in Section 11.
 
-## 5. 每格报告的量
+## 5. Cell-level outputs
 
-以下各量构成"条件图"，每格都报告，包括零和负值。
+Report each quantity in every cell, including zeros and negative values. Together these records are the condition map.
 
-**与 v4.3 相同的量**（两种目录分别计算）：θ*、θ_F、反复重训路径；Δ_endo、Δ_exo、目录贡献 Δ_endo − Δ_exo；现状组平均损失。
+**Outputs inherited from v4.3.** For both catalogs report θ*, θ_F, the repeated-refitting path, Δ_endo, Δ_exo, the catalog contribution Δ_endo − Δ_exo, and mean status-quo loss.
 
-**事件多少**（评估集，内生目录，现状政策下的攻击方回应）：
-- 被开发漏洞的期望比例；
-- 至少开发一个漏洞的概率，按实例平均。
+**Event frequency.** On the evaluation set under the endogenous status-quo response, report the expected share of vulnerabilities developed and the probability of developing at least one, averaged across instances. These identify two sources of zero gains: both selectors make the same choice despite development, or development is too sparse for the policy to matter.
 
-这两个量用来区分两种零收益：还有事件、但两组选了同一政策；或者事件太少，政策没有施展空间。
+**Value of timely evidence.** Use the endogenous catalog and status quo θ_0 for each (q, α, K, F, β). Let P_L be the distribution of plans in response to θ_0 at delay L. Let ℓ_L(S) be loss under θ_0 and delay L for plan S.
 
-**及时用证据的价值**（内生目录，现状政策 θ_0，对每个 (q, α, K, F, β)）。记 P_L 为时延 L 下攻击方对 θ_0 的计划分布，ℓ_L(S) 为时延 L、政策 θ_0 下计划 S 造成的损失：
-
-| 量 | 定义 | 含义 |
+| Quantity | Definition | Interpretation |
 | --- | --- | --- |
-| V_总 | Σ_S P_3(S) ℓ_3(S) − Σ_S P_1(S) ℓ_1(S) | 收录早两期的全部效果 |
-| V_固定 | Σ_S P_1(S) · (ℓ_3(S) − ℓ_1(S)) | 攻击方行为不变时，早两期看到同一批证据的收益 |
-| V_回应 | V_总 − V_固定 | 攻击方因收录变慢而改变计划带来的部分 |
+| V_total | Σ_S P_3(S) ℓ_3(S) − Σ_S P_1(S) ℓ_1(S) | Total effect of listing two periods earlier |
+| V_fixed | Σ_S P_1(S) · (ℓ_3(S) − ℓ_1(S)) | Benefit of seeing the same evidence two periods earlier at fixed attacker behavior |
+| V_response | V_total − V_fixed | Contribution of the change in plans when listing is delayed |
 
-- 开发排期不依赖 L，所以同一计划 S 在两个 L 下的利用事件完全相同，只有收录日历相差两期。
-- 两类组织读的是同一份目录，目录只通过证据层影响结果。因此"固定事件，只把防守方读取目录的时间延后两期"，就等于在 L = 1 的计划分布下换用 L = 3 的日历，即 V_固定。
-- 这三个量在现状政策下计算，不涉及政策选择。报告时注明：这是现状政策下、以短时延的计划分布为基准的分解。
+The development schedule is independent of L. A fixed plan S produces the same exploitation events at both delays, with listing calendars shifted by two periods. Both groups read the same catalog, which acts through the evidence tier. Holding the events fixed and shifting when defenders read the catalog by two periods is therefore equivalent to using the L = 3 calendar under the L = 1 plan distribution. This is V_fixed. Compute all three quantities without choosing a new policy. Identify the status quo and the short-delay response as the references.
 
-## 6. 预先指定的合计与判定
+## 6. Prespecified aggregates and decision rules
 
-条件图有上千个格子，逐格标记不能直接用来下结论。结论只依据下面几个预先指定的合计。
+Base conclusions on the following prespecified aggregates. The many cell-level markers in the condition map are descriptive.
 
-**统计**：按评估集实例配对做 bootstrap，5,000 次重抽，随机数种子 20261127，取 95% 百分位区间。一次重抽中，同一实例在合计涉及的所有格子、所有质量档里一起被抽中。政策和窗口在选择集上已固定，重抽时不重新选择。
+**Inference.** Use 5,000 paired bootstrap resamples of evaluation instances with seed 20261127 and 95% percentile intervals. Draw one set of instances per resample for all cells and score qualities in an aggregate. Keep the policies and windows selected on the selection set fixed.
 
-**F 窗口**（在选择集上确定）：效应出现在哪几档 F 事先不知道，也可能随 q 移动，所以窗口由选择集决定，再到评估集上检验。
-- 对每个配置，在选择集上计算各 F 档的 Δ_endo（按构造不小于 0）。
-- 窗口取相邻 3 档，使这 3 档的选择集 Δ_endo 之和最大。并列时取中间一档与 F_0 相隔档数最少的窗口，仍并列取 F 较小的。各档在对数成本上等距，所以按档数计就是按对数成本的距离计，不按 F 的数值差计。并列的容差与 `SPEC.md` 第 5 节相同。
-- 目录贡献使用同一窗口。
+**Cost window.** Choose windows on the selection set and test on the evaluation set.
 
-**合计**：对给定的 (q, α, β, L)，把 K ∈ {∞, 1} 两个配置各自窗口内的 3 档，共 6 个格子，按实例取平均。分母是这 6 个格子现状组平均损失（评估集、内生目录、θ_0）的平均。分母低于完全不修补损失平均值的 1% 时，只报告绝对差，并计为"不满足"。
+- For each configuration compute selection-set Δ_endo at every F level. It is nonnegative by construction.
+- Choose the 3 adjacent levels whose Δ_endo values have the largest sum. Break ties by the fewest grid steps from the middle level to F_0, then by lower F. Equal log-cost spacing makes distance in grid steps equivalent to distance on the log-cost scale. Use the tolerance in Section 5 of `SPEC.md`.
+- Use the same window for the catalog contribution.
 
-**"满足"**：区间下界大于 0，且点估计不低于分母的 2%。
+**Aggregate.** For a given (q, α, β, L), average within each instance over 6 cells, the 3 window levels for each capacity K ∈ {∞, 1}. Use the average of the 6 cell-specific mean losses on the evaluation set under the endogenous θ_0 as denominator. If it is below 1% of mean no-patching loss, report the gap in loss units only and classify the aggregate as failing the criterion.
 
-**预先指定的检验**（全部取 L = 1、α = 0.3、β = 4，另有说明的除外）：
+An estimate **meets the criterion** if its lower interval endpoint is greater than 0 and its point estimate is at least 2% of the denominator.
 
-| 编号 | 量 | 条件 |
+**Prespecified tests.** Use L = 1, α = 0.3, and β = 4 unless specified otherwise.
+
+| ID | Quantity | Criterion |
 | --- | --- | --- |
-| H1 主检验 | Δ_endo 合计，q = 0.70 | 满足 |
-| H1b 方向一致 | q = 0.55 的 Δ_endo，在 H1 的 6 个格子（同样的 K 和 F 档）上合计 | 点估计大于 0 |
-| H1c 不靠单格 | H1 的 6 个格子逐格的评估集点估计 | 至少一个 K 档的窗口内，有两个相邻 F 档的点估计都大于 0 |
-| H2 质量依赖 | q = 0.70 与 q = 1.00 的 Δ_endo 之差，在 K 两档和全部 9 档 F 共 18 个格子上等权配对 | 区间下界大于 0 |
-| H3 归因 | 目录贡献合计，q = 0.70，使用 H1 的 6 个格子 | 满足 |
+| H1 (primary) | Aggregate Δ_endo at q = 0.70 | Meets the criterion |
+| H1b (same direction) | Aggregate Δ_endo at q = 0.55 on the same 6 K and F cells used for H1 | Point estimate greater than 0 |
+| H1c (support beyond one cell) | Evaluation-set point estimates in the 6 H1 cells | For at least one K, two adjacent F levels within that capacity's H1 window have point estimates greater than 0 |
+| H2 (dependence on quality) | Paired difference in Δ_endo between q = 0.70 and q = 1.00, equally weighting both K levels and all 9 F levels, for 18 cells | Lower interval endpoint greater than 0 |
+| H3 (attribution) | Aggregate catalog contribution at q = 0.70 on the 6 H1 cells | Meets the criterion |
 
-- α = 0.3 和 β = 4 是预设的部分采纳、有限理性情形，也是第一轮没有效应的设定。它们对现实的代表性没有经过校准。
-- H1 的 6 个格子逐格报告点估计和区间。
-- H2 让两种评分质量在相同的 F 档上比较，差值不混入成本档位的变化。同时按同一口径报告 q = 0.55 和 q = 0.90 相对 q = 1.00 的差。
-- **H3 的写法**：满足时写"按登记的目录解耦定义，预判收益随目录机制改变"；不满足时写"本对照未建立额外的目录贡献"。外生目录只匹配参考日历的边际分布，H3 不满足不足以断言收益全部来自一般的策略性修补。
+- Partial adoption α = 0.3 and finite response sensitivity β = 4 are prespecified and showed no effect in the first round. Their real-world representativeness has not been calibrated.
+- Report the point estimate and interval for each of the 6 H1 cells.
+- H2 uses the same costs for both score qualities to avoid mixing differences in quality with differences in cost. Also report the contrasts of q = 0.55 and q = 0.90 with q = 1.00 on the same basis.
+- If H3 meets the criterion, report that anticipation gains change with the catalog mechanism under the registered decoupling definition. Otherwise report that this comparison did not establish an additional catalog contribution. Because the exogenous catalog matches only the reference calendar's marginal distribution, failure of H3 does not establish that the gains arise entirely from general strategic patching.
 
-**适用条件**（探索性，不做多重比较校正）：q = 0.70、L = 1 下，分别取 (α = 1, β = 4)、(α = 0.3, β = ∞)、(α = 1, β = ∞)，各按自己的窗口计算 Δ_endo 合计，报告是否满足。
+**Exploratory scope conditions.** At q = 0.70 and L = 1, report the aggregate Δ_endo in each of (α = 1, β = 4), (α = 0.3, β = ∞), and (α = 1, β = ∞). Use each configuration's own windows. Report whether each meets the criterion without multiple-comparison correction.
 
-**结论分三种：**
-- **甲**：H1 满足，且 H1b、H1c 都成立。可以提出算法研究的立项，并按 H3 的写法报告归因。
-- **乙，局部或有条件的收益**：不属于甲，但 H1 满足，或"适用条件"三项中至少一项满足。完整报告是哪一种情况：H1 满足而 H1b 或 H1c 不成立，写作"局部收益"；只有适用条件满足，写作"探索性的适用条件，需另行检验"。两种情况都不据此启动算法开发。
-- **丙**：H1 不满足，适用条件也都不满足。结论写为"在这组设定下，降低评分质量没有带来可用的预判收益"。
+- **A.** H1 meets the criterion and H1b and H1c both hold. This supports proposing an algorithm study. Report attribution using the H3 wording.
+- **B — Localized or conditional gains.** A fails, but H1 meets the criterion or at least one of the 3 exploratory scope conditions meets it. Report “localized gain” if H1 meets the criterion and H1b or H1c fails. If only an exploratory scope condition meets the criterion, report “exploratory scope condition requiring a separate test.” Neither case warrants starting algorithm development.
+- **C.** H1 and all scope conditions fail. Report that lower score quality did not yield a usable anticipation gain in these settings.
 
-H2 的结果在三种结论下都单独报告，它直接回答"评分质量是否改变预判价值"。
+Report H2 separately under all three classifications. It directly tests whether score quality changes the value of anticipation.
 
-**及时用证据的汇总**（描述性，不参与判定）：对每个 q，报告 V_固定 和 V_回应 在 α = 0.3、β = 4 下，对 K 两档和全部 9 档 F 等权平均的值和区间，以及 q = 0.55 与 q = 1.00 之差。
+**Timely evidence.** Report descriptively at each q the means and intervals for V_fixed and V_response, at α = 0.3 and β = 4, equally weighting both K levels and all 9 F levels. Report the difference between q = 0.55 and q = 1.00. These contrasts are outside the decision rule.
 
-**逐格标记**：每格仍按"满足"的定义标记，只用于描述。结果报告中写明格子总数。
+**Cell markers.** Apply the cellwise criterion for descriptive marking only. State the total number of cells.
 
-## 7. 正确性检查
+## 7. Correctness checks
 
-以下各项由运行脚本强制执行，任何一项不通过就终止，不写出结果。
+The runner enforces all checks and stops without writing results on failure.
 
-**最优回应的并列**：β = ∞ 时仍按 `SPEC.md` 第 7 节取编号最小的计划，不为攻击方加并列容差。为了让这条规则在数值上确定：
-- 开发排期完全相同的计划是同一个计划的不同编号。它们的损失和开发成本必须逐位相同，所以其中编号最小的被选中。
-- 各计划的损失和开发成本按固定的逐项顺序累加，不使用求和顺序随实现而变的线性代数例程。行为不同的计划之间的比较，因此在任何机器上都得到同一结果。
+For β = ∞, continue to choose the smallest plan index as specified in Section 7 of `SPEC.md`, with no attacker tie tolerance. Plans with identical schedules are alternative indices for the same behavior and must have bitwise-identical losses and costs. Accumulate losses and costs term by term in a fixed order. This avoids implementation-dependent linear algebra reduction orders when comparing plans with different behavior.
 
-1. **回应不变时预判差为零**：β = 0 时，以及把攻击方回应强制固定为 θ_0 下的分布时，两组选出同一政策，Δ = 0。对全部格子和目录检查（`SPEC.md` 第 7 节第 1 项）。
-2. **独立实现核对**：未看过主实现的另一方，只依据 `SPEC.md` 和本规格，把独立核对实现扩展到公开评分。在 n = 6 的实例上，对 σ > 0 的评分逐期核对攻击收益、开发成本和收录周期（第 2 项）。
-3. **外生日历分布一致**：对全部质量档检查（第 3 项）。
-4. **还原 v4.3**（只用来核对代码，不是检验）：
-   - 先核对已封存的 v4.3 `response_losses.npz` 的 SHA-256。
-   - 取 q = 1.00，用 v4.3 的网格（F / F_0 取 1、0.25、0.05，α、L、K 各两档）和 v4.3 的种子重算。封存矩阵的实例轴先是 50 个选择种子、再是 50 个评估种子，比对的切片是第 0–9 个（选择种子 2000–2009）和第 50–59 个（评估种子 0–9）。
-   - 按封存矩阵的轴顺序比对完整切片：出现非有限值即失败；封存值为 0 时新值必须精确为 0；其余相对差不超过 10^-12。
-   - 再用这 10 个选择种子，分别从封存切片和新矩阵选政策。两边的 θ*、θ_F 和反复重训路径必须完全一致，因为数值在容差内仍可能跨过并列判定的边界。
-5. **共用随机数**：同一实例在四个质量档使用同一组 ε；q = 1.00 时事前层排序与 v4.3 相同。
-6. **时效分解的退化情形**：β = 0 时攻击方不回应，|V_回应| 不超过同格现状组损失的 10^-12。
-7. **公开评分的非退化用例**：
-   - 一个手算小例：公开评分把两个漏洞的优先顺序翻转。断言两类组织事前层的实际修补分配都随之改变，损失仍按真实的 s 加权。
-   - 第 2 项比对的实例中，必须有公开评分排序不同于 s 排序的实例，否则检查失败。
-8. **时效分解的非退化用例**：
-   - 一个 P_1 ≠ P_3 的手算例，核对 V_总、V_固定、V_回应 的数值。把 P_1 和 P_3 用反时，这个用例必须失败。
-   - 独立核对实现在 n = 6 的实例、β = ∞ 下，从逐期轨迹出发独立计算这三个量，与主实现比对（差不超过 10^-9）。两边的最优计划按开发排期比对。比对的情形中必须有两个 L 下最优计划的开发排期不同的情形，否则检查失败。
+1. **Zero anticipation gap under invariant response.** At β = 0 and under responses forced to the θ_0 distribution the two selectors must agree and Δ = 0. Check every cell and both catalogs, as in check 1 of Section 7 of `SPEC.md`.
+2. **Independent reference.** A separate implementer who has not seen the primary code extends the reference using only `SPEC.md` and this protocol. For n = 6 and σ > 0, check attack payoff, development cost, and listing period by period as in check 2 of `SPEC.md`.
+3. **Exogenous calendar distribution.** Apply check 3 of `SPEC.md` at every score quality.
+4. **v4.3 recovery, a code check.**
+   - Verify the SHA-256 of the sealed v4.3 `response_losses.npz`.
+   - At q = 1.00 use the v4.3 grid, with F / F_0 equal to 1, 0.25, and 0.05 and two levels each of α, L, and K. The sealed instance axis contains 50 selection seeds followed by 50 evaluation seeds. Compare positions 0–9 (selection seeds 2000–2009) and 50–59 (evaluation seeds 0–9).
+   - Compare the full slices in the sealed axis order. Reject nonfinite values. When the sealed value is 0, require exactly 0. For all other values the relative difference must be at most 10^-12.
+   - Using the 10 selection seeds, require θ*, θ_F, and the repeated-refitting path to match exactly between the sealed and recomputed slices. A difference within numerical tolerance can still cross a policy tie boundary.
+5. **Common random numbers.** Share ε across the four score qualities. At q = 1.00 the ex ante order must match v4.3.
+6. **Degenerate timing comparison.** At β = 0 the response is invariant. Require |V_response| at most 10^-12 of the corresponding status-quo loss.
+7. **Nondegenerate public-score checks.**
+   - A hand-worked example reverses the priority of two vulnerabilities. Both groups' ex ante allocations must change and loss must still use true s.
+   - At least one instance in check 2 must have a public-score order different from the s order.
+8. **Nondegenerate timing checks.**
+   - A hand-worked example with P_1 ≠ P_3 checks all three quantities. Swapping P_1 and P_3 must fail the test.
+   - At n = 6 and β = ∞, independently calculate all three values from period traces and require a difference at most 10^-9. Compare best responses by their schedules. At least one checked case must have different best-response schedules at the two L values.
+9. **Best-response margin.** At β = ∞ require the highest net payoff in every plan table across policies and catalogs to exceed that of any plan with a different schedule by at least 10^-11 v_unit. Rounding is of order 10^-13 v_unit, so margins near that scale cannot settle which behavior is optimal. On failure stop and use exact arithmetic before continuing. Report the smallest margin over the grid.
 
-9. **最优回应不落在舍入误差内**：β = ∞ 时，每个计划表（每个政策、两种目录）中最优计划的净收益，必须比开发排期不同的其他计划至少高 10^-11 个 v_unit。净收益的浮点舍入约在 10^-13 个 v_unit 的量级，间隔接近这个量级时，浮点计算无法判定哪一种行为才是最优回应。出现这种情况就终止运行，改用精确算术核算后再继续。摘要报告全网格的最小间隔。
+The hand-worked examples for checks 7 and 8 are in the test suite. Run the suite before the grid and stop on failure.
 
-第 7、8 项的手算用例写在测试套件里。运行脚本在计算前先运行测试套件，有失败就终止。
+## 8. Deliverables
 
-## 8. 交付物
+1. Implementation and tests, with all checks in Section 7 passing.
+2. A condition map with estimates, intervals, selected policies, and event frequencies for each cell, plus a JSON summary. Keep raw loss matrices outside the repository and record their hashes in it.
+3. Classification A, B, or C, with the H2 result reported separately.
+4. A descriptive analysis after the grid showing the adopting group's actual share of each period's budget spent on evidence under the anticipating and fixed-input policies in the H1 cells. This analysis is outside the decision rule.
 
-1. 实现与测试，第 7 节各项检查全部通过。
-2. 条件图：每格的各量、区间、所选政策和事件多少，附结果摘要 JSON。原始损失矩阵存放在仓库外，哈希记入仓库。
-3. 一段结论，明确属于甲、乙、丙哪一种，并报告 H2。
-4. 机制说明（描述性，网格运行后计算，不影响判定）：对 H1 合计涉及的格子，列出预判政策与固定输入政策下，采纳组各期实际花在证据层的预算比例。
+## 9. Implementation and workflow
 
-## 9. 分工与流程
+The primary implementation, independent specification-only reference, and review have separate roles. Review the protocol, freeze and tag it, implement, review the implementation, and run. Open results only after all checks pass. Resolve issues before results are opened and preserve the specification and decision rules thereafter.
 
-- **主实现**、**独立核对实现**和**审阅**由三方分别承担；独立核对实现的一方只读规格，不看主实现。
-- 顺序：规格审阅 → 冻结并打标签 → 实现 → 实现审阅 → 运行 → 全部检查通过后才打开结果。
-- 任何一方发现问题，都在打开结果之前修正。结果打开后不修改规格和判定。
+## 10. Scope
 
-## 10. 解释边界
+- The four score qualities are synthetic. A future comparison could use ranking concordance measured by VulnAsOf.
+- ε is independent of all other attributes. Systematic score bias is outside this setup.
+- Selectors use true losses on the selection set. The question is whether tuning a policy parameter under noisy ranking requires anticipating responses. Uncertainty about losses at selection time is outside this setup.
+- The catalog contribution uses the decoupling interpretation in Section 6 of `SPEC.md`.
+- The first-round results informed the primary test setting. All test instances use fresh seeds.
+- The timing decomposition holds the status quo fixed and uses the short-delay response as reference. Other policies need separate decompositions.
 
-- **合成档位**：四个质量档没有按真实评分校准。之后可以与实测的评分排序一致率对照，本规格不就真实评分下结论。
-- **噪声与利用无关**：ε 独立于其他一切属性。真实评分可能有系统性偏差，本规格不检验这种情况。
-- **规划者知道模型**：政策按选择集上的真实损失选择。本规格衡量的是"评分不准时，调政策参数是否需要考虑对手回应"，不是"规划者本身不知道损失权重"的情形。
-- **外生目录**：沿用 `SPEC.md` 第 6 节的解释边界，目录贡献只能解释为"按该定义解除目录耦合后的变化"。
-- **主检验的设定参考了第一轮结果**，所以全部使用新种子。
-- **及时用证据的分解**只在现状政策下、以短时延的计划分布为基准成立，不代表其他政策下的分解。
+## 11. Alternative design considered
 
-## 11. 未采用的方案
+Commit 32b5f6b drafted a study with a specified transition kernel and feedback strength in place of strategic attack response and with sequential defender replanning. The design changed score quality, the feedback mechanism, and adjustment rights simultaneously. Its gains could not be attributed to a single change and would mainly depend on the chosen kernel. It remains a possible algorithm stress test for misspecified feedback. The draft is retained in Git history.
 
-提交 32b5f6b 曾起草过另一份规格：去掉策略性攻击方，改用指定的转移核和反馈强度生成反馈，并让防守方逐期重新规划。没有采用它作为本次检验，原因是它同时改变了事前评分、反馈的生成机制和防守方的调整权限，测到的收益无法归到其中任何一项；而且反馈由研究者指定时，预判收益的大小主要取决于所选的核。那个方案可以留作以后的算法压力测试，用来研究反馈估错时规划器会多损失多少。草案文件已从目录中移除，保留在 git 历史中。
+## 12. Revisions before computing losses on the registered seeds
 
-## 12. 版本改动（均在登记种子上计算任何损失之前）
+### Draft → v5
 
-### 草案 → v5
+The reviewed draft was commit 76c9784.
 
-草案为提交 76c9784，经过独立审阅。v5 相对草案的改动：
+1. Pair H2 across all 9 cost levels with equal weights. The draft used separate quality-specific windows, confounding score and cost differences.
+2. Use the H1 cells for H1b. Add H1c to require support beyond one cell.
+3. Classify an H1 pass with a failed H1b or H1c as B. In the draft that result could be classified as C. Mark the three scope conditions as exploratory.
+4. Specify the v4.3 grid, slices, numeric tolerance, and matching policy choices in check 4 of Section 7. Add the nondegenerate checks 7 and 8.
+5. Clarify the H3 interpretation and the scope of α = 0.3, β = 4.
 
-1. H2 改为在全部 9 档 F 上等权配对比较。草案让两种评分质量各用自己的窗口，差值会混入成本档位的变化。
-2. H1b 改为沿用 H1 的格子。新增 H1c，要求收益不来自单个格子。
-3. "H1 满足而 H1b 或 H1c 不成立"归入乙。草案中这种结果可能被归入丙，写成"没有可用收益"。"适用条件"三项标明为探索性。
-4. 第 7 节第 4 项写明 v4.3 的网格、切片、比对规则，并要求政策选择一致。新增第 7、8 项的非退化用例。
-5. 收紧 H3 的归因写法，以及对 α = 0.3、β = 4 的描述。
+### v5 → v5.1
 
-### v5 → v5.1（实现 2a6356d 经审阅后）
+The implementation reviewed was 2a6356d. The v5 tag was never run on the registered seeds.
 
-v5 标签下没有在登记的种子上运行过。
-
-1. 第 6 节写明窗口并列时的距离按档数计。v5 的文字"离 F_0 最近"可以读成按 F 的数值差，两种读法会选出不同的窗口；"仍并列取 F 较小的"一句只有按档数计时才有意义。
-2. 第 7 节写明最优回应并列的数值处理：排期相同的计划逐位相同，损失和成本按固定顺序累加。第 8 项改为按开发排期比对最优计划、判断非退化覆盖。新增第 9 项，行为不同的计划净收益过于接近时终止运行。
-3. 条件图补上逐格的 V_总、V_固定、V_回应 及区间（第 5 节已要求，v5 的实现只给了汇总）。
+1. Specify distance in grid steps for window ties (Section 6). Distance in the level of F can select a different window, and the lower-F tie-break is meaningful for the grid-step distance.
+2. Specify fixed-order accumulation and bitwise equality for identically scheduled plans in Section 7. Compare schedules in check 8 and require nondegenerate schedule coverage. Add the margin in check 9 for plans with different schedules.
+3. Include cell-level V_total, V_fixed, and V_response with intervals in the condition map, as required in Section 5. The v5 implementation gave only the aggregates.

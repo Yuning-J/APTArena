@@ -1,194 +1,191 @@
-# 公开信号反馈博弈 · 小模型规格 v4（第一轮检验用）
+# Public-signal feedback game, first-round specification v4
 
-状态：v4.3，于计算前冻结。第一轮只用小规模合成实例，不做真实数据校准，不使用任何语言模型推理。模型中的"漏洞"是一组抽象的合成数值，不对应任何真实 CVE、真实系统或利用技术。各版本的改动见第 13 节。
+> English translation prepared after the freeze. The Chinese original is held in the private project archive.
+>
+> - **Freeze tag** `freeze/signal-feedback-spec-v4.3`
+> - **Frozen commit** `53ae4c005bb899e5048403c9b00e11cd564ca4fc`
+> - **Original path** `docs/signal_feedback/SPEC.md`
+> - **SHA-256 of the original file bytes** `6081fb3572fad714e9df5ef3637618160a819e67878598fa61aa84118a22b756`
 
-## 1. 研究问题
+**Status.** Version v4.3 was frozen before computation. The first round uses small synthetic instances without empirical calibration or language-model inference. A vulnerability in this model is a collection of abstract synthetic values. It has no corresponding CVE, real system, or exploitation technique. Section 13 records the revisions.
 
-> 一个由利用证据触发收录、收录后又会加速修补的公开目录，在什么条件下会改变最优修补政策？
+## 1. Research question
 
-文献定位：
-- "集中修补高优先级漏洞，会让低优先级漏洞相对更有吸引力"，Gianini 等（ICTRC 2015）已经提出，并建模了双方的资源约束和先后行动。所以攻击转移本身不是本研究的新意。
-- AI 投入、防守方异质、风险转移，Bono（arXiv 2605.04336）已有讨论。
+> Under what conditions does a public catalog change the optimal patching policy when evidence of exploitation triggers listing and listing accelerates patching?
 
-本研究的辨识点在于**目录的内生性**：收录取决于攻击方的利用被观测到，收录又改变防守方的修补。我们不主张绝对首创。
+Gianini et al. (ICTRC 2015) show that concentrating patching on high-priority vulnerabilities can make lower-priority vulnerabilities relatively more attractive. Their model includes both parties' resource constraints and the timing of their actions. Bono (arXiv:2605.04336) discusses AI investment, heterogeneous defenders, and risk displacement. This study focuses on an endogenous catalog. Observed exploitation determines listing, which in turn changes patching. We make no claim to being the first to study attack displacement or strategic patching.
 
-## 2. 第一轮只回答三件事
+## 2. First-round questions
 
-1. **正确性**：攻击方回应不随政策变化时（理性参数 β = 0，或强制固定为现状政策下的回应），预判差必须恰好为零。
-2. **目录贡献**：内生收录比外生收录，是否额外改变最优政策或预判差？
-3. **部分采纳**：只有部分组织执行该政策时，第 2 项是否仍然成立？
+1. **Correctness.** The anticipation gap must be exactly zero when the attacker response is policy-invariant, either at β = 0 or when the response is forced to be the status-quo response.
+2. **Catalog contribution.** Compare endogenous and exogenous listing to determine whether the catalog mechanism changes the optimal policy or the anticipation gap.
+3. **Partial adoption.** Determine whether the catalog contribution in item 2 holds when only some organizations adopt the policy.
 
-三项都有结论后，才进入第二轮，研究开发成本 F 连续下降的影响（第 10 节）。
+The planned second round considers continuous reductions in development cost F once all three questions have been answered, subject to the rule in Section 10.
 
-## 3. 参与方、时间与事件链
+## 3. Players, time, and event sequence
 
-- 离散周期 t = 0..T-1，T = 8。每个实例有 n = 8 个漏洞（第 11 节的独立核对使用 n = 6）。
-- **漏洞 i** 的属性：发布周期 τ_i；暴露实例数 N_i（"漏洞—主机"实例）；暴露类别 e_i ∈ {公网, 内网}，决定可达比例 ρ_i；可自动化 a_i ∈ {0, 1}；开发难度 c_i；是否有处置措施 m_i ∈ {0, 1}。
-- **单位收益**：s_i = ρ_i · (1 + κ a_i)，κ = 1。s_i 在发布时可见，也是防守方事前层的排序分数。
-- **事件链**（第一轮全部取确定值）：
-  1. 攻击方在开发周期 w_i（由第 7 节的计划与排期规则决定，w_i ≥ τ_i）完成开发，从该期起开始利用；
-  2. 利用持续 D_obs = 1 期后，证据被记录；
-  3. 证据记录后满 L 期，且 m_i = 1，才进入目录。收录周期 λ_i = w_i + D_obs + L；λ_i ≥ T 视为本期界内不收录；
-  4. 收录周期起，采纳组织按政策部署修补。
-- **期内顺序**：第 t 期先结算攻击收益，再执行修补。攻击方在第 t 期从漏洞 i 获得 s_i · U_i(t)，U_i(t) 是第 t 期初两类组织未修补实例数之和；条件是 w_i ≤ t。
-- **防守方损失**：全部攻击收益之和。**攻击方净收益**：攻击收益之和减去已开发漏洞的开发成本 F · c_i · v_unit（v_unit 见 3.1）。开发成本不计入防守方损失。
-- **完全不修补损失**：n · v_unit，即每个漏洞都在发布期开发、且从不修补时的总攻击收益。
+- Time is discrete, t = 0, …, T − 1, with T = 8. Each instance has n = 8 vulnerabilities. The independent implementation in Section 11 checks n = 6.
+- Vulnerability i has publication period τ_i, exposed vulnerability–host instances N_i, exposure class e_i ∈ {internet-facing, internal} determining reachability ρ_i, automatability a_i ∈ {0, 1}, development difficulty c_i, and remedy availability m_i ∈ {0, 1}.
+- Unit payoff is s_i = ρ_i · (1 + κ a_i), with κ = 1. It is visible at publication and is the score used by the defender's ex ante queue.
+- All event times in the first round are deterministic.
+  1. The attacker completes development in period w_i ≥ τ_i under the plan and scheduling rule in Section 7. Exploitation starts that period.
+  2. Evidence is recorded after D_obs = 1 period of exploitation.
+  3. After another L periods, a vulnerability with m_i = 1 is listed in period λ_i = w_i + D_obs + L. Values λ_i ≥ T fall outside the horizon.
+  4. Adopting organizations apply the policy to catalog listings from their listing period onward.
+- Within period t, attack payoff is assessed before patching. For w_i ≤ t, vulnerability i contributes s_i · U_i(t), where U_i(t) is the total unpatched count across the two groups at the start of the period.
+- Defender loss is total gross attack payoff. Attacker net payoff subtracts the cost F · c_i · v_unit for each completed development (see Section 3.1). Development costs enter only the attacker payoff.
+- The no-patching loss is n · v_unit, obtained by developing every vulnerability at publication with no repairs.
 
-### 3.1 实例生成
+### 3.1 Instance generation
 
-每个实例由一个整数种子决定，使用 `numpy.random.default_rng(种子)`，按以下顺序抽取（每项一次抽取长度为 n 的向量）：
+An integer seed initializes `numpy.random.default_rng(seed)`. In the following order, draw one vector of length n for each attribute.
 
-| 属性 | 分布 |
+| Attribute | Distribution |
 | --- | --- |
-| τ_i | {0, 1, 2, 3} 上的均匀整数 |
-| N_i | {20, …, 100} 上的均匀整数 |
-| e_i | 公网概率 0.3；ρ_公网 = 1，ρ_内网 = 0.25 |
-| a_i | 伯努利(0.3) |
-| c_i | 均匀(0.5, 1.5) |
-| m_i | 伯努利(0.8) |
+| τ_i | Uniform integers on {0, 1, 2, 3} |
+| N_i | Uniform integers on {20, …, 100} |
+| e_i | Internet-facing with probability 0.3. Reachability is ρ_internet = 1 and ρ_internal = 0.25. |
+| a_i | Bernoulli(0.3) |
+| c_i | Uniform(0.5, 1.5) |
+| m_i | Bernoulli(0.8) |
 
-- **价值尺度** v_unit = Σ_i s_i N_i (T − τ_i) / n，即每个漏洞在发布期开发、从不修补时攻击收益的平均值。按构造 v_unit > 0，不会出现零尺度实例，也不会因此剔除样本。
-- 这些分布在计算前固定，没有按结果调整；对它们的敏感性分析属于第二轮。
+The payoff scale is v_unit = Σ_i s_i N_i (T − τ_i) / n. It is the mean gross payoff per vulnerability when every development occurs at publication and no patches are applied. By construction v_unit > 0, so the scale requires no sample exclusions. The distributions are fixed before computation. Sensitivity to them is reserved for the planned second round.
 
-## 4. 防守方：预算、政策与采纳
+## 4. Patching budget, policy, and adoption
 
-- **组织群体**：每个漏洞的实例按比例分给两类组织：采纳组 α N_i，执行候选政策 θ；其余组 (1 − α) N_i，执行现状政策 θ_0。两类组织每期的修补预算分别为 α B 和 (1 − α) B，单位是"漏洞—主机"实例。两类组织看到同一份目录。
-- **预算** B = 0.05 · Σ_i N_i（每期）。
-- **基线修补**：每期修补阶段开始时，每类组织对已发布漏洞（t ≥ τ_i）的未修补实例各修补比例 h_0 = 0.05，不占用预算。
-- **政策 θ ∈ {0, 0.1, …, 1}**，每类组织在基线修补之后按自己的 θ 分配自己的预算：
-  1. 证据层：θ × 预算，按本组剩余未修补实例数，比例分给已收录（λ_i ≤ t）的漏洞；若该层预算不少于这些实例总数，则全部修完。
-  2. 事前层：(1 − θ) × 预算加上证据层的结余，按 s_i 从高到低（同分按编号）依次填满已发布漏洞的本组未修补实例。
-  3. 事前层覆盖全部已发布漏洞，因此事前层有结余时所有已发布实例都已修完，证据层不可能再用到这部分结余。两层都用不完的预算作废，不跨期结转。
+- The adopting group has α N_i instances of each vulnerability and executes candidate policy θ. The remaining group has (1 − α) N_i and executes the status quo θ_0. Their per-period budgets are α B and (1 − α) B in vulnerability–host instances. Both groups see the same catalog.
+- The per-period budget is B = 0.05 · Σ_i N_i.
+- At the start of the repair phase in each period, each group repairs a fraction h_0 = 0.05 of its remaining instances of every published vulnerability (t ≥ τ_i). This baseline repair uses none of the budget.
+- Each group then allocates its budget using its own θ ∈ {0, 0.1, …, 1}.
+  1. The evidence tier receives θ times the budget and allocates it to listed vulnerabilities (λ_i ≤ t) in proportion to their remaining unpatched instances in that group. It repairs all listed instances if the tier's budget covers them.
+  2. The ex ante tier receives (1 − θ) times the budget plus any unused evidence-tier budget. It fills the remaining counts of published vulnerabilities in descending order of s_i, breaking ties by index.
+  3. The ex ante tier covers all published vulnerabilities, so a surplus means all published instances have been patched. The evidence tier has no remaining use for this surplus. Unspent budget expires at the end of the period.
 
-## 5. 防守方的几组对照
+## 5. Defender comparisons
 
-固定 F、α、L、K、β 和目录环境后（下文 R_β(θ) 指第 7 节在该 β 下由计划表得到的攻击方计划分布）：
+Hold F, α, L, K, β, and the catalog environment fixed. Write R_β(θ) for the distribution over attacker plans calculated in Section 7.
 
-- **政策是群体层面的**：一个 θ 用于一个情形格的全部实例，按实例平均的期望损失选择。
-- **选择集与评估集分开**：θ*、θ_F 和 θ_PS 都在**选择集**（种子 2000–2049）上确定，固定后在**评估集**（种子 0–49）上计算预判差与区间。这样预判差不会因在同一批实例上挑选又评估而系统性偏高。
-- **现状组**：θ_0 = 0.8。
-- **固定输入组**：防守方知道 θ_0 下攻击方的计划分布 R_β(θ_0)，并假设它不随 θ 改变。θ_F = argmin_θ 平均损失(θ | 计划分布固定为 R_β(θ_0))。
-- **预判组**：θ* = argmin_θ 平均损失(θ, R_β(θ))。
-- **反复重训组**：从 θ_0 出发反复执行 θ_{k+1} = 固定输入最优(R_β(θ_k))，至多 20 步。报告是否收敛到不动点 θ_PS，以及有无循环。只有找到不动点时，才能用"表演性稳定"一词（定义见 Perdomo 等 2020）。
-- **并列**：argmin 有多个并列值时，取离 θ_0 最近的；仍并列时取较小的 θ。与最小值之差不超过最小值绝对值的 10^-9 即视为并列，以免浮点舍入绕过这一规则；最小值为 0 时只认精确相等。实现时先求差再与容差比较。
-- **预判差**：在评估集的每个实例 j 上，Δ_j = 损失_j(θ_F, R_β(θ_F)) − 损失_j(θ*, R_β(θ*))；Δ 为其平均。同时报告绝对值，以及占现状组平均损失的百分比。因为政策在选择集上确定，Δ 在评估集上可以为负。
+- Choose one population policy θ per configuration by minimizing expected loss averaged across instances.
+- Choose θ*, θ_F, and θ_PS on selection seeds 2000–2049. Fix those choices and estimate the anticipation gap and its interval on evaluation seeds 0–49. The independent evaluation set avoids the optimism associated with using the same instances for both tasks.
+- The status quo is θ_0 = 0.8.
+- The fixed-input selector uses the known status-quo plan distribution R_β(θ_0) for every candidate. It sets θ_F = argmin_θ mean loss(θ | plan distribution fixed to R_β(θ_0)).
+- The anticipating selector sets θ* = argmin_θ mean loss(θ, R_β(θ)).
+- Repeated refitting starts from θ_0 and iterates θ_{k+1} = the fixed-input optimum under R_β(θ_k), for at most 20 steps. Report convergence to a fixed point θ_PS and any cycles. The term “performatively stable” applies only when a fixed point is found, as defined by Perdomo et al. (2020).
+- Ties in the minimization go to the θ closest to θ_0, then to the smaller θ. A candidate is tied if its difference from the minimum is at most 10^-9 times the absolute value of that minimum. With a minimum of 0, require exact equality. Compute the difference before comparing it with the tolerance.
+- On evaluation instance j, Δ_j = loss_j(θ_F, R_β(θ_F)) − loss_j(θ*, R_β(θ*)). Let Δ be the mean. Report loss units and the percentage of mean status-quo loss. Because selection precedes evaluation, Δ can be negative.
 
-## 6. 两种目录环境：消融目录反馈
+## 6. Catalog environments
 
-- **内生目录**：按第 3 节，收录周期由攻击方实际执行的计划决定。
-- **外生目录**：收录日历与攻击方当前的计划无关，按内生环境、现状政策 θ_0、同一 F 与 β 下的攻击方计划分布 R_β^内生(θ_0) 抽取：抽到计划 S_0，就使用 S_0 在内生环境中产生的收录日历。攻击方按这一日历分布下的期望值评价自己的计划。β = ∞ 时分布退化为单一计划，等同于"固定为现状组实际发生的收录时间"。
-- **解释边界**：外生目录只对齐现状组收录日历的**边际分布**。日历与攻击方当次的计划解耦后，即使在 θ_0 下，两种环境的攻击方回应、日历与计划的联合分布以及平均损失也可以不同。因此目录贡献只能解释为"按本定义解除目录耦合后的变化"，不能写成"现状损失已经匹配"。
-- 修补预算、政策族、基准情形都与内生环境相同。
-- 收录日历只取决于计划的开发排期，不取决于防守方的修补；所以两种环境的差别完全来自"收录是否随攻击方的计划改变"。
+- In the endogenous catalog, listing follows the plan actually executed, as in Section 3.
+- In the exogenous catalog, draw a calendar independently of the current plan. Draw a plan S_0 from the endogenous status-quo response R_β^endo(θ_0) at the same F and β, then use the listing calendar it produces in the endogenous environment. The attacker evaluates each candidate plan in expectation over that calendar distribution. At β = ∞ the distribution is concentrated on one plan, equivalent to using the listing dates realized by the status quo.
+- This construction matches the marginal distribution of listing calendars under the endogenous status quo. Decoupling permits the attacker response, the joint distribution of calendars and plans, and mean loss to differ even under θ_0. Interpret the catalog contribution as the change induced by this decoupling.
+- The repair budget, policy family, and reference setting are the same in both environments. Listing dates are fully determined by the development schedule. Repairs do not enter the calendar rule.
 
-两种环境各算一个预判差，记作 Δ_endo 和 Δ_exo。
+Compute anticipation gaps Δ_endo and Δ_exo for the two environments. The catalog contribution is Δ_endo − Δ_exo, paired by evaluation instance. Compare θ* across environments as well. If Δ_endo ≈ Δ_exo, any gain is evidence for general strategic patching of the kind studied by Gianini et al. A change in the gap with the catalog mechanism is required to attribute a contribution to public-signal feedback.
 
-**目录贡献** = Δ_endo − Δ_exo，按评估集实例配对计算，同时比较两种环境下 θ* 的差别。如果 Δ_endo ≈ Δ_exo，结果只能说明一般的策略性修补有价值（Gianini 那类机制）；只有差值随目录机制变化，才能把贡献归到公开信号反馈。
+## 7. Attacker response and exact enumeration
 
-## 7. 攻击方回应：量化响应，精确枚举
+Vulnerabilities interact through the shared patching budget. Listing one uses repair capacity and changes exposure to the others. This dependence holds even with unlimited development capacity.
 
-漏洞之间通过防守方的共享预算相互关联：一个漏洞被收录，会占用修补名额，从而改变其他漏洞的剩余暴露。所以即使攻击方没有能力上限，各漏洞的决策也**不相互独立**。第一轮只用能精确枚举的小实例：
+- **Plans.** Each plan is a subset indexed by a bit mask. Plan k includes vulnerability i exactly when bit i of k is 1. For scheduling, order by publication period, then descending s_i · N_i within a period, then by index. Assign each vulnerability to the earliest period no earlier than its publication with unused capacity. The limit K ∈ {∞, 1} allows at most one new development per period when K = 1. Any development that does not fit in T periods is treated as uncompleted and incurs no development cost.
+- **Plan tables.** For each θ and catalog environment, enumerate the 2^n masks and compute attacker net payoff v(S) and defender loss ℓ(S). Exogenous tables average over the listing-calendar distribution.
+- **Quantal response.** Select S with probability proportional to exp(β · (v(S) − max v) / v_unit). Thus at β = 1, a payoff difference of v_unit gives an odds ratio of e. Use β ∈ {0, 1, 4, 16, ∞}.
+  - At β = 0 all plans have equal probability.
+  - At β = ∞ use an exact best response. Break payoff ties by the smallest mask, with the empty plan indexed by 0.
+  Quantal response models bounded rationality in security games and is consistent with the reluctance to switch tools discussed by Allodi et al.
+- **Defender loss in expectation.** Compute Σ_S P(S) · ℓ(S). The fixed-input selector combines the plan probabilities under θ_0 with the plan losses under candidate θ. Probabilities and losses are both indexed by bit mask.
+- Enumerate all 11 values of θ. A policy's table is reused across β wherever the calendar is unchanged. In the exogenous setting the calendar distribution depends on β and the expectations are computed separately.
 
-- **攻击方计划**：一个漏洞子集，以位掩码编号（编号 k 的计划包含漏洞 i，当且仅当 k 的第 i 位为 1）。开发周期由固定规则决定：按发布先后排序，同期按 s_i · N_i 从高到低，再按编号；每个漏洞排在不早于发布期、且仍有能力名额的最早一期。能力上限 K ∈ {∞, 1}，K = 1 指每期最多新开发一个。在 T 期内排不上的漏洞视为未开发，不计开发成本。
-- **计划表**：在给定 θ 和目录环境下，对全部 2^n 个计划求攻击方净收益 v(S) 和防守方损失 ℓ(S)。外生环境的计划表是对收录日历分布取期望后的值。
-- **量化响应**：计划 S 被选中的概率 ∝ exp(β · (v(S) − max v) / v_unit)。以 v_unit 为尺度，β 衡量的是攻击方对"一个典型漏洞量级"的收益差有多敏感：β = 1 时，相差 v_unit 的两个计划概率之比为 e。β 的取值为 {0, 1, 4, 16, ∞}：
-  - β = 0：攻击方完全不回应，按均匀分布选计划；
-  - β = ∞：精确最优回应。多个计划并列最优时，取编号最小的计划（空计划编号为 0）。
+**Mandatory correctness checks.** Run check 2 before the grid and check 3 for every instance and grid cell during the calculation. Apply both cases of check 1 after computing the matrices for every cell, catalog, and β. Abort without writing results if any check fails.
 
-  这类模型在安全博弈文献中用于描述有限理性的攻击者，也对应 Allodi 等实证发现的"不愿换工具"行为。
-- **防守方期望损失**：Σ_S P(S) · ℓ(S)。固定输入组使用 θ_0 下的计划概率，配上候选 θ 下各计划的损失。计划概率与计划表都按位掩码编号索引，不存在行顺序不一致的问题。
-- 防守方政策在 11 个 θ 网格点上逐一枚举。同一 θ 的计划表供所有 β 共用（外生环境的日历分布依赖 β，按 β 分别取期望）。
+1. At β = 0, and when all attacker responses are forcibly set to the distribution under θ_0, the two selectors must choose the same policy and Δ must equal 0.
+2. Check gross attack payoff period by period, development costs, and listing dates on n = 6 instances against an independent implementation written from this specification alone by an implementer who has not seen the primary implementation.
+3. Under θ_0, the exogenous listing-calendar distribution must match the realized endogenous distribution. At β = ∞ the two calendars must be identical. (a) For every calendar compare the two probabilities, allowing a difference of at most 10^-12. (b) Simulate each distinct calendar separately and reweight using the exogenous distribution from (a). Verify that the reconstructed exogenous status-quo plan table matches the primary calculation to within a relative difference of 10^-9.
 
-**正确性检查，必须全部通过才能报告结果。运行脚本强制执行这三项：第 2 项在网格计算前运行；第 3 项在计算中对每个实例、每个情形格检查；第 1 项的两种情形（β = 0，以及把每一行回应强制替换为现状回应）在矩阵算完后对每个情形格、目录和 β 检查。任何一项不通过就终止，不写出结果。**
-1. β = 0 时，以及把攻击方回应强制固定为 θ_0 下的分布时，预判组与固定输入组选出的政策相同，Δ = 0。
-2. 另写一个独立实现（由未看过主实现的另一方，仅依据本规格编写），在 n = 6 的实例上逐期核对攻击收益、开发成本和收录周期。
-3. 现状政策 θ_0 下，外生环境的收录日历分布与内生环境攻击方实际产生的收录日历分布完全一致；β = ∞ 时两者是同一份日历。检查分两步：(a) 把外生计划表实际使用的日历分布，与内生现状回应实现的日历分布逐份日历比对概率（差不超过 10^-12）；(b) 对每份不同的日历单独模拟，按 (a) 中外生日历分布加权，重建外生现状计划表，与主路径结果比对（相对差不超过 10^-9）。
+## 8. First-round grid
 
-## 8. 第一轮情形网格
-
-| 维度 | 取值 |
+| Dimension | Values |
 | --- | --- |
-| F（相对合成锚点 F_0） | 1, 0.25, 0.05 |
-| 采纳比例 α | 0.3, 1 |
-| 收录时延 L | 短（1 期）、长（3 期） |
-| 攻击方能力上限 K | ∞, 1 |
-| 目录环境 | 内生、外生 |
-| 攻击方理性 β | 0, 1, 4, 16, ∞ |
+| F relative to synthetic anchor F_0 | 1, 0.25, 0.05 |
+| Adoption share α | 0.3, 1 |
+| Listing delay L | Short (1 period), long (3 periods) |
+| Development capacity K | ∞, 1 |
+| Catalog | Endogenous, exogenous |
+| Response sensitivity β | 0, 1, 4, 16, ∞ |
 
-- **种子**：评估集 0–49，选择集 2000–2049，F_0 校准集 1000–1049。三组实例互不重叠，所有情形格共用同一批实例。
-- **F_0 是合成锚点**：在校准集上，取内生目录、θ_0、β = ∞、K = ∞、L = 1、α = 1，计算各实例被开发漏洞的比例并取平均；在网格 F ∈ {2^(k/4) : k = −24, …, 24} 上选取平均比例最接近 10% 的 F 作为 F_0，并列时取较大的 F。比例按"被开发漏洞数 / 校准集漏洞总数"的精确分数比较，避免浮点误差把并列判成不并列。它不对应任何经验比例：
-  - EPSS v3 的 6.4% 是特定观测期内**有利用记录**的 CVE 比例，不是潜在的开发比例；
-  - RAND 的 22 天是从**发现可利用漏洞**算起的开发时间，不是从 CVE 公开到首次利用的时长。
+- The disjoint seed sets are 0–49 for evaluation, 2000–2049 for selection, and 1000–1049 for F_0 calibration. All cells reuse the same sets.
+- For F_0 use the endogenous catalog, θ_0, β = ∞, K = ∞, L = 1, and α = 1 on the calibration instances. On F ∈ {2^(k/4) : k = −24, …, 24}, choose the F with mean developed share closest to 10%, breaking ties toward the larger F. Compare exact fractions of developments over all calibration vulnerabilities so rounding cannot change a tie. This is a synthetic anchor.
+  - The 6.4% in EPSS v3 measures CVEs with observed exploitation in a particular period. It does not estimate potential development.
+  - RAND's 22 days is development time measured from discovery of an exploitable vulnerability. It does not measure time from CVE publication to first exploitation.
 
-## 9. 判定（计算前固定）
+## 9. Prespecified decision criteria
 
-- **现状组平均损失**：一律指评估集上内生目录、θ_0、同一 β 下的平均损失；Δ_endo、Δ_exo 和目录贡献都以它为分母。
-- **分母过小的格子**：现状组平均损失低于完全不修补损失平均值的 1% 的格子，不计算百分比，只报告绝对差，并在结果摘要中按 β 单独计数；这类格子在下面的判定中计为"不满足"。
-- **统计**：对每个量，在评估集上按实例配对做 bootstrap（2,000 次重抽，随机数种子 20261126），给出 95% 百分位区间。政策在选择集上已固定，重抽时不重新选择。
-- **一个量在一个格子"满足"**：区间下界大于 0，且点估计 ≥ 该格现状组平均损失的 2%。
-- **一个量在某个 β 下"成立"**：存在某个 L 和某个 K，使得 α = 0.3 和 α = 1 都满足"3 个 F 值中至少有 2 个相邻值满足"。结论中写明是哪些 L、K 档。
-- **结论分三种：**
-  - **A，目录反馈成立**：目录贡献 Δ_endo − Δ_exo 在 β = ∞ 和 β = 4 下**都**成立。进入第二轮。
-  - **B，只有一般策略性修补，或只在完全理性时成立**：不属于 A，但目录贡献、Δ_endo、Δ_exo 中至少一个在 β = ∞ 下成立。结论写明是哪一个，例如"预判有价值，但不能归因于目录反馈"或"只在攻击方完全理性时成立"。带着结果再决定是否继续。
-  - **C，以上都不成立**：结论写为"在这组设定与政策族下，预判带来的收益有限"。除非反复重训组找到了不动点，否则不使用"表演性稳定"一词。
-- β = 0 只作为正确性检查。全部 β 的结果都要报告。
-- 2% 只作为立项门槛。报告一律给出绝对差和区间。
+- The denominator for Δ_endo, Δ_exo, and the catalog contribution is mean evaluation loss under θ_0 in the endogenous catalog at the same β.
+- When that denominator is below 1% of mean no-patching loss, report the gap in loss units without a percentage. Count such cells separately by β and classify them as failing the criterion.
+- Use 2,000 paired bootstrap resamples of evaluation instances with seed 20261126 and 95% percentile intervals. Keep the policies selected on the selection set fixed during resampling.
+- A quantity **meets the criterion** in a cell if the lower interval endpoint is greater than 0 and the point estimate is at least 2% of the cell's mean status-quo loss.
+- A quantity **holds** at a given β if there is a common pair (L, K) such that at both α = 0.3 and α = 1, at least 2 adjacent values among the 3 F values meet the criterion. Report the qualifying L and K.
+- **A — Catalog feedback holds.** The catalog contribution Δ_endo − Δ_exo holds at both β = ∞ and β = 4. Proceed to the planned second round.
+- **B — General strategic patching or a result at exact best response only.** A fails, but at least one of the catalog contribution, Δ_endo, or Δ_exo holds at β = ∞. State which quantity holds and the applicable scope. Review these results before deciding whether to continue.
+- **C — Neither criterion holds.** Report that the gains from anticipation are limited in this model and policy family. Use “performatively stable” only if repeated refitting finds a fixed point.
+- Use β = 0 for correctness and report results at all β. The 2% threshold governs the decision to continue the study. Report estimated differences and intervals in the public results.
 
-## 10. 第二轮（只有第一轮得出 A 时才做）
+## 10. Planned second round if the first round yields A
 
-- 细化 F 网格，研究 AI 压低开发成本的影响，检验"中间段才有预判差"的猜测。
-- 事件时延改为随机，加入"同一产品只开发一个利用"的约束，扩大实例规模（届时需要近似求解，并在小实例上核对误差），并对第 3.1 节的生成分布与第 4 节的预算做敏感性分析。
-- 尝试把第一轮的结果整理成命题：在什么条件下，内生目录会改变最优政策。
-- 用带日期的公开漏洞记录校准事件链各环节的时延分布，例如利用证据日期到 KEV 收录的间隔。"可自动化"标签不全时再补标。
+- Refine the F grid to study reductions in development cost from AI and the hypothesis that anticipation gaps arise in the middle of the cost range.
+- Study stochastic delays, one exploit development per product, larger instances with approximation error checked on small instances, and sensitivity to the distributions and budget in Sections 3.1 and 4.
+- Seek propositions characterizing when an endogenous catalog changes the optimal policy.
+- Consider using VulnAsOf point-in-time data to calibrate delays, such as the time from evidence of exploitation to KEV listing. Consider Qwen if additional automatability annotations are needed.
 
-## 11. 交付物（第一轮）
+## 11. First-round deliverables
 
-1. 实现与测试：独立模块，不依赖实测数据和现有模拟器；第 7 节三项正确性检查全部通过。
-2. 结果表：每格每个 β 的 Δ_endo、Δ_exo、目录贡献、θ*、θ_F、θ_PS（含不收敛标记），给出绝对值、百分比和区间，以及 F_0。
-3. 机制说明：对目录贡献最大的格子，列出攻击方开发集合和收录周期如何随 θ 改变。这是对已冻结结果的描述，在网格运行后单独计算，不影响判定。
-4. 一段结论，明确属于第 9 节的 A、B、C 哪一种。
+1. A standalone implementation and tests, independent of VulnAsOf data and the existing simulator, with all three checks in Section 7 passing.
+2. For every cell and β, a table of Δ_endo, Δ_exo, the catalog contribution, θ*, θ_F, and θ_PS with nonconvergence marked as appropriate. Include differences in loss units, percentages, intervals, and F_0.
+3. A descriptive examination of changes in the development set and listing dates across θ in the cell with the largest catalog contribution. Compute this after the grid is frozen and keep it outside the decision rule.
+4. A statement of which outcome in Section 9 applies: A, B, or C.
 
-判据和网格在计算前推送到远端，最好同时在 OSF 做一份私有登记，作为第三方时间戳。
+The protocol calls for publishing the criteria and grid to the remote repository before computation and suggests a private OSF registration for a third-party timestamp.
 
-## 12. 实现分工
+## 12. Implementation and review roles
 
-- **主实现**：攻击方回应、开发排期、实例生成、事件链与修补模拟、两种目录环境、各组防守方、配对统计和网格运行。
-- **独立核对实现**（由未看过主实现的另一方仅依据本规格编写）：n = 6 实例上逐期的攻击收益、开发成本与收录周期，供第 7 节第 2 项检查使用。
-- **审阅**：独立审阅防守方预算、采纳比例、收录时钟与配对统计。任何一方发现问题，都在计算前修正并重新提交，不在看到结果后修改。
+- The primary implementation covers attacker response, development scheduling, instance generation, the event chain and repair, both catalog environments, defender comparisons, paired statistics, and the grid runner.
+- A separate implementer uses only this specification to produce the period-by-period calculation for n = 6, including gross attack payoff, development cost, and listing dates. This is the reference for check 2 of Section 7.
+- Review covers defender budgets, adoption, the listing clock, and paired statistics. Correct and commit any issues before computation without changing the protocol after inspecting results.
 
-## 13. 版本改动（均在任何网格结果产生之前）
+## 13. Revisions made before any grid results were produced
 
 ### v3 → v4
 
-1. **外生目录在有限 β 下的定义**（第 6 节）：v3 只定义了一份固定日历，有限 β 下现状组是一个分布，估计量不唯一。v4 规定按现状组的计划分布抽取日历，β = ∞ 时与 v3 一致；第 7 节第 3 项检查相应改为分布一致。
-2. **量化响应的尺度**（第 7 节）：v3 用全部漏洞的不修补总收益作尺度，β = 4 时只差一个典型漏洞的两个计划概率之比约为 e^0.5，回应接近均匀，β 网格失去区分度。v4 改用每个漏洞的平均值 v_unit。
-3. **选择集与评估集分开**（第 5 节）：v3 未规定政策在哪批实例上选择。在同一批实例上挑选又评估会使预判差偏高，v4 分开两组种子。
-4. **补全计算前必须固定的参数**：n、实例生成分布、预算、基线修补、D_obs、期内顺序、并列规则、F_0 的校准程序、bootstrap 种子、百分比的分母口径，以及判定中 K 档的处理和 B 类的完整条件。
-5. **计划表接口**按位掩码编号索引（审阅意见：v3 的接口只检查长度，两张表行顺序不同时会静默算错）。
-6. **分工**：环境与防守方也由主实现一方实现，独立核对改由只读规格的另一方编写。
+1. Section 6 defines an exogenous calendar distribution for finite β. Version v3 specified a single frozen calendar, leaving the estimator ambiguous for a distributed status-quo response. The v4 calendar is drawn from the status-quo plan distribution and agrees with v3 at β = ∞. Section 7 check 3 now tests agreement of distributions.
+2. Version v3 scaled quantal response by total no-patching payoff. At β = 4 a one-typical-vulnerability difference gave an odds ratio of approximately e^0.5, making the response close to uniform. Version v4 uses mean no-patching payoff per vulnerability, v_unit.
+3. Section 5 adds separate selection and evaluation sets to limit selection optimism.
+4. Set the remaining parameters before computation, including n, generation distributions, budget, baseline repair, D_obs, within-period order, tie-breaking, the F_0 calibration, bootstrap seed, percentage denominator, the treatment of K, and the full wording of outcome B.
+5. Index the plan table by mask. The prior length-only interface could silently misalign rows.
+6. Assign the environment and defender to the main implementation and the reference implementation to a separate, specification-only implementer.
 
-### v4 → v4.1（v4 实现经审阅后）
+### v4 → v4.1
 
-v4 标签下曾启动过一次网格运行，在写出任何结果之前因下列问题中止，输出目录为空，已删除。
+The v4 grid was started once and stopped before producing results. Its empty output directory was removed.
 
-1. F_0 校准改用精确分数比较距离，忠实执行"并列取较大 F"（第 8 节）。
-2. 事前层预算写成"预算减证据层实际支出"，目录为空时各 θ 的修补完全相同；并列判定加入 10^-9 的相对容差（第 5 节）。
-3. 运行脚本强制执行第 7 节三项检查；第 3 项改为直接核对收录日历分布（第 7 节）。
-4. 结果摘要按 β 单独计数分母过小的格子（第 9 节）。
-5. 补充外生目录的解释边界（第 6 节）。
+1. Calibrate F_0 with exact fractional distances to enforce the rule that ties favor the larger F (Section 8).
+2. Express the ex ante budget as the budget minus actual evidence-tier spending. With an empty catalog every θ gives identical repairs. Add a 10^-9 relative tie tolerance (Section 5).
+3. Enforce all three checks in the runner and check the listing distribution directly (Section 7).
+4. Count small-denominator cells separately by β (Section 9).
+5. State the limits on interpreting the exogenous catalog comparison (Section 6).
 
-### v4.1 → v4.2（v4.1 实现经审阅后）
+### v4.1 → v4.2
 
-v4.1 的网格已完整运行，三项检查当时的实现均通过；输出在任何人打开之前作废，文件与 SHA-256 保留在 apt3_simulation_results/signal-feedback-round-one-20261126-v4.1*，仅供核查，不用于任何结论。
+Version v4.1 completed the full grid and passed the three checks as implemented at that time. Its unopened output was invalidated. Files and SHA-256 records under `apt3_simulation_results/signal-feedback-round-one-20261126-v4.1*` are retained for audit only.
 
-1. 第 1 项的"强制固定为现状回应"情形改由运行脚本对全部情形格检查，不再只靠单元测试（第 7 节）。
-2. 第 3 项增加日历分布的逐份比对；原先只比对期望损失，两份日历恰好给出相同损失时分辨不出（第 7 节）。
-3. 并列容差改为纯相对口径，与规格文字一致；原实现在最小损失小于 1 时实际更宽（第 5 节）。
+1. Apply the forced status-quo response check to all cells in the runner in addition to the unit checks (Section 7).
+2. Compare probabilities for each calendar. Checking expected losses alone could miss a discrepancy when different calendars produce the same loss.
+3. Make the tie tolerance strictly relative. The previous tolerance was wider than specified at minimum losses below 1 (Section 5).
 
-### v4.2 → v4.3（v4.2 实现经审阅后）
+### v4.2 → v4.3
 
-v4.2 的网格已完整运行，输出未被任何人打开即作废，文件与 SHA-256 保留在 apt3_simulation_results/signal-feedback-round-one-20261126-v4.2*，仅供核查。本版改动不涉及损失矩阵的计算，因此 v4.3 的 response_losses.npz 应与 v4.2 逐字节相同，以此作为可复现性检查。
+Version v4.2 completed the full grid. Its unopened output was invalidated and files and SHA-256 records are retained under `apt3_simulation_results/signal-feedback-round-one-20261126-v4.2*` for audit only. The v4.3 changes leave the loss-matrix calculation intact. Reproduction requires the v4.3 `response_losses.npz` to match the v4.2 file byte for byte.
 
-1. 并列判定先求差再比较容差。原写法先把容差加到最小值上，舍入后会让刚超出容差的候选算作并列（第 5 节）。
-2. 第 1 项的强制固定检查同时断言两组选出同一政策，不只断言 Δ = 0（第 7 节）。
-3. 第 3 项检查遇到非有限值时直接报错，不再被取最大值的步骤忽略（第 7 节）。
+1. Compute the difference before comparing with the tie tolerance. Adding the tolerance to the minimum first could round a candidate just outside the tolerance into a tie (Section 5).
+2. Require the same selected policy as well as Δ = 0 in the forced-response check (Section 7).
+3. Fail immediately on nonfinite values in check 3, which the previous maximum operation could silently ignore (Section 7).

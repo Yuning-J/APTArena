@@ -1,204 +1,208 @@
-# 证据优先与评分优先的相对优劣 · 规格 v6
+# Evidence-first versus score-first, specification v6
 
-状态：v6.1，于计算前冻结，标签 `freeze/signal-feedback-spec-v6.1`。冻结时没有在登记的种子上计算过任何损失。各版本的改动见第 12 节。
+> English translation prepared after the freeze. The Chinese original is held in the private project archive.
+>
+> - **Freeze tag** `freeze/signal-feedback-spec-v6.1`
+> - **Frozen commit** `aea800ea935988c8e95fe40c2fe93bae49e06e25`
+> - **Original path** `docs/signal_feedback/POLICY_BOUNDARY_SPEC.md`
+> - **SHA-256 of the original file bytes** `df90e437e360fb9a9dba623f519195280766cbe3e6ab987ea2e8bf84a1dedfb1`
 
-本规格是一项独立的新检验。v4.3 和 v5.1 的规格、结果与结论保持不变。本规格只使用新的合成实例，不使用真实数据，不使用任何语言模型推理。
+**Status.** Version v6.1 was frozen before computing any losses on the registered seeds. Section 12 records the revisions.
 
-## 1. 研究问题
+This is a separate test on new synthetic instances, without empirical data or language-model inference. It preserves the specifications, results, and conclusions of v4.3 and v5.1.
 
-> 攻击方开发利用的成本下降时，"优先修已被利用的漏洞"是否会在某个成本以下输给"按公开评分修"？同一成本下，哪条规则更好是否取决于评分质量？攻击方对各条规则的策略性回应，对这个比较有多大影响？
+## 1. Research questions
 
-- **来源**：v5.1 结果报告第 8 节的追加分析。那是打开结果之后做的，只能算假设。本规格用新种子检验它，检验的格子和方向都取自那次分析。
-- **与前两轮的区别**：前两轮检验的是"预判组相对固定输入组的差"，要先在选择集上选政策。本轮比较的是事先固定的政策，没有选择这一步，所以不需要选择集。
-- **比较的是两条规则的相对优劣。** 本轮不检验中间的预算份额是否比两端更好，只在第 6 节描述。
-- **现实背景**：CISA 在 2026 年用 BOD 26-04 取代 BOD 22-01。新指令保留了 KEV 状态，并把资产暴露、利用可自动化和技术影响一起纳入优先级。本规格只在合成模型里比较规则，不评价指令本身。
+> As exploit development becomes cheaper, does patching listed vulnerabilities first lose to patching by public score below some cost? At a fixed cost, does the better rule depend on score quality? How much does the attacker's response to each rule affect the comparison?
 
-## 2. 沿用的模型
+- The tests use cells and hypothesized directions identified in Section 8 of the v5.1 results, an analysis conducted after those results were opened. This test uses fresh seeds.
+- Earlier rounds compared anticipating and fixed-input selectors whose policies were chosen on a selection set. This round compares fixed rules, so it has no selection set.
+- The test concerns the ordering of the two rules. Section 6 describes intermediate budget shares separately.
+- CISA replaced BOD 22-01 with BOD 26-04 in 2026. The new directive uses KEV status together with asset exposure, exploit automatability, and technical impact. This motivates the question. The experiment compares rules in a synthetic model.
 
-模型与 `SPEC.md` 第 3、4、7 节以及 `SCORE_QUALITY_SPEC.md` 第 3 节相同：事件链、预算、基线修补、两层政策、攻击方计划与量化响应、带噪声的公开评分。
+## 2. Inherited model
 
-与前两轮不同的地方：
-- **只用内生目录。** 每个计划配它自己触发的收录日历，不再计算成对的日历矩阵。
-- **不做政策选择。** 不设固定输入组、预判组和反复重训组。
+Use Sections 3, 4, and 7 of `SPEC.md` and Section 3 of `SCORE_QUALITY_SPEC.md` for the event sequence, budget, baseline repair, two-tier policies, attack plans, quantal response, and noisy public scores.
 
-## 3. 被比较的政策与估计量
+Use only the endogenous catalog. Evaluate every plan with its own listing calendar, so the full plan-by-calendar matrices are unnecessary. The study has no fixed-input, anticipating, or repeated-refitting selector.
 
-| 名称 | 定义 |
+## 3. Policies and estimands
+
+| Policy | Definition |
 | --- | --- |
-| 证据优先 | θ = 1。预算先给已收录的漏洞，按未修补数量平摊，即各已收录漏洞按相同比例修补；有结余再按公开评分排序修其余漏洞 |
-| 评分优先 | θ = 0。全部预算按公开评分排序修，不看是否收录 |
-| 证据加评分 | 基线修补之后，采纳组用自己的预算，先按公开评分从高到低依次修满当期已发布且已收录的漏洞，再按同一顺序修其余已发布的漏洞；同分按编号 |
-| 现状 | θ = 0.8，只用来给损失定尺度，并提供共同回应 |
+| Evidence-first | θ = 1. Allocate the budget first to listed vulnerabilities in proportion to remaining unpatched counts, repairing the same fraction of each. Spend any remainder in publication-score order on the remaining vulnerabilities. |
+| Score-first | θ = 0. Spend the entire budget in publication-score order, regardless of listing. |
+| Evidence-plus-score | After baseline repair, the adopting group uses its own budget to fill published, listed vulnerabilities in descending publication-score order, then other published vulnerabilities in the same order. Break score ties by index. |
+| Status quo | θ = 0.8. Provides the loss scale and the common response. |
 
-- 非采纳组在任何情形下都执行现状政策 θ_0 = 0.8。
-- "证据加评分"是新增的政策，前两轮没有它的任何数据，只作预先指定的描述，不设检验（第 6 节）。
-- 另外计算 θ ∈ {0, 0.1, …, 1} 的全部 11 档，用于描述每格损失最低的 θ。
+- The nonadopting group always uses the status quo θ_0 = 0.8.
+- Evidence-plus-score is new to this round and has no observations from earlier rounds. Its comparisons are prespecified and descriptive (Section 6).
+- Calculate all 11 shares θ ∈ {0, 0.1, …, 1} to describe the lowest-loss share in each cell.
 
-记 ℓ_π(S) 为政策 π 下计划 S 配自己日历时的防守方损失，P_π 为攻击方对政策 π 的计划分布。
+Write ℓ_π(S) for defender loss under policy π when plan S uses its own calendar. Let P_π be the attacker's response distribution to π. Use subscripts E, S, and 0 for evidence-first, score-first, and the status quo.
 
-| 估计量 | 定义 | 含义 |
+| Estimand | Definition | Interpretation |
 | --- | --- | --- |
-| D | Σ_S P_证据(S) ℓ_证据(S) − Σ_S P_评分(S) ℓ_评分(S) | 两条规则各自面对攻击方对它的回应时的损失差 |
-| D_共同 | Σ_S P_现状(S) · [ℓ_证据(S) − ℓ_评分(S)] | 两条规则面对同一份计划分布时的损失差，这份分布是攻击方对现状政策的回应 |
-| D_回应 | D − D_共同 | 攻击方针对各条规则分别调整计划所带来的部分 |
+| D | Σ_S P_E(S) ℓ_E(S) − Σ_S P_S(S) ℓ_S(S) | Difference when each rule faces its own response |
+| D_common | Σ_S P_0(S) · [ℓ_E(S) − ℓ_S(S)] | Difference under a common distribution, the response to the status quo |
+| D_response | D − D_common | Contribution of allowing the attacker to respond separately to each rule |
 
-D 为正表示评分优先更好，为负表示证据优先更好。D_共同 保留了开发成本对事件多少的影响，但不让攻击方针对被比较的规则调整计划。
+Positive D favors score-first and negative D favors evidence-first. D_common preserves how development cost affects event frequency under the reference policy and holds that response fixed across candidates.
 
-## 4. 情形网格
+## 4. Grid
 
-| 维度 | 取值 |
+| Dimension | Values |
 | --- | --- |
-| 评分质量 q | 0.55、0.60、0.70、0.80、0.90、1.00 |
-| 开发成本 F | F_0 · 2^(k/4)，整数 k = −12, …, 8（即 0.125 F_0 到 4 F_0，共 21 档） |
-| 采纳比例 α | 1、0.3 |
-| 收录时延 L | 1、3 |
-| 攻击方能力上限 K | ∞、1 |
-| 攻击方理性 β | 0、1、4、16、∞ |
+| Score quality q | 0.55, 0.60, 0.70, 0.80, 0.90, 1.00 |
+| Development cost F | F_0 · 2^(k/4) for integer k = −12, …, 8, giving 21 levels from 0.125 F_0 to 4 F_0 |
+| Adoption share α | 1, 0.3 |
+| Listing delay L | 1, 3 |
+| Development capacity K | ∞, 1 |
+| Response sensitivity β | 0, 1, 4, 16, ∞ |
 
-- 成本档一律用整数 k 指定。
-- 噪声标准差 σ：质量 0.55、0.70、0.90、1.00 沿用 v5.1 的 6.358716、1.483250、0.527066、0；新增的 0.60 和 0.80 按同一公式为 3.138309 和 0.882668。
-- F_0 = 2^(1/4)，不重新校准。
-- **种子**：400 个实例，种子 40000–40399，全部用于评估。实现阶段的试运行只用 49000–49009。这些种子与此前用过的都不重叠。
-- **主设定**：α = 1、β = 4、L = 1。α = 1 是因为问题问的是整个群体该用哪条规则；β = 4 沿用 v5.1 预设的有限理性情形。
+- Specify cost levels by integer k.
+- The noise standard deviations for qualities 0.55, 0.70, 0.90, and 1.00 are the v5.1 values 6.358716, 1.483250, 0.527066, and 0. The same formula gives 3.138309 and 0.882668 for the new qualities 0.60 and 0.80.
+- Retain F_0 = 2^(1/4) without recalibration.
+- All 400 instances with seeds 40000–40399 are for evaluation. Implementation pilots use only 49000–49009. These seeds do not overlap earlier runs.
+- The main setting is α = 1, β = 4, L = 1. Full adoption addresses which rule the whole population should use. The finite β = 4 setting follows v5.1.
 
-## 5. 预先指定的检验
+## 5. Prespecified tests
 
-**统计**：按实例配对做 bootstrap，5,000 次重抽，随机数种子 20261129，取 95% 百分位区间。一次重抽中，同一实例在合计涉及的所有格子里一起被抽中。
+Use 5,000 paired bootstrap resamples of instances with seed 20261129 and 95% percentile intervals. Within a resample draw the same instances across all cells of a contrast.
 
-**合计**：把指定的格子按实例取平均，其中 K ∈ {∞, 1} 两档等权。分母是这些格子现状损失的平均。分母低于完全不修补损失平均值的 1% 时，只报告绝对差，并计为"不满足"。
+Average the specified cells within each instance, weighting K ∈ {∞, 1} equally. The denominator is the mean status-quo loss in those cells. If it is below 1% of mean no-patching loss, report the difference in loss units only and classify the contrast as failing.
 
-**"满足"**：区间不含 0 且方向与预期一致，点估计的绝对值不低于分母的 2%。2% 是对点估计的门槛，区间是逐点区间。
+A contrast **meets the criterion** if its interval excludes 0 in the prespecified direction and the absolute point estimate is at least 2% of the denominator. The 2% threshold applies to the point estimate. Intervals are pointwise.
 
-全部检验取主设定，检验对象是 D。每项同时逐 K 报告点估计和区间。
+All tests use D in the main setting. Report the estimate and interval for each K separately as well.
 
-### 5.1 主检验
+### 5.1 Primary tests
 
-| 编号 | 质量 | 成本档 k | 预期 | 含义 |
+| ID | Quality | Cost levels k | Direction | Interpretation |
 | --- | --- | --- | --- | --- |
-| C1 | 1.00 | −8、−6、−4（0.25 到 0.5 F_0） | D > 0 | 开发成本低时，评分优先更好 |
-| C2 | 1.00 | 2、4（1.414 和 2 F_0） | D < 0 | 开发稀疏时，即使评分精确，证据优先仍然更好 |
-| C3a | 1.00 | −2（0.707 F_0） | D > 0 | 同一成本下，评分精确时评分优先更好 |
-| C3b | 0.55 | −2（0.707 F_0） | D < 0 | 同一成本下，评分很差时证据优先更好 |
+| C1 | 1.00 | −8, −6, −4 (0.25–0.5 F_0) | D > 0 | Score-first does better at low cost |
+| C2 | 1.00 | 2, 4 (1.414 and 2 F_0) | D < 0 | With sparse development, evidence-first does better even at exact score quality |
+| C3a | 1.00 | −2 (0.707 F_0) | D > 0 | At the fixed cost, score-first does better with exact scores |
+| C3b | 0.55 | −2 (0.707 F_0) | D < 0 | At the same cost, evidence-first does better with poor scores |
 
-C2 没有取更高的成本档，因为那里几乎没有开发事件，现状损失接近 0。
+Higher costs are excluded from C2 because development is rare and status-quo loss is near 0.
 
-**结论分三种：**
-- **确认**：四项全部满足。写作"确认了评分精确时规则优劣随成本区间反转，并确认了同一成本下评分质量改变规则优劣"。
-- **部分确认**：C1 和 C2 都满足，但 C3a 或 C3b 不满足。写作"确认了随成本区间的反转，没有确认评分质量的影响"。
-- **未确认**：C1 或 C2 不满足。
+- **Confirmed.** All four pass. Report a reversal across cost ranges at exact score quality and a change in the preferred rule with score quality at a fixed cost.
+- **Partially confirmed.** C1 and C2 pass, but C3a or C3b fails. Report the reversal across cost ranges without confirmation of the score-quality effect.
+- **Not confirmed.** C1 or C2 fails.
 
-"确认"不等于确认了分界的位置随评分质量移动。即使质量 0.55 在整个网格上都偏向证据优先、没有可定位的分界，四项也可能全部满足。分界位置的先后由 5.2 单独检验。
+A confirmed outcome in 5.1 does not establish that the crossing moves with score quality. All four tests can pass even if evidence-first is preferred across the grid at quality 0.55, with no identifiable crossing there. Test the ordering of crossing brackets separately in 5.2.
 
-### 5.2 附加检验：两档评分的反转区间有先后
+### 5.2 Additional test of the order of reversal brackets
 
-| 编号 | 质量 | 成本档 k | 预期 |
+| ID | Quality | Cost level k | Direction |
 | --- | --- | --- | --- |
-| S1 | 0.70 | −8（0.25 F_0） | D > 0 |
-| S2 | 0.70 | 0（F_0） | D < 0 |
-| S3 | 1.00 | 0（F_0） | D > 0 |
-| S4 | 1.00 | 2（1.414 F_0） | D < 0 |
+| S1 | 0.70 | −8 (0.25 F_0) | D > 0 |
+| S2 | 0.70 | 0 (F_0) | D < 0 |
+| S3 | 1.00 | 0 (F_0) | D > 0 |
+| S4 | 1.00 | 2 (1.414 F_0) | D < 0 |
 
-- 四项全部满足时，写作"质量 0.70 的反转发生在 0.25 F_0 与 F_0 之间，质量 1.00 的发生在 F_0 与 1.414 F_0 之间，前者在后者之下"。
-- 任何一项不满足，就不能写"分界随评分质量移动"，只能按 5.1 的结论表述。
-- 这项检验的结果单独报告，不改变 5.1 的三种结论。
+- If all four meet the criterion, report a reversal between 0.25 F_0 and F_0 at quality 0.70, and between F_0 and 1.414 F_0 at quality 1.00. The first bracket is below the second.
+- If any fails, describe the result under 5.1 without claiming that the boundary moves with score quality.
+- Report this test separately. It leaves the three possible outcomes of 5.1 unchanged.
 
-### 5.3 策略性回应的影响（预先指定的次要分析）
+### 5.3 Effect of strategic response, a prespecified secondary analysis
 
-对 C1 至 C3b 和 S1 至 S4 的每一项合计，同时报告 D_共同 和 D_回应 的点估计与逐点 95% 区间。事先没有这两个量的数据，所以不设方向。措辞按下面的规则：
+For each aggregate C1 through C3b and S1 through S4, report point estimates and pointwise 95% intervals for D_common and D_response. There were no prior data for these quantities, so specify no expected direction. Use these reporting rules:
 
-1. D 与 D_共同 的区间都不含 0 且符号相反：写"策略性回应翻转了这一处的规则优劣"。
-2. 不属于第 1 条，而 D_回应 的区间不含 0 时，再分三种：
-   - D 与 D_共同 的区间都不含 0（此时两者同号）：写"策略性回应改变了差值的大小，没有改变方向"。
-   - D 与 D_共同 的点估计同号，但至少有一个的区间含 0：写"策略性回应改变了差值的大小，两个差值的点估计方向相同"。
-   - D 与 D_共同 的点估计异号，或其中一个为 0：写"策略性回应改变了差值，规则优劣是否翻转未获确认"。
-3. D_回应 的区间含 0：写"没有发现策略性回应的影响"。
+1. If both D and D_common exclude 0 with opposite signs, report “Strategic response reversed the ranking of the rules in this contrast.”
+2. Otherwise, if D_response excludes 0:
+   - If both D and D_common exclude 0, their signs agree. Report “Strategic response changed the magnitude of the difference while its direction remained the same.”
+   - If the signs of the point estimates agree and at least one interval includes 0, report “Strategic response changed the magnitude of the difference. Both point estimates have the same direction.”
+   - If the point estimates have opposite signs or one is 0, report “Strategic response changed the difference. A reversal of the ranking was not confirmed.”
+3. If the interval for D_response includes 0, report “No effect of strategic response was detected.”
 
-这些是次要分析，区间没有做多重比较校正。
+These secondary intervals have no multiple-comparison adjustment.
 
-## 6. 预先指定的描述量（不参与结论）
+## 6. Prespecified descriptive outputs
 
-每格都报告，包括零和负值。第 1、2 项对 D 和 D_共同 各做一份，并排给出。
+Report all cells, including zeros and negative values. Report items 1 and 2 side by side for D and D_common. These outputs do not enter the decision rule.
 
-1. **完整的图**：全部 q、F、K、α、L、β 下的点估计和区间。
-2. **反转的位置**。对每个 (q, K, α, L, β)，把各成本档的点估计从低成本到高成本排开，按下面的规则分类：
-   - **正转负**指一个正值之后、中间只隔着零值、接着出现一个负值。
-   - 只有一处正转负：报告夹着它的两档成本。中间没有零值时，在 log F 上线性插值得到 F*；中间恰有一个零值档时，F* 取该档；中间有连续几个零值档时，报告这几档的范围，图上取范围的几何中点。
-   - 多于一处正转负：全部列出，标记为"多次反转"，图上取成本最低的一处。
-   - 其余情况分别标记：全为零；同号（并写明正负）；只有负转正。
-   - bootstrap 区间只在"该次重抽存在正转负"的条件下计算，取成本最低的一处，同时报告存在正转负的重抽所占比例。
-   - β = ∞ 时损失差可能跨过零值跳变，插值得到的 F* 只供作图。
-3. **与可观测量并列**：反转处两档成本在现状政策下的被开发漏洞比例。模型里的"被开发"和真实数据里的"已观测到被利用"是两种观测口径，只能并列描述，不能当作同一个量。
-4. **每格损失最低的 θ**：在 11 档里取 400 个实例平均损失最低的一档，并报告它与两端政策的损失差。这是在同一批实例上取最小值，只作描述。
-5. **证据加评分**：它相对证据优先、相对评分优先的损失差和区间，各自面对攻击方的回应。
-6. **事件多少**：与 v5.1 第 5 节相同的两个量。
+1. **Full grid.** Plot point estimates and intervals over q, F, K, α, L, and β.
+2. **Crossings.** For each (q, K, α, L, β), order point estimates by increasing cost and classify them as follows.
+   - A positive-to-negative crossing consists of a positive point followed by a negative point with only zeros, if any, in between.
+   - For a single crossing, report the two bracketing cost levels. With no zeros between them, interpolate linearly in log F to estimate F*. With exactly one zero grid point, use that F. With consecutive zero grid points, report their range and plot its geometric midpoint.
+   - For multiple positive-to-negative crossings, list them all, mark the result as multiple crossings, and plot the lowest-cost crossing.
+   - Otherwise distinguish all-zero values, only one sign (report which), and negative-to-positive crossings only.
+   - Compute the bootstrap interval conditional on the resample having a positive-to-negative crossing, taking the lowest-cost one. Also report the share of resamples containing a crossing.
+   - At β = ∞, losses can jump across zero. Interpolated F* is for plotting only.
+3. **Relation to an observable quantity.** At the two costs that bracket a crossing, report the share developed under the status quo. Synthetic development and empirically observed exploitation have different definitions and can be presented alongside each other.
+4. **Lowest-loss θ in each cell.** Among the 11 values choose the lowest mean loss on the 400 evaluation instances and report the differences from the two endpoint policies. This in-sample minimum is descriptive.
+5. **Evidence-plus-score.** Report its loss differences relative to evidence-first and score-first, with intervals. Each policy faces its own response.
+6. **Event frequency.** Report both quantities from Section 5 of v5.1.
 
-## 7. 稳健性变体
+## 7. Robustness variants
 
-以下变体各改动一处，其余与主设定相同，使用同一批种子。每个变体只列出 C1 至 C3b 和 S1 至 S4 这八项合计的方向和区间。它们不参与结论，用来说明结论对模型设定的依赖。
+Change one feature at a time, retain the other main settings, and reuse the same seeds. For each variant report the signs and intervals of the eight aggregates C1 through C3b and S1 through S4. These comparisons describe sensitivity and are outside the decision rule.
 
-| 变体 | 改动 |
+| Variant | Change |
 | --- | --- |
-| 实例规模 | 每实例 12 个漏洞（基准为 8） |
-| 预算偏紧 | B = 0.025 · ΣN（基准为 0.05） |
-| 预算偏松 | B = 0.10 · ΣN |
-| 采纳比例 | α = 0.3 |
-| 收录时延 | L = 3 |
-| 理性 | β = 1、16、∞ 各一次 |
+| Instance size | 12 vulnerabilities per instance (base 8) |
+| Tight budget | B = 0.025 · ΣN (base 0.05) |
+| Loose budget | B = 0.10 · ΣN |
+| Adoption share | α = 0.3 |
+| Listing delay | L = 3 |
+| Response sensitivity | β = 1, 16, and ∞ separately |
 
-后三行已经包含在第 4 节的网格里，这里只是指明要把它们的八项合计单独列出。
+The last three rows are already in the grid in Section 4. Report their eight aggregates separately.
 
-## 8. 正确性检查
+## 8. Correctness checks
 
-以下各项由运行脚本强制执行，任何一项不通过就终止，不写出结果。
+Enforce all checks in the runner. Abort without writing results on failure.
 
-1. **单元测试**：运行脚本在计算前先运行测试套件。其中必须包含一个能手算的汇总用例，覆盖正负两个方向、K 两档等权、分母过小的保护，以及"确认、部分确认、未确认"三种结论。
-2. **独立实现核对**：独立核对实现扩展到"证据加评分"政策，在 n = 6 的实例上逐期比对攻击收益、开发成本和收录周期，包含带噪声的评分。另有一个手算小例，断言"证据加评分"在已收录的漏洞中先修公开评分高的。
-3. **β = 0 时损失不随 F 变化**：攻击方按均匀分布选计划，开发成本不影响防守方损失。各政策的损失在全部成本档上必须逐位相同。
-4. **还原 v5.1**（只用来核对代码）：
-   - 先核对已封存的 v5.1 矩阵的 SHA-256。
-   - 封存矩阵的实例轴先是 200 个选择种子、再是 200 个评估种子。比对的切片是第 0–9 个（种子 31000–31009）和第 200–209 个（种子 30000–30009）。
-   - 封存矩阵的采纳比例顺序是 (0.3, 1)，与本规格的顺序相反，按取值对齐，不按位置对齐。
-   - 比对两份网格共有的格子：质量 0.55、0.70、0.90、1.00，成本档 k = −8, −6, …, 8，全部 α、L、K、β，θ 的 11 档。取封存矩阵中内生目录、同一政策的对角元，与本轮算出的损失比对。
-   - 出现非有限值即失败；封存值为 0 时新值必须精确为 0；其余相对差不超过 10^-12。
-5. **共用随机数**：同一实例在各质量档使用同一组噪声。
-6. **最优回应不落在舍入误差内**：β = ∞ 时，每个政策下最优计划的净收益，必须比开发排期不同的其他计划至少高 10^-11 个 v_unit，否则终止运行。摘要报告最小间隔。
-7. **计算路径一致**：单元测试在小实例上断言，每个计划配自己日历的损失与成对损失矩阵的对角元逐位相同。用例覆盖不同的日历、K 的两档和部分采纳。
+1. **Unit tests.** Run before computation. Include a hand-worked aggregation covering both directions, equal weighting of the two K levels, small-denominator handling, and the confirmed, partially confirmed, and not confirmed outcomes.
+2. **Independent reference.** Extend the reference to evidence-plus-score and check attack payoff, development cost, and listing period by period on n = 6 instances, including noisy scores. A separate hand-worked case checks that evidence-plus-score repairs the highest-scoring listed vulnerability first.
+3. **Losses invariant to F at β = 0.** Plans are drawn uniformly and the attacker cost cannot affect defense loss. Require bitwise-identical losses for each policy over all cost levels.
+4. **v5.1 recovery, a code check.**
+   - Verify SHA-256 of the sealed v5.1 matrices.
+   - The sealed instance axis contains 200 selection seeds followed by 200 evaluation seeds. Compare positions 0–9 (seeds 31000–31009) and 200–209 (seeds 30000–30009).
+   - The sealed adoption order (0.3, 1) is reversed relative to this protocol. Align by value.
+   - Compare shared cells at qualities 0.55, 0.70, 0.90, 1.00 and k = −8, −6, …, 8 for all α, L, K, β, and the 11 θ values. Extract the endogenous own-policy diagonal from the sealed matrices and compare it with the new loss calculation.
+   - Reject nonfinite values. When the sealed value is 0, require exactly 0. For other values relative difference must be at most 10^-12.
+5. **Common random numbers.** Share the noise draw for each instance across qualities.
+6. **Best-response margin.** At β = ∞ the best plan under every policy must exceed the net payoff of plans with a different schedule by at least 10^-11 v_unit. Abort on failure and report the minimum margin in the summary.
+7. **Calculation-path agreement.** Unit tests require bitwise agreement between the own-calendar loss and the diagonal of the paired loss matrix on small instances. Cover different calendars, both K values, and partial adoption.
 
-## 9. 交付物
+## 9. Deliverables
 
-1. 实现与测试，第 8 节各项检查全部通过。
-2. 结果摘要 JSON：5.1 的四项检验和结论，5.2 和 5.3 的结果，第 6 节的描述量，第 7 节的变体。原始损失数组存放在仓库外，哈希记入仓库。
-3. 一段结论，明确属于确认、部分确认、未确认哪一种，并单独说明 5.2 是否满足。
-4. 两张并排的图：横轴开发成本，纵轴评分质量，一张画 D，一张画 D_共同，标出符号和反转的位置。
+1. Implementation and tests with all checks in Section 8 passing.
+2. A JSON summary of the four tests and conclusion from 5.1, the results of 5.2 and 5.3, the descriptive quantities from Section 6, and the variants from Section 7. Store raw loss arrays outside the repository and record their hashes.
+3. The classification as confirmed, partially confirmed, or not confirmed, with the outcome of 5.2 stated separately.
+4. Side-by-side diagrams of D and D_common with development cost on the horizontal axis and score quality on the vertical axis, marking signs and crossing positions.
 
-## 10. 分工与流程
+## 10. Implementation and workflow
 
-与 v5.1 相同：主实现、独立核对实现和审阅由三方分别承担，独立核对实现的一方只读规格。顺序是规格审阅、冻结并打标签、实现、实现审阅、运行，全部检查通过后才打开结果。
+Use the v5.1 division into a primary implementation, independent specification-only reference, and review. Review the specification, freeze and tag it, implement, review the implementation, and run. Open results only after all checks pass.
 
-## 11. 解释边界
+## 11. Scope
 
-- **结论只针对这两条具体的规则。** 这里的证据优先按剩余未修补数量分配，各已收录漏洞按相同比例修补。检验说的是这条规则与评分优先规则的相对优劣，不是"证据没有用"。"证据加评分"普遍优于两端时，两端之间的反转仍然成立，但政策含义必须连同"证据加评分"的表现一起报告。
-- **评分衡量的是损失权重，不是被利用的概率。** 模型里的公开评分是单位损失权重的带噪声版本，接近严重性评分，不代表 EPSS 那类预测利用概率的评分。
-- **合成档位和合成成本。** 质量档位和 F 的尺度都没有按真实数据校准。要判断现实处在哪一侧，还需要识别模型里的开发成本，以及评分对损失权重的准确度。本规格不就此下结论。
-- **只比较固定规则。** 不涉及防守方预判对手回应的收益，那是前两轮的问题。
-- **检验的格子参考了 v5.1 的数据**，所以全部使用新种子。
+- Evidence-first allocates in proportion to remaining counts and patches the same fraction of each listed vulnerability. The test applies to its loss relative to score-first. If evidence-plus-score outperforms the two endpoint policies broadly, a reversal between those endpoints remains a valid comparison of them. Report the policy implications alongside the performance of evidence-plus-score.
+- The publication score measures a noisy version of the unit loss weight. It is closer to a severity score than to an exploitation forecast such as EPSS.
+- The score qualities and development-cost scale are synthetic. Applying the results operationally requires identifying both development costs and the accuracy of scores as rankings of loss weights.
+- This round compares fixed rules. The first two rounds address gains to defenders from anticipating attacker response.
+- The test cells were motivated by v5.1 and all evaluation seeds are new.
 
-## 12. 版本改动（均在登记种子上计算任何损失之前）
+## 12. Revisions before computing losses on the registered seeds
 
-### 草案 → v6
+### Draft → v6
 
-草案为提交 2e80991，经过独立审阅。v6 相对草案的改动：
+The reviewed draft was commit 2e80991.
 
-1. "确认"改为对应实际检验的两个命题，不再写成"分界移动"。分界位置的先后由新增的 5.2 单独检验。
-2. 新增估计量 D_共同 和 D_回应，以及 5.3 的措辞规则。草案只有各自面对回应时的损失差，无法说明策略性回应的影响。
-3. 写明反转位置的分类规则、零值的处理、bootstrap 的条件口径。
-4. 第 8 节第 4 项写明 v5.1 矩阵的切片位置和采纳比例的顺序；第 1 项加入能手算的汇总用例；第 7 项写明用例的覆盖范围。
-5. 成本档改用整数 k 指定；合计写明 K 两档等权并逐 K 报告。
-6. 补充"证据加评分"的精确定义；收紧第 11 节，写明"被开发"与"已观测到被利用"不是同一口径。
+1. Define “confirmed” using the two tested propositions. Add separate 5.2 for the ordering of reversal brackets.
+2. Add D_common and D_response and the wording rules in 5.3. The draft had only the policy-specific loss difference, which could not isolate the effect of strategic response.
+3. Specify crossing classification, treatment of exact zeros, and the conditional bootstrap.
+4. Specify v5.1 positions and adoption order in check 4 of Section 8, a hand-worked aggregate in check 1, and coverage of the unit test in check 7.
+5. Specify cost levels using integer k. Give the two K levels equal aggregate weight and report them separately.
+6. Define evidence-plus-score precisely and distinguish synthetic development from observed exploitation in Section 11.
 
-### v6 → v6.1（实现 6e39d3d 经审阅后）
+### v6 → v6.1
 
-v6 标签下没有在登记的种子上运行过。
+The implementation reviewed was 6e39d3d. The v6 tag was never run on the registered seeds.
 
-1. 5.3 的措辞规则补全。v6 的规则把"D_回应 的区间不含 0，但 D 与 D_共同 没有都显著同号"的情况归入"没有发现影响"，漏掉了已有证据表明差值改变、只是翻转没有确认的情形。v6.1 把它分成五种互不重叠的写法。5.1 和 5.2 没有改动。
-2. 反转位置的记录补上夹在正负两档之间的零值档（第 6 节第 2 项已要求报告范围）。
+1. Complete the wording rules in 5.3. The v6 wording could report no effect if D_response excluded 0 but D and D_common were not both significant in the same direction. It missed cases with evidence that the difference changed but the reversal was unconfirmed. Version v6.1 gives five mutually exclusive cases. Sections 5.1 and 5.2 are unchanged.
+2. Record zero-valued grid points between the positive and negative brackets, as required when reporting the zero range in item 2 of Section 6.
