@@ -22,7 +22,14 @@ TRACKED_PATTERNS = (
     "signal_feedback",
     "experiments/*signal_feedback*",
     "tests/test_signal_feedback_*",
-    "docs/signal_feedback",
+    "docs/signal_feedback/ARTIFACT_README.md",
+    "docs/signal_feedback/SPEC.md",
+    "docs/signal_feedback/SCORE_QUALITY_SPEC.md",
+    "docs/signal_feedback/POLICY_BOUNDARY_SPEC.md",
+    "docs/signal_feedback/RESPONSE_FLIP_SPEC.md",
+    "docs/signal_feedback/EXPLOIT_PREDICTION_SPEC.md",
+    "docs/signal_feedback/EMPIRICAL_SHARES_INPUTS.tsv",
+    "docs/signal_feedback/results",
 )
 README_SOURCE = "docs/signal_feedback/ARTIFACT_README.md"
 REQUIREMENTS = "numpy==2.5.5\nmatplotlib==3.11.2\n"

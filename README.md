@@ -21,13 +21,13 @@ evaluation, which lets the attacker respond to the rule itself.
 | `signal_feedback/` | The model and the analysis code: instance generation, plan simulation, attacker response, decision rules for each experiment. |
 | `experiments/` | Runners for the registered comparisons and the descriptive supplements, plus the figure scripts. |
 | `tests/` | Unit tests, including hand-worked cases and a cross-check against an independent reference implementation. |
-| `docs/signal_feedback/` | Versioned specifications (`*_SPEC.md`), the result notes written after each run (`*_RESULTS.md`), and `results/` with the JSON summaries, SHA-256 lists and figures. |
+| `docs/signal_feedback/` | The English artifact guide, five original-language study protocols, and archived results, figures, checksums and reproduction inputs. |
 
 [`docs/signal_feedback/ARTIFACT_README.md`](docs/signal_feedback/ARTIFACT_README.md) maps each part of
 the manuscript to its specification, runner, summary file and instance seeds.
 
-The specifications and result notes are written in Chinese. The manuscript states every registered
-test in English, and the JSON summaries use English keys.
+The manuscript describes the registered experiments and their results in English. The
+original-language protocols record the prespecified criteria and seeds.
 
 ## Requirements
 
@@ -57,7 +57,7 @@ The public-record inputs can be checked with the bundled aggregate data:
 
     python -m experiments.summarize_signal_feedback_public_records
 
-The [counting rules](docs/signal_feedback/EMPIRICAL_SHARES_SPEC.md#2-从公开记录数出的比例)
+The [counting rules](docs/signal_feedback/ARTIFACT_README.md#public-record-input-counts)
 and [source digests](docs/signal_feedback/EMPIRICAL_SHARES_INPUTS.tsv) describe how to
 recount from the dated NVD and KEV files.
 

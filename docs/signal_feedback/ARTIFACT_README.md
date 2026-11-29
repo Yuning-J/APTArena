@@ -15,12 +15,11 @@ The same files live in the source repository, where the paths below are relative
 | `signal_feedback/` | The model and the analysis code: instance generation, plan simulation, attacker response, decision rules for each experiment. |
 | `experiments/` | Runners for the registered comparisons and descriptive supplements, plus the figure scripts. |
 | `tests/` | Unit tests, including the hand-worked cases and the cross-check against an independent reference implementation. |
-| `docs/signal_feedback/*_SPEC.md` | Versioned specifications. The registered specifications give the tests, decision rules and seeds fixed before evaluation. Descriptive supplements identify any post hoc choices. |
-| `docs/signal_feedback/*_RESULTS.md` | The result notes written after each run. |
+| `docs/signal_feedback/SPEC.md`, `docs/signal_feedback/*_SPEC.md` | Original-language protocols for the five registered rounds, including the criteria and seeds specified before evaluation. |
 | `docs/signal_feedback/results/` | Result summaries (JSON), the SHA-256 lists of each run's outputs, and the figures. |
 
-The specifications and result notes are written in Chinese. The manuscript's evaluation-design
-subsection states every registered test in English, and the JSON summaries use English keys.
+The manuscript presents the model, registered comparisons and results in English. This guide
+maps them to the code and outputs. The Chinese protocols are retained as study records.
 
 ## Requirements
 
@@ -77,10 +76,10 @@ without weakening the original archive checks.
 
 ## Identifiers in the specifications
 
-The specifications, result notes and runners name freeze tags (`freeze/signal-feedback-spec-*`)
-and short commit identifiers. They refer to the development history in which each specification
-was fixed before its evaluation run. That history is not distributed with these files, which are
-its final state, so the tags and identifiers cannot be looked up here.
+Freeze tags (`freeze/signal-feedback-spec-*`), short commit identifiers and some filenames in the
+protocols refer to the development history. The release includes the protocol files, the
+archived JSON summaries and the code needed to reproduce the results. The development history
+and its working notes are held in the project archive.
 
 ## Other items
 
@@ -91,19 +90,63 @@ its final state, so the tags and identifiers cannot be looked up here.
 | Figure of the loss gaps over the cost grid | `experiments.plot_signal_feedback_replay_reversal` |
 | Figure of predictor concordance and rule gain | `experiments.plot_signal_feedback_prediction_quality` |
 | Figure of rule rankings across costs and score qualities | `experiments.plot_signal_feedback_policy_boundary` |
-| Round-by-round refit of the predictor, with pooled and damped refits and the product rule (descriptive) | `RETRAINING_SPEC.md`, `RETRAINING_RESULTS.md`, `experiments.run_signal_feedback_retraining`, `retraining_summary.json`, `retraining_pooled_summary.json`, `retraining_damped_summary.json`, `retraining_product_summary.json`; fit seeds 82000–82399, evaluation 83000–83799 |
-| Replay comparison for the score-ranked evidence tier (descriptive) | `EVIDENCE_PLUS_SCORE_SPEC.md`, `EVIDENCE_PLUS_SCORE_RESULTS.md`, `experiments.run_signal_feedback_evidence_plus_score`, `evidence_plus_score_summary.json`; seeds 88000–88799 |
-| Variant with attribute shares counted in public records (descriptive) | `EMPIRICAL_SHARES_SPEC.md`, `EMPIRICAL_SHARES_RESULTS.md`, `experiments.run_signal_feedback_empirical_shares`, `empirical_shares_summary.json`; fit seeds 86000–86399, evaluation 87000–87799 |
+| Round-by-round refit of the predictor, with pooled and damped refits and the product rule (descriptive) | `experiments.run_signal_feedback_retraining`, `retraining_summary.json`, `retraining_pooled_summary.json`, `retraining_damped_summary.json`, `retraining_product_summary.json`; fit seeds 82000–82399, evaluation 83000–83799 |
+| Replay comparison for the score-ranked evidence tier (descriptive) | `experiments.run_signal_feedback_evidence_plus_score`, `evidence_plus_score_summary.json`; seeds 88000–88799 |
+| Variant with attribute shares counted in public records (descriptive) | `experiments.run_signal_feedback_empirical_shares`, `empirical_shares_summary.json`; fit seeds 86000–86399, evaluation 87000–87799 |
 | Figure of the gain after each refit round | `experiments.plot_signal_feedback_retraining` |
-| Believed adoption share and the split of the loss change (descriptive, on the instances of the evidence-first versus score-first experiment) | `ADOPTION_BELIEF_SPEC.md`, `ADOPTION_BELIEF_RESULTS.md`, `experiments.run_signal_feedback_adoption_belief`, `adoption_belief_summary.json`, `experiments.plot_signal_feedback_adoption_belief` |
-| Sampled attacker response and the exploration with 16 and 32 vulnerabilities | `signal_feedback/plan_sampling.py`, `experiments.explore_signal_feedback_large_instances`, `LARGE_INSTANCES_EXPLORATION.md`, `large_instances_16_exploration.json`, `large_instances_32_exploration.json`; seeds 81000–81059. |
+| Believed adoption share and the split of the loss change (descriptive) | `experiments.run_signal_feedback_adoption_belief`, `adoption_belief_summary.json`, `experiments.plot_signal_feedback_adoption_belief` |
+| Sampled attacker response and the exploration with 16 and 32 vulnerabilities | `signal_feedback/plan_sampling.py`, `experiments.explore_signal_feedback_large_instances`, `large_instances_16_exploration.json`, `large_instances_32_exploration.json`; seeds 81000–81059. |
 | Dispersed-start diagnostics for the 32-vulnerability sampler (Appendix B) | `experiments.diagnose_signal_feedback_plan_sampler`, `large_instances_32_sampler_diagnostics.json` (seeds 81000–81059), and `large_instances_32_sampler_diagnostics_long.json` (81000–81019). |
 
-The sampler diagnostics' `sampler` field records the starts, burn-in, and retained sweeps.
-For the 60-instance run, use `--vulnerability-count 32` and pass the archived
-`large_instances_32_exploration.json` to `--compare`. For the longer run, use
+### Believed adoption
+
+The descriptive sweep reuses the 1,600 instances and three prespecified cost settings from the
+registered response-flip experiment. Actual adoption is fixed at 1. The attacker's believed
+adoption share varies from 0 to 1 in increments of 0.05. The endpoints reproduce fixed-response
+replay and policy-specific evaluation. The sweep uses paired, pointwise 95% bootstrap intervals
+and adds no confirmatory test.
+
+Run `python -m experiments.run_signal_feedback_adoption_belief --output-dir <new-directory>`.
+The summary records the curves, sign changes, loss decomposition and endpoint checks.
+
+### Predictor refits and the score-ranked evidence tier
+
+The refit analysis evaluates ten successive refits at relative costs 0.177, 0.707 and 1.682,
+using separate fitting and evaluation seeds. To reproduce the four archived summaries, run
+`python -m experiments.run_signal_feedback_retraining --output-dir <new-directory>` with each
+pair of `--update` and `--rule` values below. Pooling, damping and the product-rule comparison
+were added after the latest-round probability-only run.
+
+| Update | Rule |
+| --- | --- |
+| `latest` | `probability` |
+| `pooled` | `probability` |
+| `damped` | `probability` |
+| `latest` | `probability_times_public_score` |
+
+Run `python -m experiments.run_signal_feedback_evidence_plus_score --output-dir <new-directory>`
+for the score-ranked evidence tier comparison. It uses 800 new instances and the response-flip
+configuration over all 21 cost levels. The evidence-plus-score rule ranks listed vulnerabilities
+by score first, then spends any remaining budget on unlisted vulnerabilities in score order.
+Both supplements report unadjusted pointwise intervals.
+
+### Larger instances and sampler diagnostics
+
+To compare exact enumeration with sampling on the 60-instance panel, run:
+
+```sh
+python -m experiments.explore_signal_feedback_large_instances \
+    --vulnerability-count 16 --instances 60 --exact --output <file>
+```
+
+Use `--vulnerability-count 32 --instances 60` without `--exact` for the larger sampled
+comparison. For the short diagnostics run `experiments.diagnose_signal_feedback_plan_sampler`
+with `--vulnerability-count 32 --instances 60`, and pass
+`docs/signal_feedback/results/large_instances_32_exploration.json` to `--compare`.
+For the longer diagnostics use
 `--vulnerability-count 32 --instances 20 --burn-in-sweeps 60 --sample-sweeps 120`.
-Use `--output` to write to a fresh path. Wall times are specific to each run.
+Use `--output` to write each summary to a fresh path. The `sampler` field records the starts,
+burn-in and retained sweeps. Wall times are specific to each run.
 
 ## Public-record input counts
 
@@ -111,7 +154,22 @@ Run `python -m experiments.summarize_signal_feedback_public_records` from the bu
 It recomputes the publication-cohort counts, both attribute shares and the KEV listing-lag
 quartiles from the bundled monthly counts and lag histogram. The snapshot filenames, source
 URLs, retrieval times and digests are in `docs/signal_feedback/EMPIRICAL_SHARES_INPUTS.tsv`.
-The selection rules for duplicate CVEs, CVSS vectors and SSVC assessments are in Section 2
-of `EMPIRICAL_SHARES_SPEC.md`. To verify the original sources and rebuild the bundled totals,
-add `--source-dir <historical-feed-directory>`. The source URLs serve as provenance for a
-dated snapshot. They may now serve newer files.
+The counting rules are:
+
+1. Keep the latest NVD record per CVE by `lastModified`. On timestamp ties, later feeds in the
+   manifest win, with the modified feed processed last. After merging, retain records with
+   UTC publication dates from April 14, 2021 through October 26, 2026 and exclude rejected CVEs.
+2. For CVSS v3, prefer Primary entries, then v3.1, then the first entry in feed order. Among
+   CVEs with a selected vector, count how many have `AV:N`.
+3. For SSVC, keep the latest assessment recorded by NVD with exactly one valid Automatable
+   value (yes/no). Prefer dated assessments to undated assessments and use feed order to
+   break timestamp ties. Count the yes decisions among CVEs with a selected assessment.
+4. Join the retained CVEs to CISA's KEV CSV and count entries with `dateAdded` on or before the
+   cutoff. Listing-lag quartiles use linear interpolation on the differences between KEV
+   listing dates and NVD publication dates.
+
+Add `--source-dir <historical-feed-directory>` to verify the original files and recount.
+The URLs identify the sources, whose current downloads can differ from the dated snapshot.
+Run `python -m experiments.run_signal_feedback_empirical_shares --output-dir <new-directory>`
+to reproduce the descriptive variant with the archived shares of 0.74 and 0.23. The model's
+other parameters are those of the registered comparison.
