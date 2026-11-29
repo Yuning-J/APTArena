@@ -257,8 +257,19 @@ def check_round_one_reproduction(sealed_matrices_path, workers):
     digest = hashlib.sha256(sealed_matrices_path.read_bytes()).hexdigest()
     if digest != ROUND_ONE_SEALED_SHA256:
         raise AssertionError(f"check 4 fails: {sealed_matrices_path} is not the sealed v4.3 matrix file")
+    with np.load(sealed_matrices_path, allow_pickle=False) as archive:
+        reference = round_one_reference(archive)
+    return check_round_one_reference(reference, workers)
+
+
+def round_one_reference(archive):
+    """Extract the v4.3 values used by check 4."""
     # Sealed axes: [cost, α, L, K, instance, catalog, rationality, k, j].
-    sealed_losses = np.load(sealed_matrices_path)["response_losses"][:, :, :, :, list(ROUND_ONE_SEALED_POSITIONS)]
+    return {"losses": archive["response_losses"][:, :, :, :, list(ROUND_ONE_SEALED_POSITIONS)]}
+
+
+def check_round_one_reference(reference, workers):
+    sealed_losses = reference["losses"]
 
     round_one_costs = []
     for cost_level in ROUND_ONE_COST_LEVELS:
@@ -655,14 +666,8 @@ def build_summary(grid_outputs, correctness_checks):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--output-directory", type=Path, required=True)
-    parser.add_argument("--round-one-matrices", type=Path, required=True,
-                        help="the sealed v4.3 response_losses.npz that check 4 reproduces")
-    parser.add_argument("--workers", type=int, default=8)
-    arguments = parser.parse_args()
-    arguments.output_directory.mkdir(parents=True, exist_ok=False)
+def run_experiment(output_directory, workers, check_predecessor):
+    output_directory.mkdir(parents=True, exist_ok=False)
 
     tests_run = run_test_suite()
     rows_compared, reference_mismatches = run_reference_cross_check()
@@ -673,12 +678,12 @@ def main():
         raise AssertionError("check 8 fails: " + "; ".join(timeliness_mismatches[:5]))
     seeds = SELECTION_SEEDS + EVALUATION_SEEDS
     check_shared_score_noise(seeds, SCORE_NOISE_SCALES)
-    sealed_values_compared = check_round_one_reproduction(arguments.round_one_matrices, arguments.workers)
+    sealed_values_compared = check_predecessor()
 
     cost_multipliers = []
     for cost_level in COST_LEVELS:
         cost_multipliers.append(cost_level * REFERENCE_COST)
-    grid_outputs = compute_grid(seeds, SCORE_NOISE_SCALES, cost_multipliers, arguments.workers)
+    grid_outputs = compute_grid(seeds, SCORE_NOISE_SCALES, cost_multipliers, workers)
     check_zero_rationality_gaps(grid_outputs.response_losses)
     forced_cases_checked = check_forced_status_quo_gaps(grid_outputs.response_losses, len(SELECTION_SEEDS))
     if grid_outputs.largest_calendar_distribution_gap > CALENDAR_PROBABILITY_TOLERANCE:
@@ -698,7 +703,7 @@ def main():
         ],
     )
     np.savez_compressed(
-        arguments.output_directory / "score_quality_matrices.npz", response_losses=grid_outputs.response_losses,
+        output_directory / "score_quality_matrices.npz", response_losses=grid_outputs.response_losses,
         event_shares=grid_outputs.event_shares, timeliness=grid_outputs.timeliness,
     )
 
@@ -717,10 +722,24 @@ def main():
         "smallest_best_response_margin_in_value_units": grid_outputs.smallest_best_response_margin,
     }
     summary = build_summary(grid_outputs, correctness_checks)
-    summary_path = arguments.output_directory / "score_quality_summary.json"
+    summary_path = output_directory / "score_quality_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
     outcome = summary["tests"]["outcome"]
-    print(f"outcome {outcome['label']} ({outcome['description']}); written to {arguments.output_directory}")
+    print(f"outcome {outcome['label']} ({outcome['description']}); written to {output_directory}")
+
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--output-directory", type=Path, required=True)
+    parser.add_argument("--round-one-matrices", type=Path, required=True,
+                        help="the sealed v4.3 response_losses.npz that check 4 reproduces")
+    parser.add_argument("--workers", type=int, default=8)
+    arguments = parser.parse_args()
+    run_experiment(
+        arguments.output_directory, arguments.workers,
+        lambda: check_round_one_reproduction(arguments.round_one_matrices, arguments.workers),
+    )
 
 
 if __name__ == "__main__":

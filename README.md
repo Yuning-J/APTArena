@@ -39,11 +39,15 @@ From the repository root:
 
 ## Rerunning an experiment
 
-Each runner is a module started from the repository root. Use `python -m <runner> --help`
-for its arguments. The registered runners after the model run require the previous frozen
-array file, verified by SHA-256. This checkout includes the archived summaries and digest
-lists. The frozen arrays are stored separately. Fresh runs can differ in their file hashes
-even when the results agree numerically.
+From the repository root, run all five registered rounds and verify the archived summaries:
+
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m experiments.reproduce_signal_feedback_registered --output-directory ./registered-reproduction --workers 8
+
+The command needs only this checkout and the dependencies above. It validates small archived
+slices at every transition and compares the full summaries, with exact checks for policy
+choices and study decisions. The [artifact guide](docs/signal_feedback/ARTIFACT_README.md#reproduce-the-registered-experiments)
+describes the tolerances and output. The individual runners retain strict SHA-256 verification
+of the full frozen input arrays for archival runs.
 
 The public-record inputs can be checked with the bundled aggregate data:
 

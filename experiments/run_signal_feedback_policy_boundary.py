@@ -273,13 +273,27 @@ def check_score_quality_reproduction(sealed_matrices_path, workers):
     digest = hashlib.sha256(sealed_matrices_path.read_bytes()).hexdigest()
     if digest != SCORE_QUALITY_SEALED_SHA256:
         raise AssertionError(f"check 4 fails: {sealed_matrices_path} is not the sealed v5.1 matrix file")
+    with np.load(sealed_matrices_path, allow_pickle=False) as archive:
+        reference = score_quality_reference(archive)
+    return check_score_quality_reference(reference, workers)
+
+
+def score_quality_reference(archive):
+    """Extract just the v5.1 own-policy losses on the shared configurations."""
     # Sealed axes: [quality, α, K, L, cost, instance, catalog, rationality, k, j].
-    sealed_matrices = np.load(sealed_matrices_path)["response_losses"][
+    sealed_matrices = archive["response_losses"][
         :, :, :, :, :, list(SCORE_QUALITY_SEALED_POSITIONS), CATALOGS.index("endogenous"),
     ]
     policy_indices = np.arange(len(POLICY_GRID))
     sealed_own_policy_losses = sealed_matrices[..., policy_indices, policy_indices]
+    sealed_share_positions = []
+    for adoption_share in ADOPTION_SHARES:
+        sealed_share_positions.append(SCORE_QUALITY_ADOPTION_SHARES.index(adoption_share))
+    return {"losses": sealed_own_policy_losses[:, sealed_share_positions]}
 
+
+def check_score_quality_reference(reference, workers):
+    sealed_losses = reference["losses"]
     shared_variant = Variant(
         "score_quality_cells", DEFAULT_VULNERABILITY_COUNT, BUDGET_SHARE_OF_EXPOSURE, SCORE_QUALITY_QUALITIES,
         SCORE_QUALITY_COST_STEPS,
@@ -287,11 +301,6 @@ def check_score_quality_reproduction(sealed_matrices_path, workers):
     recomputed_losses = compute_grid(SCORE_QUALITY_SEEDS, shared_variant, workers).own_response_losses[
         ..., :len(POLICY_GRID),
     ]
-    sealed_share_positions = []
-    for adoption_share in ADOPTION_SHARES:
-        sealed_share_positions.append(SCORE_QUALITY_ADOPTION_SHARES.index(adoption_share))
-    sealed_losses = sealed_own_policy_losses[:, sealed_share_positions]
-
     mismatches = value_reproduction_mismatches(sealed_losses, recomputed_losses)
     if mismatches:
         raise AssertionError("check 4 fails: " + "; ".join(mismatches))
@@ -469,26 +478,20 @@ def build_summary(base_losses, losses_by_variant, correctness_checks):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--output-directory", type=Path, required=True)
-    parser.add_argument("--score-quality-matrices", type=Path, required=True,
-                        help="the sealed v5.1 score_quality_matrices.npz that check 4 reproduces")
-    parser.add_argument("--workers", type=int, default=8)
-    arguments = parser.parse_args()
-    arguments.output_directory.mkdir(parents=True, exist_ok=False)
+def run_experiment(output_directory, workers, check_predecessor):
+    output_directory.mkdir(parents=True, exist_ok=False)
 
     tests_run = run_unit_tests(TEST_MODULES)
     rows_compared, reference_mismatches = run_reference_cross_check()
     if reference_mismatches:
         raise AssertionError("check 2 fails: " + "; ".join(reference_mismatches[:5]))
     check_shared_score_noise(SEEDS, tuple(NOISE_SCALE_BY_QUALITY.values()))
-    sealed_values_compared = check_score_quality_reproduction(arguments.score_quality_matrices, arguments.workers)
+    sealed_values_compared = check_predecessor()
 
-    base_losses = compute_grid(SEEDS, BASE_VARIANT, arguments.workers)
+    base_losses = compute_grid(SEEDS, BASE_VARIANT, workers)
     losses_by_variant = {}
     for variant in ROBUSTNESS_VARIANTS:
-        losses_by_variant[variant.label] = compute_grid(SEEDS, variant, arguments.workers)
+        losses_by_variant[variant.label] = compute_grid(SEEDS, variant, workers)
 
     smallest_margin = base_losses.smallest_best_response_margin
     check_losses_ignore_cost_at_zero_rationality(base_losses)
@@ -506,7 +509,7 @@ def main():
     for label, variant_losses in losses_by_variant.items():
         saved_arrays[f"{label}_own_response_losses"] = variant_losses.own_response_losses
         saved_arrays[f"{label}_common_response_losses"] = variant_losses.common_response_losses
-    np.savez_compressed(arguments.output_directory / "policy_boundary_losses.npz", **saved_arrays)
+    np.savez_compressed(output_directory / "policy_boundary_losses.npz", **saved_arrays)
 
     correctness_checks = {
         "unit_tests_run": tests_run,
@@ -518,11 +521,25 @@ def main():
         "smallest_best_response_margin_in_value_units": smallest_margin,
     }
     summary = build_summary(base_losses, losses_by_variant, correctness_checks)
-    summary_path = arguments.output_directory / "policy_boundary_summary.json"
+    summary_path = output_directory / "policy_boundary_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
     primary = summary["primary"]
     print(f"verdict {primary['verdict']}; ordering satisfied: {primary['ordering_satisfied']}; "
-          f"written to {arguments.output_directory}")
+          f"written to {output_directory}")
+
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--output-directory", type=Path, required=True)
+    parser.add_argument("--score-quality-matrices", type=Path, required=True,
+                        help="the sealed v5.1 score_quality_matrices.npz that check 4 reproduces")
+    parser.add_argument("--workers", type=int, default=8)
+    arguments = parser.parse_args()
+    run_experiment(
+        arguments.output_directory, arguments.workers,
+        lambda: check_score_quality_reproduction(arguments.score_quality_matrices, arguments.workers),
+    )
 
 
 if __name__ == "__main__":

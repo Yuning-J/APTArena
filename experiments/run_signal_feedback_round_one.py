@@ -266,12 +266,8 @@ def build_summary(response_losses, reference_cost, calibration_shares, correctne
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--output-directory", type=Path, required=True)
-    parser.add_argument("--workers", type=int, default=8)
-    arguments = parser.parse_args()
-    arguments.output_directory.mkdir(parents=True, exist_ok=False)
+def run_experiment(output_directory, workers):
+    output_directory.mkdir(parents=True, exist_ok=False)
 
     rows_compared, reference_mismatches = run_reference_cross_check()
     if reference_mismatches:
@@ -279,7 +275,7 @@ def main():
 
     reference_cost, calibration_shares = calibrate_reference_cost()
     response_losses, largest_distribution_gap, largest_loss_gap = compute_response_losses(
-        reference_cost, arguments.workers,
+        reference_cost, workers,
     )
     check_zero_rationality_gaps(response_losses)
     forced_cases_checked = check_forced_status_quo_gaps(response_losses, len(SELECTION_SEEDS))
@@ -287,7 +283,7 @@ def main():
         raise AssertionError(f"check 3 fails: calendar distributions differ by {largest_distribution_gap:.3g}")
     if largest_loss_gap > CALENDAR_RELATIVE_TOLERANCE:
         raise AssertionError(f"check 3 fails: rebuilt exogenous losses differ by {largest_loss_gap:.3g}")
-    np.savez_compressed(arguments.output_directory / "response_losses.npz", response_losses=response_losses)
+    np.savez_compressed(output_directory / "response_losses.npz", response_losses=response_losses)
 
     correctness_checks = {
         "zero_rationality_gaps_exactly_zero": True,
@@ -298,9 +294,18 @@ def main():
         "largest_rebuilt_exogenous_loss_relative_gap": largest_loss_gap,
     }
     summary = build_summary(response_losses, reference_cost, calibration_shares, correctness_checks)
-    summary_path = arguments.output_directory / "round_one_summary.json"
+    summary_path = output_directory / "round_one_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
-    print(f"F_0 = {reference_cost:.6g}; outcome {summary['outcome']}; written to {arguments.output_directory}")
+    print(f"F_0 = {reference_cost:.6g}; outcome {summary['outcome']}; written to {output_directory}")
+
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--output-directory", type=Path, required=True)
+    parser.add_argument("--workers", type=int, default=8)
+    arguments = parser.parse_args()
+    run_experiment(arguments.output_directory, arguments.workers)
 
 
 if __name__ == "__main__":

@@ -213,13 +213,24 @@ def check_policy_boundary_reproduction(sealed_losses_path):
     digest = hashlib.sha256(sealed_losses_path.read_bytes()).hexdigest()
     if digest != POLICY_BOUNDARY_SEALED_SHA256:
         raise AssertionError(f"check 4 fails: {sealed_losses_path} is not the sealed v6.1 loss file")
-    test_cost_steps = []
-    for test in FLIP_TESTS:
-        test_cost_steps.append(test.cost_step)
-    sealed_arrays = np.load(sealed_losses_path)
-    sealed_own_losses = sealed_registered_losses(sealed_arrays["own_response_losses"], test_cost_steps)
-    sealed_common_losses = sealed_registered_losses(sealed_arrays["common_response_losses"], test_cost_steps)
+    with np.load(sealed_losses_path, allow_pickle=False) as archive:
+        reference = policy_boundary_reference(archive)
+    return check_policy_boundary_reference(reference)
 
+
+def policy_boundary_reference(archive):
+    """Extract the v6.1 losses used to check the three registered cost levels."""
+    cost_steps = tuple(test.cost_step for test in FLIP_TESTS)
+    return {
+        "own_response_losses": sealed_registered_losses(archive["own_response_losses"], cost_steps),
+        "common_response_losses": sealed_registered_losses(archive["common_response_losses"], cost_steps),
+    }
+
+
+def check_policy_boundary_reference(reference):
+    sealed_own_losses = reference["own_response_losses"]
+    sealed_common_losses = reference["common_response_losses"]
+    test_cost_steps = tuple(test.cost_step for test in FLIP_TESTS)
     losses_by_seed = []
     for seed in SEALED_SEEDS:
         losses_by_seed.append(instance_task_outcomes(InstanceTask(seed, REGISTERED, tuple(test_cost_steps))).losses)
@@ -308,16 +319,9 @@ def build_summary(seeds, outcomes_by_label, correctness_checks):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--output-directory", type=Path, required=True)
-    parser.add_argument("--policy-boundary-losses", type=Path, required=True,
-                        help="the sealed v6.1 policy_boundary_losses.npz that check 4 reproduces")
-    parser.add_argument("--workers", type=int, default=8)
-    parser.add_argument("--pilot", action="store_true", help="run the ten pilot seeds instead of the registered ones")
-    arguments = parser.parse_args()
-    seeds = PILOT_SEEDS if arguments.pilot else SEEDS
-    arguments.output_directory.mkdir(parents=True, exist_ok=False)
+def run_experiment(output_directory, workers, check_predecessor, *, pilot=False):
+    seeds = PILOT_SEEDS if pilot else SEEDS
+    output_directory.mkdir(parents=True, exist_ok=False)
 
     tests_run = run_unit_tests(TEST_MODULES)
     rows_compared, reference_mismatches = run_reference_cross_check(REFERENCE_CAPACITIES)
@@ -330,10 +334,10 @@ def main():
     for configuration in described_configurations:
         noise_scales.add(NOISE_SCALE_BY_QUALITY[configuration.quality])
     check_shared_score_noise(seeds, sorted(noise_scales))
-    sealed_losses_compared = check_policy_boundary_reproduction(arguments.policy_boundary_losses)
+    sealed_losses_compared = check_predecessor()
 
     grid_outcomes = compute_outcomes(
-        seeds, described_configurations + (ZERO_RATIONALITY,), COST_STEPS, arguments.workers,
+        seeds, described_configurations + (ZERO_RATIONALITY,), COST_STEPS, workers,
     )
     outcomes_by_label = grid_outcomes.outcomes_by_label
     check_losses_ignore_cost_at_zero_rationality(outcomes_by_label[ZERO_RATIONALITY.label].losses)
@@ -345,7 +349,7 @@ def main():
     for label, outcomes in outcomes_by_label.items():
         saved_arrays[f"{label}_losses"] = outcomes.losses
         saved_arrays[f"{label}_developed_counts"] = outcomes.developed_counts
-    np.savez_compressed(arguments.output_directory / "response_flip_outcomes.npz", **saved_arrays)
+    np.savez_compressed(output_directory / "response_flip_outcomes.npz", **saved_arrays)
 
     correctness_checks = {
         "unit_tests_run": tests_run,
@@ -357,12 +361,27 @@ def main():
         "smallest_best_response_margin_in_value_units": smallest_margin,
     }
     summary = build_summary(seeds, outcomes_by_label, correctness_checks)
-    summary["pilot"] = arguments.pilot
-    summary_path = arguments.output_directory / "response_flip_summary.json"
+    summary["pilot"] = pilot
+    summary_path = output_directory / "response_flip_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
     registered = summary["registered"]
     print(f"verdict {registered['verdict']}; mechanism: {registered['mechanism_test']['wording']}; "
-          f"written to {arguments.output_directory}")
+          f"written to {output_directory}")
+
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--output-directory", type=Path, required=True)
+    parser.add_argument("--policy-boundary-losses", type=Path, required=True,
+                        help="the sealed v6.1 policy_boundary_losses.npz that check 4 reproduces")
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--pilot", action="store_true", help="run the ten pilot seeds instead of the registered ones")
+    arguments = parser.parse_args()
+    run_experiment(
+        arguments.output_directory, arguments.workers,
+        lambda: check_policy_boundary_reproduction(arguments.policy_boundary_losses), pilot=arguments.pilot,
+    )
 
 
 if __name__ == "__main__":

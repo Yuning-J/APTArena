@@ -1,0 +1,70 @@
+{
+  "score_quality": {
+    "source_file": "response_losses.npz",
+    "source_sha256": "e9941fc3922fd9c2f7c216185d8b6d7cb2d6a41d7dcf91cc3068160fd77f5cce",
+    "fixture_sha256": "45886958b4c90a20b4252913e0b3068144496b29c9e8f9cd4cab851b1b700a99",
+    "shapes": {
+      "losses": [
+        3,
+        2,
+        2,
+        2,
+        20,
+        2,
+        5,
+        11,
+        11
+      ]
+    },
+    "value_count": 580800
+  },
+  "policy_boundary": {
+    "source_file": "score_quality_matrices.npz",
+    "source_sha256": "f8789e59a663e93779fc6ea5ea3bb6fe352f37fa27c4554fe02f42baf86ed654",
+    "fixture_sha256": "3c46b2ecf9d5e33ba6facb01c025005ae0811d3911506be9a9999daac114f4f5",
+    "shapes": {
+      "losses": [
+        4,
+        2,
+        2,
+        2,
+        9,
+        20,
+        5,
+        11
+      ]
+    },
+    "value_count": 316800
+  },
+  "response_flip": {
+    "source_file": "policy_boundary_losses.npz",
+    "source_sha256": "2f1381cb1754dd13e89ca9747486b07b5c0bcdc46443a62464f7179e085a4946",
+    "fixture_sha256": "db194162ffd754a885f28451b4999ffd266f92468da259449add194da1bd8867",
+    "shapes": {
+      "own_response_losses": [
+        3,
+        10,
+        3
+      ],
+      "common_response_losses": [
+        3,
+        10,
+        3
+      ]
+    },
+    "value_count": 180
+  },
+  "exploit_prediction": {
+    "source_file": "response_flip_outcomes.npz",
+    "source_sha256": "91ba048f4d3752233f8fc3d8184af1c103b6a98bde0a603d5375c77ad5c63949",
+    "fixture_sha256": "0a08df14595455628a97ab06571d061b63b0ae38c5bf6ac149aa0ba94b2fbf10",
+    "shapes": {
+      "values": [
+        5,
+        3,
+        10
+      ]
+    },
+    "value_count": 150
+  }
+}

@@ -43,13 +43,36 @@ From the bundle's root:
 | Evidence-first versus score-first in replay and after adoption | `RESPONSE_FLIP_SPEC.md` (v7.1) | `experiments.run_signal_feedback_response_flip` | `response_flip_summary.json` | 42000–43599 |
 | Ranking by predicted exploitation probability | `EXPLOIT_PREDICTION_SPEC.md` (v8) | `experiments.run_signal_feedback_exploit_prediction` | `exploit_prediction_summary.json` | fit 62000–62399, evaluation 64000–65599 |
 
-Each runner is started from the bundle's root as `python -m <runner> --help` to see its
-arguments. A full run writes its arrays and summary to a new directory. The digests of the
-original archived runs are in `docs/signal_feedback/results/*_outputs.sha256`.
-The registered analyses after the model run require the preceding frozen array file, verified
-by SHA-256. Those arrays are outside this bundle. A fresh run may produce numerically equivalent
-results with a different hash. The tests, figure scripts, and public-record input summary use
-only the files in the bundle.
+### Reproduce the registered experiments
+
+From a clean checkout or an extracted bundle with the listed dependencies installed, run:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m experiments.reproduce_signal_feedback_registered \
+    --output-directory ./registered-reproduction --workers 8
+```
+
+Use a fresh output directory. This command runs all five rounds on the registered seeds, including
+the registered runners' correctness checks and their scheduled variants. It needs no external
+archives or data. The output contains each round's arrays and summary, plus a `verification.json`
+that records the checks completed at each stage. Allow at least 2 GiB of disk space for the outputs.
+
+The four bundled slices in `docs/signal_feedback/results/reproduction/` contain only the
+archived values checked by the successor rounds. The manifest records their shapes, SHA-256
+digests and the original archive digests. At each link the runner compares the newly generated
+predecessor slice with the archived slice and runs the successor's original cross-round check
+against that same archived slice. The slice checks keep the registered relative tolerance of
+`1e-12`, exact zeros and the original comparison rules for loss differences. The runner compares
+each full statistical summary using relative tolerance `1e-12` and absolute tolerance `1e-10`
+for floating-point quantities. Policy selections and retraining paths, test decisions, labels
+and all other discrete outcomes must match exactly. Two diagnostic counts, unit tests and
+reference trace rows, may increase as coverage expands. The verification report records both
+the archived and reproduced counts.
+
+The original runners still accept the original full predecessor arrays with strict SHA-256
+checks. Their digests are in `docs/signal_feedback/results/*_outputs.sha256`. The public runner
+uses a separate entry point so numerically equivalent reruns can be verified across environments
+without weakening the original archive checks.
 
 ## Identifiers in the specifications
 
