@@ -1,0 +1,690 @@
+{
+  "specification": "ADOPTION_BELIEF_SPEC.md v1, descriptive supplement to freeze/signal-feedback-spec-v7.1",
+  "seeds": [
+    42000,
+    43599
+  ],
+  "pilot": false,
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 20261130
+  },
+  "configuration": {
+    "score_quality": 0.7,
+    "capacity": "inf",
+    "actual_adoption_share": 1.0,
+    "listing_delay": 1,
+    "rationality": 4.0
+  },
+  "believed_shares": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "rules": [
+    "score_first",
+    "evidence_first"
+  ],
+  "margins": [
+    "count",
+    "composition",
+    "conditional_loss"
+  ],
+  "difference": "evidence-first minus score-first loss; positive favors score-first",
+  "cost_levels": [
+    {
+      "cost_step": -3,
+      "curve": [
+        {
+          "believed_share": 0.0,
+          "point": -23.255398140256272,
+          "lower": -28.527225253898912,
+          "upper": -17.79582099990401
+        },
+        {
+          "believed_share": 0.05,
+          "point": -20.766337103634264,
+          "lower": -26.099536294369777,
+          "upper": -15.186084854870229
+        },
+        {
+          "believed_share": 0.1,
+          "point": -18.208715504964257,
+          "lower": -23.63281651480825,
+          "upper": -12.523099515989498
+        },
+        {
+          "believed_share": 0.15,
+          "point": -15.584845015236061,
+          "lower": -21.164163201036637,
+          "upper": -9.763435691451313
+        },
+        {
+          "believed_share": 0.2,
+          "point": -12.897205478006454,
+          "lower": -18.563435646373957,
+          "upper": -6.962320458624935
+        },
+        {
+          "believed_share": 0.25,
+          "point": -10.148445249468253,
+          "lower": -15.90444770239779,
+          "upper": -4.135122524901884
+        },
+        {
+          "believed_share": 0.3,
+          "point": -7.341388867997076,
+          "lower": -13.247024127709228,
+          "upper": -1.244350272460929
+        },
+        {
+          "believed_share": 0.35,
+          "point": -4.479049789661604,
+          "lower": -10.546962787344846,
+          "upper": 1.7200411602691714
+        },
+        {
+          "believed_share": 0.4,
+          "point": -1.5646465715285887,
+          "lower": -7.78524774689901,
+          "upper": 4.779871138362324
+        },
+        {
+          "believed_share": 0.45,
+          "point": 1.3983792060031357,
+          "lower": -4.936868366849102,
+          "upper": 7.872314747104531
+        },
+        {
+          "believed_share": 0.5,
+          "point": 4.40634556730589,
+          "lower": -2.080136106198027,
+          "upper": 11.017385150852355
+        },
+        {
+          "believed_share": 0.55,
+          "point": 7.455316231179625,
+          "lower": 0.8135627576447325,
+          "upper": 14.181630812789097
+        },
+        {
+          "believed_share": 0.6,
+          "point": 10.541093276403016,
+          "lower": 3.7768357826431322,
+          "upper": 17.372075422765757
+        },
+        {
+          "believed_share": 0.65,
+          "point": 13.65921901669107,
+          "lower": 6.749227703364114,
+          "upper": 20.589441600301516
+        },
+        {
+          "believed_share": 0.7,
+          "point": 16.804988603130603,
+          "lower": 9.781550669493873,
+          "upper": 23.895960140919936
+        },
+        {
+          "believed_share": 0.75,
+          "point": 19.973473447620197,
+          "lower": 12.871658539216726,
+          "upper": 27.230233300066544
+        },
+        {
+          "believed_share": 0.8,
+          "point": 23.159554246089638,
+          "lower": 15.968211235593342,
+          "upper": 30.562349697196133
+        },
+        {
+          "believed_share": 0.85,
+          "point": 26.357961485234277,
+          "lower": 19.032465409103477,
+          "upper": 33.93492276721353
+        },
+        {
+          "believed_share": 0.9,
+          "point": 29.563320958606482,
+          "lower": 22.108202424668793,
+          "upper": 37.291626203265054
+        },
+        {
+          "believed_share": 0.95,
+          "point": 32.77020198291717,
+          "lower": 25.175465568472763,
+          "upper": 40.61400894183958
+        },
+        {
+          "believed_share": 1.0,
+          "point": 35.973166634026896,
+          "lower": 28.247379392978548,
+          "upper": 43.940033207888064
+        }
+      ],
+      "sign_changes": {
+        "believed_shares_at_sign_changes": [
+          0.42640285115629295
+        ],
+        "resamples_by_number_of_sign_changes": {
+          "1": 5000
+        },
+        "first_sign_change_interval": {
+          "lower": 0.32129958921010954,
+          "upper": 0.536159117526783,
+          "resamples_with_a_sign_change": 5000
+        }
+      },
+      "margins": {
+        "rules": {
+          "score_first": {
+            "count": {
+              "point": -88.44035785995415,
+              "lower": -92.53568806820984,
+              "upper": -84.52433275082996
+            },
+            "composition": {
+              "point": 46.43619637583021,
+              "lower": 44.14675683453404,
+              "upper": 48.79615545223793
+            },
+            "conditional_loss": {
+              "point": 8.015758861547161e-16,
+              "lower": -1.2824255652869863e-14,
+              "upper": 1.4716793463400018e-14
+            },
+            "total": {
+              "point": -42.00416148412394,
+              "lower": -44.833680260783886,
+              "upper": -39.36944751889913
+            }
+          },
+          "evidence_first": {
+            "count": {
+              "point": 19.12310772371537,
+              "lower": 17.777136183436088,
+              "upper": 20.552870951926447
+            },
+            "composition": {
+              "point": -7.18219580744058,
+              "lower": -7.843963717405078,
+              "upper": -6.556945386113916
+            },
+            "conditional_loss": {
+              "point": 5.283491373884426,
+              "lower": 4.869108087821827,
+              "upper": 5.730454535527199
+            },
+            "total": {
+              "point": 17.224403290159216,
+              "lower": 15.835564073848284,
+              "upper": 18.63332854035186
+            }
+          }
+        },
+        "evidence_first_minus_score_first": {
+          "count": {
+            "point": 107.56346558366953,
+            "lower": 102.75413880380341,
+            "upper": 112.5555628868268
+          },
+          "composition": {
+            "point": -53.61839218327079,
+            "lower": -56.322585951426504,
+            "upper": -51.04026242407123
+          },
+          "conditional_loss": {
+            "point": 5.283491373884425,
+            "lower": 4.869108087821833,
+            "upper": 5.730454535527195
+          },
+          "total": {
+            "point": 59.22856477428315,
+            "lower": 55.62208012541268,
+            "upper": 62.926176888981225
+          }
+        },
+        "largest_gap_between_margins_and_loss_change": 1.3784529073745944e-12
+      },
+      "largest_deviation_from_sealed_endpoints": 0.0
+    },
+    {
+      "cost_step": -10,
+      "curve": [
+        {
+          "believed_share": 0.0,
+          "point": 36.70783259715624,
+          "lower": 31.118932613304416,
+          "upper": 42.50396444138707
+        },
+        {
+          "believed_share": 0.05,
+          "point": 38.56091318225451,
+          "lower": 32.97429197034675,
+          "upper": 44.37163918206628
+        },
+        {
+          "believed_share": 0.1,
+          "point": 40.44587508276159,
+          "lower": 34.82780212606622,
+          "upper": 46.27591103847976
+        },
+        {
+          "believed_share": 0.15,
+          "point": 42.364734688499794,
+          "lower": 36.713344909431605,
+          "upper": 48.205866957127064
+        },
+        {
+          "believed_share": 0.2,
+          "point": 44.31964371593352,
+          "lower": 38.64708314549173,
+          "upper": 50.19219707604057
+        },
+        {
+          "believed_share": 0.25,
+          "point": 46.312891474038,
+          "lower": 40.597483056540625,
+          "upper": 52.18749920612386
+        },
+        {
+          "believed_share": 0.3,
+          "point": 48.34690683808762,
+          "lower": 42.60311376529155,
+          "upper": 54.238340994518
+        },
+        {
+          "believed_share": 0.35,
+          "point": 50.424259670347546,
+          "lower": 44.64652443316857,
+          "upper": 56.305893176261016
+        },
+        {
+          "believed_share": 0.4,
+          "point": 52.54766135288535,
+          "lower": 46.74282524533005,
+          "upper": 58.45313164312274
+        },
+        {
+          "believed_share": 0.45,
+          "point": 54.71996400379645,
+          "lower": 48.89191380970085,
+          "upper": 60.65077063429016
+        },
+        {
+          "believed_share": 0.5,
+          "point": 56.9441578312515,
+          "lower": 51.07518986780358,
+          "upper": 62.902275278938305
+        },
+        {
+          "believed_share": 0.55,
+          "point": 59.223365938426284,
+          "lower": 53.316095141210255,
+          "upper": 65.22569596459122
+        },
+        {
+          "believed_share": 0.6,
+          "point": 61.56083572707199,
+          "lower": 55.62499915224583,
+          "upper": 67.62198382747142
+        },
+        {
+          "believed_share": 0.65,
+          "point": 63.9599258620215,
+          "lower": 57.98803226144894,
+          "upper": 70.07777478239014
+        },
+        {
+          "believed_share": 0.7,
+          "point": 66.42408756249209,
+          "lower": 60.41370029698433,
+          "upper": 72.55851235040265
+        },
+        {
+          "believed_share": 0.75,
+          "point": 68.95683879646036,
+          "lower": 62.93462978308713,
+          "upper": 75.14028988539205
+        },
+        {
+          "believed_share": 0.8,
+          "point": 71.56172980274157,
+          "lower": 65.48964205064522,
+          "upper": 77.73321457294233
+        },
+        {
+          "believed_share": 0.85,
+          "point": 74.24229830157279,
+          "lower": 68.10921587092717,
+          "upper": 80.44164246878833
+        },
+        {
+          "believed_share": 0.9,
+          "point": 77.00201285123374,
+          "lower": 70.81621785328639,
+          "upper": 83.25321379640005
+        },
+        {
+          "believed_share": 0.95,
+          "point": 79.84420315841993,
+          "lower": 73.59583284114974,
+          "upper": 86.15173599794443
+        },
+        {
+          "believed_share": 1.0,
+          "point": 82.77197684870411,
+          "lower": 76.45511110991976,
+          "upper": 89.13995855138523
+        }
+      ],
+      "sign_changes": {
+        "believed_shares_at_sign_changes": [],
+        "resamples_by_number_of_sign_changes": {
+          "0": 5000
+        },
+        "first_sign_change_interval": null
+      },
+      "margins": {
+        "rules": {
+          "score_first": {
+            "count": {
+              "point": -68.10386861475818,
+              "lower": -70.27849483891251,
+              "upper": -65.97277795250378
+            },
+            "composition": {
+              "point": 34.67776447938903,
+              "lower": 33.19974725666295,
+              "upper": 36.198060919652576
+            },
+            "conditional_loss": {
+              "point": 1.0776443547840078e-15,
+              "lower": -9.551891123899604e-15,
+              "upper": 1.1528977082694405e-14
+            },
+            "total": {
+              "point": -33.42610413536915,
+              "lower": -34.404682623928146,
+              "upper": -32.45814266592048
+            }
+          },
+          "evidence_first": {
+            "count": {
+              "point": 16.617804126212796,
+              "lower": 15.963820123567857,
+              "upper": 17.288297315037482
+            },
+            "composition": {
+              "point": -7.006376291115177,
+              "lower": -7.4085949822819,
+              "upper": -6.624326307729136
+            },
+            "conditional_loss": {
+              "point": 3.026612281081088,
+              "lower": 2.8551575549836414,
+              "upper": 3.2127303145773167
+            },
+            "total": {
+              "point": 12.638040116178704,
+              "lower": 12.113842840611051,
+              "upper": 13.174492720366123
+            }
+          }
+        },
+        "evidence_first_minus_score_first": {
+          "count": {
+            "point": 84.72167274097097,
+            "lower": 82.1463913935352,
+            "upper": 87.42810228011083
+          },
+          "composition": {
+            "point": -41.68414077050422,
+            "lower": -43.4718179705209,
+            "upper": -39.92701534754369
+          },
+          "conditional_loss": {
+            "point": 3.0266122810810874,
+            "lower": 2.8551575549836343,
+            "upper": 3.212730314577314
+          },
+          "total": {
+            "point": 46.06414425154786,
+            "lower": 44.707194389716506,
+            "upper": 47.42257372088506
+          }
+        },
+        "largest_gap_between_margins_and_loss_change": 1.1297629498585593e-12
+      },
+      "largest_deviation_from_sealed_endpoints": 0.0
+    },
+    {
+      "cost_step": 0,
+      "curve": [
+        {
+          "believed_share": 0.0,
+          "point": -47.22184285787951,
+          "lower": -51.611999768501484,
+          "upper": -42.79240616504704
+        },
+        {
+          "believed_share": 0.05,
+          "point": -49.465029581792294,
+          "lower": -54.07968636421204,
+          "upper": -44.844326357319595
+        },
+        {
+          "believed_share": 0.1,
+          "point": -51.65696278301905,
+          "lower": -56.49668151199721,
+          "upper": -46.869339810778044
+        },
+        {
+          "believed_share": 0.15,
+          "point": -53.79477022983331,
+          "lower": -58.877984031344205,
+          "upper": -48.77146067242881
+        },
+        {
+          "believed_share": 0.2,
+          "point": -55.876643211233585,
+          "lower": -61.19626514146795,
+          "upper": -50.73166011536744
+        },
+        {
+          "believed_share": 0.25,
+          "point": -57.90170801109438,
+          "lower": -63.40842470010535,
+          "upper": -52.545669445284624
+        },
+        {
+          "believed_share": 0.3,
+          "point": -59.86983869802122,
+          "lower": -65.54253060285882,
+          "upper": -54.30557846386146
+        },
+        {
+          "believed_share": 0.35,
+          "point": -61.78145923565648,
+          "lower": -67.64833350014547,
+          "upper": -55.96482739698086
+        },
+        {
+          "believed_share": 0.4,
+          "point": -63.6373750724801,
+          "lower": -69.75146335407828,
+          "upper": -57.54337473829442
+        },
+        {
+          "believed_share": 0.45,
+          "point": -65.43865538599741,
+          "lower": -71.77345101567002,
+          "upper": -59.098010520435686
+        },
+        {
+          "believed_share": 0.5,
+          "point": -67.18656766781044,
+          "lower": -73.76841820754856,
+          "upper": -60.69323241522836
+        },
+        {
+          "believed_share": 0.55,
+          "point": -68.88255230618456,
+          "lower": -75.67142483483987,
+          "upper": -62.14005910240684
+        },
+        {
+          "believed_share": 0.6,
+          "point": -70.52821789592049,
+          "lower": -77.56218579632257,
+          "upper": -63.54866957866725
+        },
+        {
+          "believed_share": 0.65,
+          "point": -72.12533757636771,
+          "lower": -79.33690852609428,
+          "upper": -64.9240393967934
+        },
+        {
+          "believed_share": 0.7,
+          "point": -73.67583123926366,
+          "lower": -81.09815422623085,
+          "upper": -66.24029566534136
+        },
+        {
+          "believed_share": 0.75,
+          "point": -75.18172602709012,
+          "lower": -82.73352945019403,
+          "upper": -67.54104604890027
+        },
+        {
+          "believed_share": 0.8,
+          "point": -76.64509608331129,
+          "lower": -84.38560847338492,
+          "upper": -68.81754691426325
+        },
+        {
+          "believed_share": 0.85,
+          "point": -78.06799003181814,
+          "lower": -85.99979964087477,
+          "upper": -70.05050425911217
+        },
+        {
+          "believed_share": 0.9,
+          "point": -79.45235949003266,
+          "lower": -87.60182914672323,
+          "upper": -71.25979313526966
+        },
+        {
+          "believed_share": 0.95,
+          "point": -80.80000297517041,
+          "lower": -89.07546278852098,
+          "upper": -72.46396295142654
+        },
+        {
+          "believed_share": 1.0,
+          "point": -82.11253660663992,
+          "lower": -90.51619241851506,
+          "upper": -73.58821439190154
+        }
+      ],
+      "sign_changes": {
+        "believed_shares_at_sign_changes": [],
+        "resamples_by_number_of_sign_changes": {
+          "0": 5000
+        },
+        "first_sign_change_interval": null
+      },
+      "margins": {
+        "rules": {
+          "score_first": {
+            "count": {
+              "point": -3.067563730671527,
+              "lower": -7.967027067831684,
+              "upper": 1.5845871908327782
+            },
+            "composition": {
+              "point": 34.284079086646564,
+              "lower": 31.72985046470885,
+              "upper": 36.96239839014004
+            },
+            "conditional_loss": {
+              "point": 9.061241121820289e-15,
+              "lower": -5.321760207206295e-15,
+              "upper": 2.3051256026177666e-14
+            },
+            "total": {
+              "point": 31.216515355975048,
+              "lower": 26.518473282714826,
+              "upper": 35.92408163665195
+            }
+          },
+          "evidence_first": {
+            "count": {
+              "point": -3.280583523719134,
+              "lower": -4.701463799396164,
+              "upper": -1.795166453703113
+            },
+            "composition": {
+              "point": -2.2320620718095365,
+              "lower": -2.7662502022582958,
+              "upper": -1.7119119742637583
+            },
+            "conditional_loss": {
+              "point": 1.8384672027433226,
+              "lower": 1.486541887211761,
+              "upper": 2.1945448404088688
+            },
+            "total": {
+              "point": -3.6741783927853477,
+              "lower": -5.2582796012746655,
+              "upper": -2.0592533284718764
+            }
+          }
+        },
+        "evidence_first_minus_score_first": {
+          "count": {
+            "point": -0.21301979304760635,
+            "lower": -5.718909325777537,
+            "upper": 5.507565497119571
+          },
+          "composition": {
+            "point": -36.5161411584561,
+            "lower": -39.33691607423016,
+            "upper": -33.76945960861309
+          },
+          "conditional_loss": {
+            "point": 1.8384672027433135,
+            "lower": 1.486541887211763,
+            "upper": 2.1945448404088714
+          },
+          "total": {
+            "point": -34.8906937487604,
+            "lower": -40.533878698901454,
+            "upper": -29.280243889200015
+          }
+        },
+        "largest_gap_between_margins_and_loss_change": 1.63158375698913e-12
+      },
+      "largest_deviation_from_sealed_endpoints": 0.0
+    }
+  ]
+}

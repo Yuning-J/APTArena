@@ -1,0 +1,6631 @@
+{
+  "specification_tag": "freeze/signal-feedback-spec-v4.3",
+  "correctness_checks": {
+    "zero_rationality_gaps_exactly_zero": true,
+    "forced_status_quo_cases_with_zero_gaps": 240,
+    "reference_rows_compared": 12288,
+    "reference_mismatches": 0,
+    "largest_calendar_probability_gap": 0.0,
+    "largest_rebuilt_exogenous_loss_relative_gap": 4.647262542280777e-15
+  },
+  "reference_cost": 1.189207115002721,
+  "calibration": [
+    {
+      "cost_multiplier": 0.015625,
+      "developed_share": 1.0
+    },
+    {
+      "cost_multiplier": 0.018581361171917516,
+      "developed_share": 1.0
+    },
+    {
+      "cost_multiplier": 0.02209708691207961,
+      "developed_share": 1.0
+    },
+    {
+      "cost_multiplier": 0.026278012976678578,
+      "developed_share": 1.0
+    },
+    {
+      "cost_multiplier": 0.03125,
+      "developed_share": 1.0
+    },
+    {
+      "cost_multiplier": 0.03716272234383503,
+      "developed_share": 1.0
+    },
+    {
+      "cost_multiplier": 0.04419417382415922,
+      "developed_share": 1.0
+    },
+    {
+      "cost_multiplier": 0.052556025953357156,
+      "developed_share": 1.0
+    },
+    {
+      "cost_multiplier": 0.0625,
+      "developed_share": 0.9975
+    },
+    {
+      "cost_multiplier": 0.07432544468767006,
+      "developed_share": 0.995
+    },
+    {
+      "cost_multiplier": 0.08838834764831845,
+      "developed_share": 0.995
+    },
+    {
+      "cost_multiplier": 0.10511205190671431,
+      "developed_share": 0.9925
+    },
+    {
+      "cost_multiplier": 0.125,
+      "developed_share": 0.98
+    },
+    {
+      "cost_multiplier": 0.14865088937534013,
+      "developed_share": 0.97
+    },
+    {
+      "cost_multiplier": 0.1767766952966369,
+      "developed_share": 0.9325
+    },
+    {
+      "cost_multiplier": 0.21022410381342863,
+      "developed_share": 0.9125
+    },
+    {
+      "cost_multiplier": 0.25,
+      "developed_share": 0.885
+    },
+    {
+      "cost_multiplier": 0.29730177875068026,
+      "developed_share": 0.8225
+    },
+    {
+      "cost_multiplier": 0.3535533905932738,
+      "developed_share": 0.7375
+    },
+    {
+      "cost_multiplier": 0.42044820762685725,
+      "developed_share": 0.6825
+    },
+    {
+      "cost_multiplier": 0.5,
+      "developed_share": 0.585
+    },
+    {
+      "cost_multiplier": 0.5946035575013605,
+      "developed_share": 0.5025
+    },
+    {
+      "cost_multiplier": 0.7071067811865476,
+      "developed_share": 0.3775
+    },
+    {
+      "cost_multiplier": 0.8408964152537145,
+      "developed_share": 0.2725
+    },
+    {
+      "cost_multiplier": 1.0,
+      "developed_share": 0.175
+    },
+    {
+      "cost_multiplier": 1.189207115002721,
+      "developed_share": 0.1175
+    },
+    {
+      "cost_multiplier": 1.4142135623730951,
+      "developed_share": 0.08
+    },
+    {
+      "cost_multiplier": 1.681792830507429,
+      "developed_share": 0.04
+    },
+    {
+      "cost_multiplier": 2.0,
+      "developed_share": 0.01
+    },
+    {
+      "cost_multiplier": 2.378414230005442,
+      "developed_share": 0.0025
+    },
+    {
+      "cost_multiplier": 2.8284271247461903,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 3.363585661014858,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 4.0,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 4.756828460010884,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 5.656854249492381,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 6.727171322029716,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 8.0,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 9.513656920021768,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 11.313708498984761,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 13.454342644059432,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 16.0,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 19.027313840043536,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 22.627416997969522,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 26.908685288118864,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 32.0,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 38.05462768008707,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 45.254833995939045,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 53.81737057623773,
+      "developed_share": 0.0
+    },
+    {
+      "cost_multiplier": 64.0,
+      "developed_share": 0.0
+    }
+  ],
+  "seeds": {
+    "evaluation": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "selection": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028,
+      2029,
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040,
+      2041,
+      2042,
+      2043,
+      2044,
+      2045,
+      2046,
+      2047,
+      2048,
+      2049
+    ],
+    "calibration": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049
+    ]
+  },
+  "instance_count": 100,
+  "small_denominator_cell_counts": {
+    "0": 0,
+    "1": 0,
+    "4": 0,
+    "16": 0,
+    "inf": 0
+  },
+  "holding_delay_capacity_levels": {
+    "catalog_contribution@0": [],
+    "catalog_contribution@1": [],
+    "catalog_contribution@4": [],
+    "catalog_contribution@16": [],
+    "catalog_contribution@inf": [],
+    "endogenous_gap@0": [],
+    "endogenous_gap@1": [],
+    "endogenous_gap@4": [],
+    "endogenous_gap@16": [],
+    "endogenous_gap@inf": [],
+    "exogenous_gap@0": [],
+    "exogenous_gap@1": [],
+    "exogenous_gap@4": [],
+    "exogenous_gap@16": [],
+    "exogenous_gap@inf": []
+  },
+  "outcome": "C",
+  "cells": [
+    {
+      "cost_level": 1.0,
+      "adoption_share": 0.3,
+      "listing_delay": 1,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 511.349989501104,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 431.04028054317297,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 281.87246335672774,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0,
+                1.0,
+                0.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 216.16172390632383,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.9,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0,
+                0.0,
+                1.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.43491158137755626,
+              "lower": -1.4114039923246917,
+              "upper": 2.516853117723673,
+              "percent_of_status_quo": 0.2011973135290271,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.43491158137755626,
+              "lower": -1.4114039923246917,
+              "upper": 2.516853117723673,
+              "percent_of_status_quo": 0.2011973135290271,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 206.76724182559886,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0,
+                1.0,
+                0.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -5.023822417993549,
+              "lower": -29.673172439794662,
+              "upper": 14.615422076866002,
+              "percent_of_status_quo": -2.42969939224269,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": -5.023822417993549,
+              "lower": -29.673172439794662,
+              "upper": 14.615422076866002,
+              "percent_of_status_quo": -2.42969939224269,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 1.0,
+      "adoption_share": 0.3,
+      "listing_delay": 1,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.36967997129204,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 364.61993446690155,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.2,
+              "retraining_path": [
+                0.8,
+                0.2,
+                1.0,
+                0.1,
+                1.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.7834598983345102,
+              "lower": -0.03461579331572854,
+              "upper": 1.6485672672424505,
+              "percent_of_status_quo": 0.21487028663969798,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.7834598983345102,
+              "lower": -0.03461579331572854,
+              "upper": 1.6485672672424505,
+              "percent_of_status_quo": 0.21487028663969798,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 252.54879069702227,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 5.3198254009289645,
+              "lower": -5.119501937099761,
+              "upper": 17.11415754154128,
+              "percent_of_status_quo": 2.1064545136987225,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 5.3198254009289645,
+              "lower": -5.119501937099761,
+              "upper": 17.11415754154128,
+              "percent_of_status_quo": 2.1064545136987225,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 206.6521886769294,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0,
+                1.0,
+                0.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -3.419040756091818,
+              "lower": -9.176908988188117,
+              "upper": 2.3183727661093902,
+              "percent_of_status_quo": -1.6544904643797362,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 3.419040756091818,
+              "lower": -2.3183727661093907,
+              "upper": 9.176908988188115,
+              "percent_of_status_quo": 1.6544904643797362,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 197.76568685470946,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0,
+                0.0,
+                1.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.9,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -0.3874180674399417,
+              "lower": -15.070241506683285,
+              "upper": 14.944691072554905,
+              "percent_of_status_quo": -0.1958975156921748,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.3874180674399417,
+              "lower": -14.94469107255491,
+              "upper": 15.07024150668327,
+              "percent_of_status_quo": 0.1958975156921748,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 1.0,
+      "adoption_share": 0.3,
+      "listing_delay": 3,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 507.70108299435634,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 413.0053317111349,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0,
+                0.30000000000000004,
+                0.2,
+                0.30000000000000004
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 272.75923515363456,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.8537202803771266,
+              "lower": -1.683012369426461,
+              "upper": 3.3606683694658233,
+              "percent_of_status_quo": 0.3129940879531575,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.8537202803771266,
+              "lower": -1.683012369426461,
+              "upper": 3.3606683694658233,
+              "percent_of_status_quo": 0.3129940879531575,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 219.96769428369268,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.1,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -3.399902539023519,
+              "lower": -8.495024201437406,
+              "upper": 0.9342870070368808,
+              "percent_of_status_quo": -1.545637212816651,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": -3.399902539023519,
+              "lower": -8.495024201437406,
+              "upper": 0.9342870070368808,
+              "percent_of_status_quo": -1.545637212816651,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 214.96532782971266,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.7000000000000001,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -0.43779445990839977,
+              "lower": -1.043982590973982,
+              "upper": 0.040954685870033265,
+              "percent_of_status_quo": -0.20365817331025765,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": -0.43779445990839977,
+              "lower": -1.043982590973982,
+              "upper": 0.040954685870033265,
+              "percent_of_status_quo": -0.20365817331025765,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 1.0,
+      "adoption_share": 0.3,
+      "listing_delay": 3,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.89341856380355,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.30000000000000004,
+              "frozen_input_policy": 0.30000000000000004,
+              "retraining_path": [
+                0.8,
+                0.30000000000000004
+              ],
+              "retraining_fixed_point": 0.30000000000000004,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 360.11901193406334,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0,
+                0.4,
+                1.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.5541033660644706,
+              "lower": -0.8031392625115255,
+              "upper": 1.9309575300915451,
+              "percent_of_status_quo": 0.15386673507977003,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.5541033660644706,
+              "lower": -0.8031392625115255,
+              "upper": 1.9309575300915451,
+              "percent_of_status_quo": 0.15386673507977003,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 252.72277869704155,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.2,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -0.05505562541894193,
+              "lower": -2.1415972669711287,
+              "upper": 2.057801504583893,
+              "percent_of_status_quo": -0.021784987369477045,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": -0.05505562541894193,
+              "lower": -2.1415972669711287,
+              "upper": 2.057801504583893,
+              "percent_of_status_quo": -0.021784987369477045,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 213.143017516129,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.2,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -4.065552726956722,
+              "lower": -8.686807258683539,
+              "upper": -0.46919873796882,
+              "percent_of_status_quo": -1.907429468877193,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": -4.065552726956722,
+              "lower": -8.686807258683539,
+              "upper": -0.46919873796882,
+              "percent_of_status_quo": -1.907429468877193,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 209.01061130110725,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.7000000000000001,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -0.44568198332182135,
+              "lower": -1.0490594071439185,
+              "upper": 0.03128813105025983,
+              "percent_of_status_quo": -0.21323414182055947,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": -0.44568198332182135,
+              "lower": -1.0490594071439185,
+              "upper": 0.03128813105025983,
+              "percent_of_status_quo": -0.21323414182055947,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 1.0,
+      "adoption_share": 1.0,
+      "listing_delay": 1,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 511.349989501104,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 431.0402805431731,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0,
+                1.0,
+                0.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 281.8724633567278,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.2,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0,
+                1.0,
+                0.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 3.0837135108038343,
+              "lower": -1.3610894680737378,
+              "upper": 7.711790154921425,
+              "percent_of_status_quo": 1.0940102037924846,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 3.0837135108038343,
+              "lower": -1.3610894680737378,
+              "upper": 7.711790154921425,
+              "percent_of_status_quo": 1.0940102037924846,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 216.16172390632386,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.8,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0,
+                0.0,
+                1.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0,
+                1.0,
+                0.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 8.387745957216028,
+              "lower": -5.726976682583963,
+              "upper": 24.590474198697347,
+              "percent_of_status_quo": 3.8803104479546775,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 8.387745957216028,
+              "lower": -5.726976682583963,
+              "upper": 24.590474198697347,
+              "percent_of_status_quo": 3.8803104479546775,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 206.76724182559886,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.7000000000000001,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0,
+                1.0,
+                0.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.2,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 44.17745671743348,
+              "lower": 10.055147860145658,
+              "upper": 81.7257590157156,
+              "percent_of_status_quo": 21.365790986705555,
+              "satisfied": true
+            },
+            "endogenous_gap": {
+              "point": 40.3630792173968,
+              "lower": 5.651034265662301,
+              "upper": 78.45754057942521,
+              "percent_of_status_quo": 19.521022218520326,
+              "satisfied": true
+            },
+            "exogenous_gap": {
+              "point": -3.81437750003669,
+              "lower": -12.829195621890836,
+              "upper": 2.7780567855134684,
+              "percent_of_status_quo": -1.844768768185237,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 1.0,
+      "adoption_share": 1.0,
+      "listing_delay": 1,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.36967997129204,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 364.61993446690155,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.2,
+              "retraining_path": [
+                0.8,
+                0.2,
+                1.0,
+                0.0,
+                1.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -0.44919510952492603,
+              "lower": -2.905311895865609,
+              "upper": 1.960964628185627,
+              "percent_of_status_quo": -0.12319543367305985,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": -0.44919510952492603,
+              "lower": -2.905311895865609,
+              "upper": 1.960964628185627,
+              "percent_of_status_quo": -0.12319543367305985,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 252.54879069702227,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.6000000000000001,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0,
+                0.0,
+                1.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 2.0229165334925163,
+              "lower": -13.99603323343137,
+              "upper": 19.498485207211242,
+              "percent_of_status_quo": 0.8010002850971355,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 2.0229165334925163,
+              "lower": -13.99603323343137,
+              "upper": 19.498485207211242,
+              "percent_of_status_quo": 0.8010002850971355,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 206.65218867692937,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.9,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0,
+                0.0,
+                1.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0,
+                1.0,
+                0.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -3.329997632439481,
+              "lower": -29.774936399557664,
+              "upper": 23.70176505918719,
+              "percent_of_status_quo": -1.6114020634184756,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.6822916867441533,
+              "lower": -7.012237460926608,
+              "upper": 8.360044565162015,
+              "percent_of_status_quo": 0.3301642683353415,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 4.012289319183636,
+              "lower": -17.41963680637767,
+              "upper": 25.347249311806152,
+              "percent_of_status_quo": 1.9415663317538177,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 197.76568685470946,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0,
+                0.0,
+                1.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.2,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 3.6075218530875843,
+              "lower": -3.018372215349311,
+              "upper": 12.599230814418464,
+              "percent_of_status_quo": 1.82413941996818,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": -3.6075218530875843,
+              "lower": -12.59923081441848,
+              "upper": 3.01837221534931,
+              "percent_of_status_quo": -1.82413941996818,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 1.0,
+      "adoption_share": 1.0,
+      "listing_delay": 3,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 507.7010829943564,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 413.0053317111349,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0,
+                0.4,
+                0.30000000000000004
+              ],
+              "retraining_fixed_point": 0.30000000000000004,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 272.7592351536346,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.2,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.9510895893604786,
+              "lower": -6.654368077819991,
+              "upper": 8.59397130435626,
+              "percent_of_status_quo": 0.34869198427865034,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.9510895893604786,
+              "lower": -6.654368077819991,
+              "upper": 8.59397130435626,
+              "percent_of_status_quo": 0.34869198427865034,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 219.96769428369274,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.30000000000000004,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -11.030539315886537,
+              "lower": -25.924760054749168,
+              "upper": 0.9318487596350431,
+              "percent_of_status_quo": -5.014617874595908,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": -11.030539315886537,
+              "lower": -25.924760054749168,
+              "upper": 0.9318487596350431,
+              "percent_of_status_quo": -5.014617874595908,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 214.96532782971266,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.4,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.5,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -14.432227086947732,
+              "lower": -46.68954575672513,
+              "upper": 11.698337521402223,
+              "percent_of_status_quo": -6.713746459792061,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": -21.962172865450714,
+              "lower": -53.04050486979157,
+              "upper": 0.9625094885531876,
+              "percent_of_status_quo": -10.216611714633492,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": -7.5299457785029835,
+              "lower": -20.595024252157604,
+              "upper": 3.246497397131631,
+              "percent_of_status_quo": -3.502865254841432,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 1.0,
+      "adoption_share": 1.0,
+      "listing_delay": 3,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.89341856380366,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.30000000000000004,
+              "frozen_input_policy": 0.30000000000000004,
+              "retraining_path": [
+                0.8,
+                0.30000000000000004
+              ],
+              "retraining_fixed_point": 0.30000000000000004,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 360.11901193406334,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.2,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0,
+                0.4,
+                1.0
+              ],
+              "retraining_fixed_point": null,
+              "retraining_cycles": true
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 1.043927785725981,
+              "lower": -2.795642115123645,
+              "upper": 4.845616768526884,
+              "percent_of_status_quo": 0.28988410806734105,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 1.043927785725981,
+              "lower": -2.795642115123645,
+              "upper": 4.845616768526884,
+              "percent_of_status_quo": 0.28988410806734105,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 252.72277869704158,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 213.14301751612905,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 1.0,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 209.01061130110725,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.4,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.9,
+              "frozen_input_policy": 1.0,
+              "retraining_path": [
+                0.8,
+                1.0
+              ],
+              "retraining_fixed_point": 1.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": -16.34924329323685,
+              "lower": -49.46031404588943,
+              "upper": 10.137271241660342,
+              "percent_of_status_quo": -7.822207299170862,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": -24.412678417373535,
+              "lower": -54.4985077041279,
+              "upper": -1.9875417216735813,
+              "percent_of_status_quo": -11.680114356588271,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": -8.063435124136685,
+              "lower": -20.621540524366445,
+              "upper": 0.5260652732996319,
+              "percent_of_status_quo": -3.8579070574174086,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.25,
+      "adoption_share": 0.3,
+      "listing_delay": 1,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 511.349989501104,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 693.9488931401264,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 933.9235166807496,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 1022.9755234248028,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 1029.7404119496566,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.25,
+      "adoption_share": 0.3,
+      "listing_delay": 1,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.36967997129204,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 531.974161485973,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 704.0522628215407,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 772.452546781672,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 772.2484292024154,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.25,
+      "adoption_share": 0.3,
+      "listing_delay": 3,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 507.70108299435634,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 641.7673794914713,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 840.6337037370308,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 928.0557665225485,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 943.9609443423868,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.25,
+      "adoption_share": 0.3,
+      "listing_delay": 3,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.89341856380355,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.30000000000000004,
+              "frozen_input_policy": 0.30000000000000004,
+              "retraining_path": [
+                0.8,
+                0.30000000000000004
+              ],
+              "retraining_fixed_point": 0.30000000000000004,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 506.69945307402986,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 644.7845635694163,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 715.1528355354727,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 722.2181569467987,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.25,
+      "adoption_share": 1.0,
+      "listing_delay": 1,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 511.349989501104,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 693.9488931401264,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 933.9235166807498,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 1022.975523424803,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 1029.7404119496566,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.25,
+      "adoption_share": 1.0,
+      "listing_delay": 1,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.36967997129204,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 531.974161485973,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 704.0522628215407,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 772.452546781672,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 772.2484292024154,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.25,
+      "adoption_share": 1.0,
+      "listing_delay": 3,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 507.7010829943564,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 641.7673794914713,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 840.6337037370308,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 928.0557665225487,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 943.9609443423869,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.25,
+      "adoption_share": 1.0,
+      "listing_delay": 3,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.89341856380366,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.30000000000000004,
+              "frozen_input_policy": 0.30000000000000004,
+              "retraining_path": [
+                0.8,
+                0.30000000000000004
+              ],
+              "retraining_fixed_point": 0.30000000000000004,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 506.69945307403,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 644.7845635694164,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 715.1528355354727,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 722.2181569467987,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.05,
+      "adoption_share": 0.3,
+      "listing_delay": 1,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 511.349989501104,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 758.3356901445129,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 1033.5341950594643,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 1121.8339414695836,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 1131.8595200811733,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.05,
+      "adoption_share": 0.3,
+      "listing_delay": 1,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.36967997129204,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 566.5746773168463,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 751.0325370580961,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 826.3075705203024,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 836.0112647981838,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.05,
+      "adoption_share": 0.3,
+      "listing_delay": 3,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 507.70108299435634,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 699.6427056122818,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 946.5265554921299,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 1040.165597613462,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 1051.372060524345,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.05,
+      "adoption_share": 0.3,
+      "listing_delay": 3,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.89341856380355,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.30000000000000004,
+              "frozen_input_policy": 0.30000000000000004,
+              "retraining_path": [
+                0.8,
+                0.30000000000000004
+              ],
+              "retraining_fixed_point": 0.30000000000000004,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 537.0530330693692,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 693.8718279409185,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 773.3760442742886,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 784.1983143143956,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.05,
+      "adoption_share": 1.0,
+      "listing_delay": 1,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 511.349989501104,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 758.335690144513,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 1033.5341950594643,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 1121.8339414695836,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 1131.8595200811737,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.05,
+      "adoption_share": 1.0,
+      "listing_delay": 1,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.36967997129204,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 566.5746773168464,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 751.0325370580961,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 826.3075705203024,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 836.011264798184,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.05,
+      "adoption_share": 1.0,
+      "listing_delay": 3,
+      "capacity": null,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 507.7010829943564,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 699.6427056122818,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 946.5265554921301,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 1040.165597613462,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 1051.372060524345,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "cost_level": 0.05,
+      "adoption_share": 1.0,
+      "listing_delay": 3,
+      "capacity": 1,
+      "by_rationality": {
+        "0": {
+          "status_quo_mean_loss": 432.89341856380366,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.30000000000000004,
+              "frozen_input_policy": 0.30000000000000004,
+              "retraining_path": [
+                0.8,
+                0.30000000000000004
+              ],
+              "retraining_fixed_point": 0.30000000000000004,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "1": {
+          "status_quo_mean_loss": 537.0530330693692,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "4": {
+          "status_quo_mean_loss": 693.8718279409185,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "16": {
+          "status_quo_mean_loss": 773.3760442742887,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        },
+        "inf": {
+          "status_quo_mean_loss": 784.1983143143956,
+          "no_patch_mean_loss": 1880.265,
+          "small_denominator": false,
+          "policies": {
+            "endogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            },
+            "exogenous": {
+              "anticipating_policy": 0.0,
+              "frozen_input_policy": 0.0,
+              "retraining_path": [
+                0.8,
+                0.0
+              ],
+              "retraining_fixed_point": 0.0,
+              "retraining_cycles": false
+            }
+          },
+          "quantities": {
+            "catalog_contribution": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "endogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            },
+            "exogenous_gap": {
+              "point": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "percent_of_status_quo": 0.0,
+              "satisfied": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

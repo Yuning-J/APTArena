@@ -1,0 +1,1261 @@
+{
+  "specification": "RETRAINING_SPEC.md v2, descriptive supplement to freeze/signal-feedback-spec-v8",
+  "pilot": false,
+  "rule": "probability_times_public_score",
+  "update": "latest",
+  "fit_seeds": [
+    82000,
+    82399
+  ],
+  "evaluation_seeds": [
+    83000,
+    83799
+  ],
+  "refit_rounds": 10,
+  "gain": "score-first loss minus the rule's loss; positive favors the rule",
+  "intervals": "pointwise 95% bootstrap over evaluation instances, conditional on the fitted scorers",
+  "cost_levels": [
+    {
+      "cost_step": -10,
+      "relative_cost": 0.1767766952966369,
+      "status_quo_mean_loss": 1092.961857995662,
+      "rounds": [
+        {
+          "round": 0,
+          "policy_specific_gain": {
+            "point": -0.2150603627212419,
+            "lower": -2.0721748974984213,
+            "upper": 1.6394205887530744
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": -0.019676840609573722,
+          "replay_gain": {
+            "point": 1.8642313827516406,
+            "lower": 0.2800430388169861,
+            "upper": 3.4843008373917335
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.719375,
+            "lower": 0.7115167410714284,
+            "upper": 0.7272321428571429,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6911160714285713,
+            "lower": 0.6823649553571427,
+            "upper": 0.6999107142857142,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": null,
+          "predictor": {
+            "intercept": 1.2840778127125676,
+            "weights": {
+              "publication_period": -0.014215244320309755,
+              "log_exposed_count": 0.5999826712768961,
+              "log_public_score": -0.012214979483664243,
+              "has_remedy": 0.0410028134187387,
+              "log_relative_public_value": 0.06365019554469564
+            }
+          }
+        },
+        {
+          "round": 1,
+          "policy_specific_gain": {
+            "point": 0.3085089173935417,
+            "lower": -1.645420247981932,
+            "upper": 2.3765162766889647
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 0.028226869504787984,
+          "replay_gain": {
+            "point": 2.3970955709774575,
+            "lower": 0.7097926463353549,
+            "upper": 4.210421839526537
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6948660714285714,
+            "lower": 0.6861160714285715,
+            "upper": 0.7033035714285713,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6949107142857143,
+            "lower": 0.6862924107142857,
+            "upper": 0.7033482142857144,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.27922076312847843,
+          "predictor": {
+            "intercept": 1.0048570495840892,
+            "weights": {
+              "publication_period": -0.029414237692028878,
+              "log_exposed_count": 0.5088120237395726,
+              "log_public_score": -0.06545234813082684,
+              "has_remedy": -0.02156078085481447,
+              "log_relative_public_value": 0.017401458131008112
+            }
+          }
+        },
+        {
+          "round": 2,
+          "policy_specific_gain": {
+            "point": 0.30882248749350455,
+            "lower": -1.645420247981932,
+            "upper": 2.3765162766889647
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 0.028255559444667306,
+          "replay_gain": {
+            "point": 2.3977207630064408,
+            "lower": 0.7110274005925962,
+            "upper": 4.212266156012038
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6946875,
+            "lower": 0.6860267857142857,
+            "upper": 0.7030368303571429,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6946875,
+            "lower": 0.6860267857142857,
+            "upper": 0.7030368303571429,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.003910658409862898,
+          "predictor": {
+            "intercept": 1.0061140688099348,
+            "weights": {
+              "publication_period": -0.028823864466494334,
+              "log_exposed_count": 0.506654979686608,
+              "log_public_score": -0.0661198757688557,
+              "has_remedy": -0.017650122444951573,
+              "log_relative_public_value": 0.019327110237637227
+            }
+          }
+        },
+        {
+          "round": 3,
+          "policy_specific_gain": {
+            "point": 0.30882248749350455,
+            "lower": -1.645420247981932,
+            "upper": 2.3765162766889647
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 0.028255559444667306,
+          "replay_gain": {
+            "point": 2.3977207630064408,
+            "lower": 0.7110274005925962,
+            "upper": 4.212266156012038
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6945089285714287,
+            "lower": 0.6858470982142857,
+            "upper": 0.7029464285714285,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6945089285714287,
+            "lower": 0.6858470982142857,
+            "upper": 0.7029464285714285,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.001054749081454632,
+          "predictor": {
+            "intercept": 1.005612881063189,
+            "weights": {
+              "publication_period": -0.02928239086300777,
+              "log_exposed_count": 0.507568395757548,
+              "log_public_score": -0.06562611982251561,
+              "has_remedy": -0.017973804723632466,
+              "log_relative_public_value": 0.018272361156182595
+            }
+          }
+        },
+        {
+          "round": 4,
+          "policy_specific_gain": {
+            "point": 0.30882248749350455,
+            "lower": -1.645420247981932,
+            "upper": 2.3765162766889647
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 0.028255559444667306,
+          "replay_gain": {
+            "point": 2.3977207630064408,
+            "lower": 0.7110274005925962,
+            "upper": 4.212266156012038
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6946875,
+            "lower": 0.6860267857142859,
+            "upper": 0.7031249999999999,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6946875,
+            "lower": 0.6860267857142859,
+            "upper": 0.7031249999999999,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0011015828742476884,
+          "predictor": {
+            "intercept": 1.0061410668306774,
+            "weights": {
+              "publication_period": -0.028842952974532012,
+              "log_exposed_count": 0.5066071468250521,
+              "log_public_score": -0.0661557451074521,
+              "has_remedy": -0.017733232011946216,
+              "log_relative_public_value": 0.019373944030430284
+            }
+          }
+        },
+        {
+          "round": 5,
+          "policy_specific_gain": {
+            "point": 0.30882248749350455,
+            "lower": -1.645420247981932,
+            "upper": 2.3765162766889647
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 0.028255559444667306,
+          "replay_gain": {
+            "point": 2.3977207630064408,
+            "lower": 0.7110274005925962,
+            "upper": 4.212266156012038
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6945089285714287,
+            "lower": 0.6858470982142857,
+            "upper": 0.7029464285714285,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6945089285714287,
+            "lower": 0.6858470982142857,
+            "upper": 0.7029464285714285,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0011015828742476884,
+          "predictor": {
+            "intercept": 1.005612881063189,
+            "weights": {
+              "publication_period": -0.02928239086300777,
+              "log_exposed_count": 0.507568395757548,
+              "log_public_score": -0.06562611982251561,
+              "has_remedy": -0.017973804723632466,
+              "log_relative_public_value": 0.018272361156182595
+            }
+          }
+        },
+        {
+          "round": 6,
+          "policy_specific_gain": {
+            "point": 0.30882248749350455,
+            "lower": -1.645420247981932,
+            "upper": 2.3765162766889647
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 0.028255559444667306,
+          "replay_gain": {
+            "point": 2.3977207630064408,
+            "lower": 0.7110274005925962,
+            "upper": 4.212266156012038
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6946875,
+            "lower": 0.6860267857142859,
+            "upper": 0.7031249999999999,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6946875,
+            "lower": 0.6860267857142859,
+            "upper": 0.7031249999999999,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0011015828742476884,
+          "predictor": {
+            "intercept": 1.0061410668306774,
+            "weights": {
+              "publication_period": -0.028842952974532012,
+              "log_exposed_count": 0.5066071468250521,
+              "log_public_score": -0.0661557451074521,
+              "has_remedy": -0.017733232011946216,
+              "log_relative_public_value": 0.019373944030430284
+            }
+          }
+        },
+        {
+          "round": 7,
+          "policy_specific_gain": {
+            "point": 0.30882248749350455,
+            "lower": -1.645420247981932,
+            "upper": 2.3765162766889647
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 0.028255559444667306,
+          "replay_gain": {
+            "point": 2.3977207630064408,
+            "lower": 0.7110274005925962,
+            "upper": 4.212266156012038
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6945089285714287,
+            "lower": 0.6858470982142857,
+            "upper": 0.7029464285714285,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6945089285714287,
+            "lower": 0.6858470982142857,
+            "upper": 0.7029464285714285,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0011015828742476884,
+          "predictor": {
+            "intercept": 1.005612881063189,
+            "weights": {
+              "publication_period": -0.02928239086300777,
+              "log_exposed_count": 0.507568395757548,
+              "log_public_score": -0.06562611982251561,
+              "has_remedy": -0.017973804723632466,
+              "log_relative_public_value": 0.018272361156182595
+            }
+          }
+        },
+        {
+          "round": 8,
+          "policy_specific_gain": {
+            "point": 0.30882248749350455,
+            "lower": -1.645420247981932,
+            "upper": 2.3765162766889647
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 0.028255559444667306,
+          "replay_gain": {
+            "point": 2.3977207630064408,
+            "lower": 0.7110274005925962,
+            "upper": 4.212266156012038
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6946875,
+            "lower": 0.6860267857142859,
+            "upper": 0.7031249999999999,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6946875,
+            "lower": 0.6860267857142859,
+            "upper": 0.7031249999999999,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0011015828742476884,
+          "predictor": {
+            "intercept": 1.0061410668306774,
+            "weights": {
+              "publication_period": -0.028842952974532012,
+              "log_exposed_count": 0.5066071468250521,
+              "log_public_score": -0.0661557451074521,
+              "has_remedy": -0.017733232011946216,
+              "log_relative_public_value": 0.019373944030430284
+            }
+          }
+        },
+        {
+          "round": 9,
+          "policy_specific_gain": {
+            "point": 0.30882248749350455,
+            "lower": -1.645420247981932,
+            "upper": 2.3765162766889647
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 0.028255559444667306,
+          "replay_gain": {
+            "point": 2.3977207630064408,
+            "lower": 0.7110274005925962,
+            "upper": 4.212266156012038
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6945089285714287,
+            "lower": 0.6858470982142857,
+            "upper": 0.7029464285714285,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6945089285714287,
+            "lower": 0.6858470982142857,
+            "upper": 0.7029464285714285,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0011015828742476884,
+          "predictor": {
+            "intercept": 1.005612881063189,
+            "weights": {
+              "publication_period": -0.02928239086300777,
+              "log_exposed_count": 0.507568395757548,
+              "log_public_score": -0.06562611982251561,
+              "has_remedy": -0.017973804723632466,
+              "log_relative_public_value": 0.018272361156182595
+            }
+          }
+        },
+        {
+          "round": 10,
+          "policy_specific_gain": {
+            "point": 0.30882248749350455,
+            "lower": -1.645420247981932,
+            "upper": 2.3765162766889647
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 0.028255559444667306,
+          "replay_gain": {
+            "point": 2.3977207630064408,
+            "lower": 0.7110274005925962,
+            "upper": 4.212266156012038
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6946875,
+            "lower": 0.6860267857142859,
+            "upper": 0.7031249999999999,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6946875,
+            "lower": 0.6860267857142859,
+            "upper": 0.7031249999999999,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0011015828742476884,
+          "predictor": {
+            "intercept": 1.0061410668306774,
+            "weights": {
+              "publication_period": -0.028842952974532012,
+              "log_exposed_count": 0.5066071468250521,
+              "log_public_score": -0.0661557451074521,
+              "has_remedy": -0.017733232011946216,
+              "log_relative_public_value": 0.019373944030430284
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cost_step": -2,
+      "relative_cost": 0.7071067811865476,
+      "status_quo_mean_loss": 680.1230575220823,
+      "rounds": [
+        {
+          "round": 0,
+          "policy_specific_gain": {
+            "point": 11.768188611226467,
+            "lower": 6.4529980888999665,
+            "upper": 17.28537796837318
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 1.730302844620788,
+          "replay_gain": {
+            "point": 16.406663297636324,
+            "lower": 12.883018482454162,
+            "upper": 20.339748600914035
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.680625,
+            "lower": 0.6724553571428571,
+            "upper": 0.6892410714285715,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6340178571428572,
+            "lower": 0.6248214285714286,
+            "upper": 0.6433482142857143,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": null,
+          "predictor": {
+            "intercept": -0.5958830917088332,
+            "weights": {
+              "publication_period": 0.023157630408175034,
+              "log_exposed_count": 0.661650276618694,
+              "log_public_score": 0.06993038059245171,
+              "has_remedy": -0.02440261418337604,
+              "log_relative_public_value": 0.06380512277944878
+            }
+          }
+        },
+        {
+          "round": 1,
+          "policy_specific_gain": {
+            "point": 8.294168136809413,
+            "lower": 3.352096472532227,
+            "upper": 13.371442772615271
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 1.21950991737111,
+          "replay_gain": {
+            "point": 12.989775387053912,
+            "lower": 9.875936709197413,
+            "upper": 16.584834443636904
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.63875,
+            "lower": 0.6295078124999999,
+            "upper": 0.6480357142857142,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6404910714285714,
+            "lower": 0.6313392857142857,
+            "upper": 0.6498225446428572,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.15231117154734786,
+          "predictor": {
+            "intercept": -0.7319631901284068,
+            "weights": {
+              "publication_period": -0.024498306396945797,
+              "log_exposed_count": 0.5093391050713462,
+              "log_public_score": 0.023074847259928068,
+              "has_remedy": -0.04110101489067925,
+              "log_relative_public_value": 0.019027095768914766
+            }
+          }
+        },
+        {
+          "round": 2,
+          "policy_specific_gain": {
+            "point": 8.946848627225767,
+            "lower": 3.923510690871234,
+            "upper": 14.213761735139784
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 1.315474975928938,
+          "replay_gain": {
+            "point": 13.612133524558724,
+            "lower": 10.400331415596408,
+            "upper": 17.243685408908796
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6404017857142857,
+            "lower": 0.6311595982142857,
+            "upper": 0.6496886160714286,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6401785714285714,
+            "lower": 0.6309374999999999,
+            "upper": 0.6494642857142857,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.018669049308202457,
+          "predictor": {
+            "intercept": -0.7378380868381749,
+            "weights": {
+              "publication_period": -0.027549317473125255,
+              "log_exposed_count": 0.5280081543795486,
+              "log_public_score": 0.020543214093015863,
+              "has_remedy": -0.04093328843672525,
+              "log_relative_public_value": 0.016261836195377903
+            }
+          }
+        },
+        {
+          "round": 3,
+          "policy_specific_gain": {
+            "point": 8.450185997057691,
+            "lower": 3.4686353726379497,
+            "upper": 13.618845527747709
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 1.2424495690301354,
+          "replay_gain": {
+            "point": 13.215109296928585,
+            "lower": 10.041281446176582,
+            "upper": 16.780825920952363
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6399553571428571,
+            "lower": 0.6307142857142857,
+            "upper": 0.6493303571428571,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6400892857142857,
+            "lower": 0.6308917410714285,
+            "upper": 0.6494642857142857,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.009512977764611352,
+          "predictor": {
+            "intercept": -0.7346405523849161,
+            "weights": {
+              "publication_period": -0.02367461966695586,
+              "log_exposed_count": 0.5184951766149373,
+              "log_public_score": 0.020805536557976474,
+              "has_remedy": -0.03677644796283525,
+              "log_relative_public_value": 0.01963491732674031
+            }
+          }
+        },
+        {
+          "round": 4,
+          "policy_specific_gain": {
+            "point": 8.59628386007583,
+            "lower": 3.6100508630949233,
+            "upper": 13.761382833525184
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 1.2639306615180779,
+          "replay_gain": {
+            "point": 13.362712341983002,
+            "lower": 10.173471723404036,
+            "upper": 16.966428611870185
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6402232142857143,
+            "lower": 0.6309821428571429,
+            "upper": 0.6495089285714286,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6401339285714286,
+            "lower": 0.6309810267857142,
+            "upper": 0.6494196428571428,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.005751948530619555,
+          "predictor": {
+            "intercept": -0.7361440468346094,
+            "weights": {
+              "publication_period": -0.027331116736130725,
+              "log_exposed_count": 0.5242471251455568,
+              "log_public_score": 0.02144613461710286,
+              "has_remedy": -0.04049051601330429,
+              "log_relative_public_value": 0.016725770850581908
+            }
+          }
+        },
+        {
+          "round": 5,
+          "policy_specific_gain": {
+            "point": 8.59628386007583,
+            "lower": 3.6100508630949233,
+            "upper": 13.761382833525184
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 1.2639306615180779,
+          "replay_gain": {
+            "point": 13.362712341983002,
+            "lower": 10.173471723404036,
+            "upper": 16.966428611870185
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6400446428571429,
+            "lower": 0.6308482142857142,
+            "upper": 0.6492868303571429,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6400446428571429,
+            "lower": 0.6308482142857142,
+            "upper": 0.6492868303571429,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.002429300536245127,
+          "predictor": {
+            "intercept": -0.7354508662997614,
+            "weights": {
+              "publication_period": -0.025605687931167503,
+              "log_exposed_count": 0.5218178246093117,
+              "log_public_score": 0.02079340478668801,
+              "has_remedy": -0.038746515007478805,
+              "log_relative_public_value": 0.018263473939399304
+            }
+          }
+        },
+        {
+          "round": 6,
+          "policy_specific_gain": {
+            "point": 8.59628386007583,
+            "lower": 3.6100508630949233,
+            "upper": 13.761382833525184
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 1.2639306615180779,
+          "replay_gain": {
+            "point": 13.362712341983002,
+            "lower": 10.173471723404036,
+            "upper": 16.966428611870185
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6399553571428571,
+            "lower": 0.6307589285714286,
+            "upper": 0.6491964285714285,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6399553571428571,
+            "lower": 0.6307589285714286,
+            "upper": 0.6491964285714285,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0006545170839325869,
+          "predictor": {
+            "intercept": -0.7354507218135767,
+            "weights": {
+              "publication_period": -0.026251620994709093,
+              "log_exposed_count": 0.5221953363589732,
+              "log_public_score": 0.021253834721874348,
+              "has_remedy": -0.03928716380049244,
+              "log_relative_public_value": 0.017608956855466717
+            }
+          }
+        },
+        {
+          "round": 7,
+          "policy_specific_gain": {
+            "point": 8.59628386007583,
+            "lower": 3.6100508630949233,
+            "upper": 13.761382833525184
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 1.2639306615180779,
+          "replay_gain": {
+            "point": 13.362712341983002,
+            "lower": 10.173471723404036,
+            "upper": 16.966428611870185
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6400446428571429,
+            "lower": 0.6308482142857142,
+            "upper": 0.6492868303571429,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6400446428571429,
+            "lower": 0.6308482142857142,
+            "upper": 0.6492868303571429,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0006545170839325869,
+          "predictor": {
+            "intercept": -0.7354508662997614,
+            "weights": {
+              "publication_period": -0.025605687931167503,
+              "log_exposed_count": 0.5218178246093117,
+              "log_public_score": 0.02079340478668801,
+              "has_remedy": -0.038746515007478805,
+              "log_relative_public_value": 0.018263473939399304
+            }
+          }
+        },
+        {
+          "round": 8,
+          "policy_specific_gain": {
+            "point": 8.59628386007583,
+            "lower": 3.6100508630949233,
+            "upper": 13.761382833525184
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 1.2639306615180779,
+          "replay_gain": {
+            "point": 13.362712341983002,
+            "lower": 10.173471723404036,
+            "upper": 16.966428611870185
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6399553571428571,
+            "lower": 0.6307589285714286,
+            "upper": 0.6491964285714285,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6399553571428571,
+            "lower": 0.6307589285714286,
+            "upper": 0.6491964285714285,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0006545170839325869,
+          "predictor": {
+            "intercept": -0.7354507218135767,
+            "weights": {
+              "publication_period": -0.026251620994709093,
+              "log_exposed_count": 0.5221953363589732,
+              "log_public_score": 0.021253834721874348,
+              "has_remedy": -0.03928716380049244,
+              "log_relative_public_value": 0.017608956855466717
+            }
+          }
+        },
+        {
+          "round": 9,
+          "policy_specific_gain": {
+            "point": 8.59628386007583,
+            "lower": 3.6100508630949233,
+            "upper": 13.761382833525184
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 1.2639306615180779,
+          "replay_gain": {
+            "point": 13.362712341983002,
+            "lower": 10.173471723404036,
+            "upper": 16.966428611870185
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6400446428571429,
+            "lower": 0.6308482142857142,
+            "upper": 0.6492868303571429,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6400446428571429,
+            "lower": 0.6308482142857142,
+            "upper": 0.6492868303571429,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0006545170839325869,
+          "predictor": {
+            "intercept": -0.7354508662997614,
+            "weights": {
+              "publication_period": -0.025605687931167503,
+              "log_exposed_count": 0.5218178246093117,
+              "log_public_score": 0.02079340478668801,
+              "has_remedy": -0.038746515007478805,
+              "log_relative_public_value": 0.018263473939399304
+            }
+          }
+        },
+        {
+          "round": 10,
+          "policy_specific_gain": {
+            "point": 8.59628386007583,
+            "lower": 3.6100508630949233,
+            "upper": 13.761382833525184
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 1.2639306615180779,
+          "replay_gain": {
+            "point": 13.362712341983002,
+            "lower": 10.173471723404036,
+            "upper": 16.966428611870185
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6399553571428571,
+            "lower": 0.6307589285714286,
+            "upper": 0.6491964285714285,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.6399553571428571,
+            "lower": 0.6307589285714286,
+            "upper": 0.6491964285714285,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.0006545170839325869,
+          "predictor": {
+            "intercept": -0.7354507218135767,
+            "weights": {
+              "publication_period": -0.026251620994709093,
+              "log_exposed_count": 0.5221953363589732,
+              "log_public_score": 0.021253834721874348,
+              "has_remedy": -0.03928716380049244,
+              "log_relative_public_value": 0.017608956855466717
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cost_step": 3,
+      "relative_cost": 1.681792830507429,
+      "status_quo_mean_loss": 131.42445371432265,
+      "rounds": [
+        {
+          "round": 0,
+          "policy_specific_gain": {
+            "point": 22.70820631969956,
+            "lower": 13.684105342413218,
+            "upper": 31.78117157431503
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 17.27852441301403,
+          "replay_gain": {
+            "point": 15.809495130066688,
+            "lower": 12.02933556847367,
+            "upper": 19.801815406846334
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.6070982142857143,
+            "lower": 0.5977678571428571,
+            "upper": 0.6166071428571429,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.5678125,
+            "lower": 0.5582578125,
+            "upper": 0.5773671875,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": null,
+          "predictor": {
+            "intercept": -3.337684325006876,
+            "weights": {
+              "publication_period": 0.08684735239493652,
+              "log_exposed_count": 0.9675914591439548,
+              "log_public_score": 0.16052207291709922,
+              "has_remedy": -0.3078308204519987,
+              "log_relative_public_value": 0.09599918435443922
+            }
+          }
+        },
+        {
+          "round": 1,
+          "policy_specific_gain": {
+            "point": 17.056399382742438,
+            "lower": 10.511643397980231,
+            "upper": 24.215631099785377
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 12.978101792089571,
+          "replay_gain": {
+            "point": 9.791127070781178,
+            "lower": 6.811945958981498,
+            "upper": 13.228848857708051
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.5773660714285714,
+            "lower": 0.5676339285714286,
+            "upper": 0.5870089285714285,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.5853571428571428,
+            "lower": 0.5757578124999999,
+            "upper": 0.5949553571428572,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.509918682940445,
+          "predictor": {
+            "intercept": -2.827765642066431,
+            "weights": {
+              "publication_period": -0.06912785337485322,
+              "log_exposed_count": 0.5439877891539608,
+              "log_public_score": 0.020346010421941514,
+              "has_remedy": -0.05467872644902777,
+              "log_relative_public_value": 0.07553046813455015
+            }
+          }
+        },
+        {
+          "round": 2,
+          "policy_specific_gain": {
+            "point": 20.040376579171266,
+            "lower": 12.768091953817397,
+            "upper": 27.667295991509445
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 15.248590359548334,
+          "replay_gain": {
+            "point": 12.105151495710679,
+            "lower": 8.75361266735682,
+            "upper": 15.689154406079945
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.5843303571428571,
+            "lower": 0.5746417410714286,
+            "upper": 0.5940636160714284,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.5823214285714287,
+            "lower": 0.5728124999999998,
+            "upper": 0.5921874999999999,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.08316922337397448,
+          "predictor": {
+            "intercept": -2.848258725821523,
+            "weights": {
+              "publication_period": -0.06399459594889621,
+              "log_exposed_count": 0.6271570125279353,
+              "log_public_score": 0.03242996791097576,
+              "has_remedy": -0.12135289852901165,
+              "log_relative_public_value": 0.05493740381487711
+            }
+          }
+        },
+        {
+          "round": 3,
+          "policy_specific_gain": {
+            "point": 19.360321134709388,
+            "lower": 12.143306491105742,
+            "upper": 26.730360502683183
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 14.731140657272901,
+          "replay_gain": {
+            "point": 11.499678672104455,
+            "lower": 8.278428930011849,
+            "upper": 15.043881575163491
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.5818303571428571,
+            "lower": 0.5720982142857143,
+            "upper": 0.5915624999999999,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.5821875,
+            "lower": 0.5723660714285714,
+            "upper": 0.5918749999999998,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.025216217251839743,
+          "predictor": {
+            "intercept": -2.849010038210324,
+            "weights": {
+              "publication_period": -0.04414791489923847,
+              "log_exposed_count": 0.6132687310050877,
+              "log_public_score": 0.026532213094429734,
+              "has_remedy": -0.09613668127717191,
+              "log_relative_public_value": 0.05637167006599138
+            }
+          }
+        },
+        {
+          "round": 4,
+          "policy_specific_gain": {
+            "point": 19.14377409434047,
+            "lower": 11.958341067825074,
+            "upper": 26.59731442581019
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 14.566371442527196,
+          "replay_gain": {
+            "point": 11.532861369767827,
+            "lower": 8.278726904847174,
+            "upper": 15.084055479487303
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.5823214285714287,
+            "lower": 0.5727232142857143,
+            "upper": 0.5920982142857143,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.5820982142857143,
+            "lower": 0.5724542410714284,
+            "upper": 0.5919207589285714,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.015197167492804205,
+          "predictor": {
+            "intercept": -2.8502550286610417,
+            "weights": {
+              "publication_period": -0.059345082392042676,
+              "log_exposed_count": 0.6178547389966496,
+              "log_public_score": 0.03009879583268387,
+              "has_remedy": -0.10866749867150276,
+              "log_relative_public_value": 0.05217872538430575
+            }
+          }
+        },
+        {
+          "round": 5,
+          "policy_specific_gain": {
+            "point": 19.160042249299316,
+            "lower": 11.93691479803745,
+            "upper": 26.481881964119967
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 14.578749774336137,
+          "replay_gain": {
+            "point": 11.473597511103286,
+            "lower": 8.245016566444198,
+            "upper": 15.01822345151752
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.5817857142857144,
+            "lower": 0.5720089285714286,
+            "upper": 0.5915189732142858,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.5816071428571429,
+            "lower": 0.5718749999999999,
+            "upper": 0.5913839285714285,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.00915966618276192,
+          "predictor": {
+            "intercept": -2.849593819071293,
+            "weights": {
+              "publication_period": -0.050185416209280756,
+              "log_exposed_count": 0.618474063642594,
+              "log_public_score": 0.021733439908709,
+              "has_remedy": -0.10009878355573525,
+              "log_relative_public_value": 0.06030226824651038
+            }
+          }
+        },
+        {
+          "round": 6,
+          "policy_specific_gain": {
+            "point": 19.030433987638496,
+            "lower": 11.841616340090834,
+            "upper": 26.370260107827338
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 14.48013170289066,
+          "replay_gain": {
+            "point": 11.42878068658902,
+            "lower": 8.193495849500463,
+            "upper": 14.97815679947502
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.5819196428571429,
+            "lower": 0.572275669642857,
+            "upper": 0.5916975446428571,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.5822321428571429,
+            "lower": 0.5725,
+            "upper": 0.5920089285714285,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.007780412269269305,
+          "predictor": {
+            "intercept": -2.8471448588440404,
+            "weights": {
+              "publication_period": -0.05495935519979495,
+              "log_exposed_count": 0.6166083867525983,
+              "log_public_score": 0.029513852177978306,
+              "has_remedy": -0.10398553557425122,
+              "log_relative_public_value": 0.0541884886955773
+            }
+          }
+        },
+        {
+          "round": 7,
+          "policy_specific_gain": {
+            "point": 19.1590003841048,
+            "lower": 11.935868569111186,
+            "upper": 26.48239252073445
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 14.577957025981421,
+          "replay_gain": {
+            "point": 11.473538033566633,
+            "lower": 8.244921530189144,
+            "upper": 15.018259010235923
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.5820535714285714,
+            "lower": 0.5722767857142856,
+            "upper": 0.591830357142857,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.5817410714285713,
+            "lower": 0.5720089285714286,
+            "upper": 0.5915625,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.00839370533394265,
+          "predictor": {
+            "intercept": -2.849047105494658,
+            "weights": {
+              "publication_period": -0.05113963562548648,
+              "log_exposed_count": 0.6182200173836259,
+              "log_public_score": 0.021120146844035657,
+              "has_remedy": -0.10016618873935297,
+              "log_relative_public_value": 0.061167744868691594
+            }
+          }
+        },
+        {
+          "round": 8,
+          "policy_specific_gain": {
+            "point": 19.029967793300596,
+            "lower": 11.841242659409943,
+            "upper": 26.370260107827338
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 14.479776978693812,
+          "replay_gain": {
+            "point": 11.428639457407503,
+            "lower": 8.193358151048484,
+            "upper": 14.978019101023042
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.5817857142857144,
+            "lower": 0.5721428571428572,
+            "upper": 0.5915624999999999,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.5820982142857143,
+            "lower": 0.5723660714285714,
+            "upper": 0.5918761160714286,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.008959241997957817,
+          "predictor": {
+            "intercept": -2.847441933758691,
+            "weights": {
+              "publication_period": -0.05453234187477455,
+              "log_exposed_count": 0.6166039839607529,
+              "log_public_score": 0.030079388841993474,
+              "has_remedy": -0.10418930665983386,
+              "log_relative_public_value": 0.05345884256916351
+            }
+          }
+        },
+        {
+          "round": 9,
+          "policy_specific_gain": {
+            "point": 19.1590003841048,
+            "lower": 11.935868569111186,
+            "upper": 26.48239252073445
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 14.577957025981421,
+          "replay_gain": {
+            "point": 11.473538033566633,
+            "lower": 8.244921530189144,
+            "upper": 15.018259010235923
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.5820535714285714,
+            "lower": 0.5722767857142856,
+            "upper": 0.591830357142857,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.5817410714285713,
+            "lower": 0.5720089285714286,
+            "upper": 0.5915625,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.008959241997957817,
+          "predictor": {
+            "intercept": -2.849047105494658,
+            "weights": {
+              "publication_period": -0.05113963562548648,
+              "log_exposed_count": 0.6182200173836259,
+              "log_public_score": 0.021120146844035657,
+              "has_remedy": -0.10016618873935297,
+              "log_relative_public_value": 0.061167744868691594
+            }
+          }
+        },
+        {
+          "round": 10,
+          "policy_specific_gain": {
+            "point": 19.029967793300596,
+            "lower": 11.841242659409943,
+            "upper": 26.370260107827338
+          },
+          "policy_specific_gain_percent_of_status_quo_loss": 14.479776978693812,
+          "replay_gain": {
+            "point": 11.428639457407503,
+            "lower": 8.193358151048484,
+            "upper": 14.978019101023042
+          },
+          "concordance_with_fitting_target": {
+            "point": 0.5817857142857144,
+            "lower": 0.5721428571428572,
+            "upper": 0.5915624999999999,
+            "defined_instances": 800
+          },
+          "concordance_under_own_adoption": {
+            "point": 0.5820982142857143,
+            "lower": 0.5723660714285714,
+            "upper": 0.5918761160714286,
+            "defined_instances": 800
+          },
+          "largest_parameter_change_from_previous_round": 0.008959241997957817,
+          "predictor": {
+            "intercept": -2.847441933758691,
+            "weights": {
+              "publication_period": -0.05453234187477455,
+              "log_exposed_count": 0.6166039839607529,
+              "log_public_score": 0.030079388841993474,
+              "has_remedy": -0.10418930665983386,
+              "log_relative_public_value": 0.05345884256916351
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

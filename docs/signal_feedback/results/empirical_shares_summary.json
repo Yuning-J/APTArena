@@ -1,0 +1,1007 @@
+{
+  "specification": "EMPIRICAL_SHARES_SPEC.md v1, descriptive supplement to the v7.1 and v8 specifications",
+  "pilot": false,
+  "fit_seeds": [
+    86000,
+    86399
+  ],
+  "evaluation_seeds": [
+    87000,
+    87799
+  ],
+  "instance_shares": {
+    "internet_facing": 0.74,
+    "automatable": 0.23
+  },
+  "gaps": "evidence-first minus score-first loss (positive favors score-first); gain of probability-only over score-first (positive favors probability-only)",
+  "intervals": "pointwise 95% bootstrap over evaluation instances, conditional on the fitted scorer",
+  "cost_levels": [
+    {
+      "cost_step": -12,
+      "relative_cost": 0.125,
+      "status_quo_mean_loss": 1860.4457183748582,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.8162974957584226,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": 29.955664277846946,
+          "lower": 21.73699996340392,
+          "upper": 38.3483267374847,
+          "percent_of_status_quo_loss": 1.6101337427900826
+        },
+        "policy_specific": {
+          "point": 91.75446813462517,
+          "lower": 82.96361667762898,
+          "upper": 100.84147529992532,
+          "percent_of_status_quo_loss": 4.9318540835888935
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": -21.527747076270852,
+          "lower": -35.881245346704965,
+          "upper": -7.261348472038737,
+          "percent_of_status_quo_loss": -1.1571284700031899
+        },
+        "policy_specific": {
+          "point": -93.89821814068313,
+          "lower": -109.26847411573826,
+          "upper": -78.41192328750658,
+          "percent_of_status_quo_loss": -5.047081847822218
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.7233035714285714,
+        "lower": 0.715400669642857,
+        "upper": 0.7313839285714284,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5813839285714286,
+        "lower": 0.5722767857142858,
+        "upper": 0.5904910714285714,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": -11,
+      "relative_cost": 0.14865088937534013,
+      "status_quo_mean_loss": 1842.546221377065,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.8021946180140475,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": 26.053752073163622,
+          "lower": 17.814635643117338,
+          "upper": 34.461239205425436,
+          "percent_of_status_quo_loss": 1.4140080596562628
+        },
+        "policy_specific": {
+          "point": 91.91832916147735,
+          "lower": 82.98312996992208,
+          "upper": 101.11027655087864,
+          "percent_of_status_quo_loss": 4.988657982906951
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": -15.81408634847456,
+          "lower": -30.03558075986534,
+          "upper": -1.5631366213792737,
+          "percent_of_status_quo_loss": -0.8582735219882613
+        },
+        "policy_specific": {
+          "point": -92.4779050735685,
+          "lower": -107.93387120497107,
+          "upper": -76.84683735878794,
+          "percent_of_status_quo_loss": -5.019027691172557
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.7224553571428571,
+        "lower": 0.7144196428571429,
+        "upper": 0.7305825892857142,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.581205357142857,
+        "lower": 0.5720982142857143,
+        "upper": 0.5903125,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": -10,
+      "relative_cost": 0.1767766952966369,
+      "status_quo_mean_loss": 1819.6457979516722,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.784658938262328,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": 21.12773837031122,
+          "lower": 12.89109703620265,
+          "upper": 29.56413820038971,
+          "percent_of_status_quo_loss": 1.1610907130439432
+        },
+        "policy_specific": {
+          "point": 91.82395572401845,
+          "lower": 82.7958972622853,
+          "upper": 101.14276531165677,
+          "percent_of_status_quo_loss": 5.046254376944254
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": -9.432936814397918,
+          "lower": -23.777015939015456,
+          "upper": 4.942283375123912,
+          "percent_of_status_quo_loss": -0.5183941196147255
+        },
+        "policy_specific": {
+          "point": -91.34292671505241,
+          "lower": -107.0445492936423,
+          "upper": -75.46436052795275,
+          "percent_of_status_quo_loss": -5.01981906686866
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.7210714285714286,
+        "lower": 0.7129910714285714,
+        "upper": 0.7291975446428571,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5791517857142857,
+        "lower": 0.5699107142857143,
+        "upper": 0.5882142857142856,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": -9,
+      "relative_cost": 0.21022410381342863,
+      "status_quo_mean_loss": 1790.08385009494,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.7628074502096791,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": 14.88300664157079,
+          "lower": 6.623635543010838,
+          "upper": 23.362067274973974,
+          "percent_of_status_quo_loss": 0.8314139385583219
+        },
+        "policy_specific": {
+          "point": 91.20975534392318,
+          "lower": 82.07108575987115,
+          "upper": 100.74039117882278,
+          "percent_of_status_quo_loss": 5.095278376992548
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": -1.1814358368342233,
+          "lower": -15.762243301771928,
+          "upper": 13.142882903106248,
+          "percent_of_status_quo_loss": -0.06599891042933904
+        },
+        "policy_specific": {
+          "point": -89.37022878995269,
+          "lower": -105.52650190512541,
+          "upper": -73.21579684237854,
+          "percent_of_status_quo_loss": -4.992516344148504
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.7192857142857143,
+        "lower": 0.7111607142857143,
+        "upper": 0.7274575892857144,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5784375,
+        "lower": 0.5692410714285714,
+        "upper": 0.5875457589285715,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": -8,
+      "relative_cost": 0.25,
+      "status_quo_mean_loss": 1751.5870659439017,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.7355641641932212,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": 6.952703797162831,
+          "lower": -1.3456600675265613,
+          "upper": 15.523210079123963,
+          "percent_of_status_quo_loss": 0.3969373793826305
+        },
+        "policy_specific": {
+          "point": 89.60132372519229,
+          "lower": 80.28584682084518,
+          "upper": 99.3073289777358,
+          "percent_of_status_quo_loss": 5.115436478569086
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 8.548926056674492,
+          "lower": -6.075114977881092,
+          "upper": 22.969548393097515,
+          "percent_of_status_quo_loss": 0.4880674345507122
+        },
+        "policy_specific": {
+          "point": -86.60041653195378,
+          "lower": -103.12544395528126,
+          "upper": -70.09635955835734,
+          "percent_of_status_quo_loss": -4.9441114413165765
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.7174107142857141,
+        "lower": 0.709150669642857,
+        "upper": 0.7258493303571429,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5774553571428571,
+        "lower": 0.5683928571428571,
+        "upper": 0.5863839285714286,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": -7,
+      "relative_cost": 0.29730177875068026,
+      "status_quo_mean_loss": 1701.0523852044075,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.7016592181443368,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -3.092044146683837,
+          "lower": -11.33891769822024,
+          "upper": 5.575308158583865,
+          "percent_of_status_quo_loss": -0.18177242356426787
+        },
+        "policy_specific": {
+          "point": 86.14411776936993,
+          "lower": 76.57330461345451,
+          "upper": 96.26824180507974,
+          "percent_of_status_quo_loss": 5.064166072640872
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 20.358791145873198,
+          "lower": 5.274036822467392,
+          "upper": 35.132815242543934,
+          "percent_of_status_quo_loss": 1.1968350488763329
+        },
+        "policy_specific": {
+          "point": -82.69102467531701,
+          "lower": -100.07413135076047,
+          "upper": -65.4533971624661,
+          "percent_of_status_quo_loss": -4.861168615061811
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.7165625,
+        "lower": 0.7084810267857142,
+        "upper": 0.7250000000000001,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5762946428571428,
+        "lower": 0.5672756696428571,
+        "upper": 0.5854464285714285,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": -6,
+      "relative_cost": 0.3535533905932738,
+      "status_quo_mean_loss": 1634.2798735798206,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.659656329732099,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -15.68495444468007,
+          "lower": -23.91534929845815,
+          "upper": -6.982641689543442,
+          "percent_of_status_quo_loss": -0.9597471460211306
+        },
+        "policy_specific": {
+          "point": 79.31188814686423,
+          "lower": 69.34319478397661,
+          "upper": 89.93363584049365,
+          "percent_of_status_quo_loss": 4.853017492844412
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 33.28587905572947,
+          "lower": 18.351102973223934,
+          "upper": 47.82758066414609,
+          "percent_of_status_quo_loss": 2.0367306477817757
+        },
+        "policy_specific": {
+          "point": -77.5432853413915,
+          "lower": -95.37067382597306,
+          "upper": -59.757856324911856,
+          "percent_of_status_quo_loss": -4.7447984029526244
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.7138392857142857,
+        "lower": 0.7058917410714285,
+        "upper": 0.7223225446428572,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5748214285714286,
+        "lower": 0.565580357142857,
+        "upper": 0.5840178571428571,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": -5,
+      "relative_cost": 0.42044820762685725,
+      "status_quo_mean_loss": 1545.6964263664215,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.6080205704506543,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -31.09268899060612,
+          "lower": -39.318708719497835,
+          "upper": -22.35446083365039,
+          "percent_of_status_quo_loss": -2.011565043447627
+        },
+        "policy_specific": {
+          "point": 66.44229909535736,
+          "lower": 55.86965832235919,
+          "upper": 77.73763238742715,
+          "percent_of_status_quo_loss": 4.298534819773634
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 49.30705899936445,
+          "lower": 34.315228483113735,
+          "upper": 64.22483128233283,
+          "percent_of_status_quo_loss": 3.1899574947762583
+        },
+        "policy_specific": {
+          "point": -68.83207033835191,
+          "lower": -87.96694630029286,
+          "upper": -50.06285441550154,
+          "percent_of_status_quo_loss": -4.453142878783796
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.7104910714285714,
+        "lower": 0.7021428571428572,
+        "upper": 0.7192410714285714,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5735714285714285,
+        "lower": 0.5643303571428571,
+        "upper": 0.5827678571428572,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": -4,
+      "relative_cost": 0.5,
+      "status_quo_mean_loss": 1428.2912408048078,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.5452752523681126,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -48.99617843567807,
+          "lower": -57.16283861074296,
+          "upper": -40.22241234205584,
+          "percent_of_status_quo_loss": -3.4304053008173527
+        },
+        "policy_specific": {
+          "point": 43.229015289440355,
+          "lower": 31.89314249586267,
+          "upper": 55.22104180147629,
+          "percent_of_status_quo_loss": 3.0266246865087436
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 66.24748754986976,
+          "lower": 50.987331408282145,
+          "upper": 81.22854326030331,
+          "percent_of_status_quo_loss": 4.638233831955792
+        },
+        "policy_specific": {
+          "point": -58.60516824314817,
+          "lower": -79.10435862558977,
+          "upper": -37.98158549859334,
+          "percent_of_status_quo_loss": -4.103166536968018
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.7091071428571429,
+        "lower": 0.7008928571428572,
+        "upper": 0.7178125000000001,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.573392857142857,
+        "lower": 0.5641071428571428,
+        "upper": 0.5829017857142857,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": -3,
+      "relative_cost": 0.5946035575013605,
+      "status_quo_mean_loss": 1274.472764285617,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.47042477905481417,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -67.68583847557022,
+          "lower": -75.77134800593093,
+          "upper": -58.98400809991215,
+          "percent_of_status_quo_loss": -5.310889363219175
+        },
+        "policy_specific": {
+          "point": 3.919909493690438,
+          "lower": -8.4491040007616,
+          "upper": 17.04394627149557,
+          "percent_of_status_quo_loss": 0.3075710680947877
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 83.71308027694539,
+          "lower": 68.61397035051608,
+          "upper": 98.74811121831769,
+          "percent_of_status_quo_loss": 6.568447959252332
+        },
+        "policy_specific": {
+          "point": -43.14360710314643,
+          "lower": -65.36150213883872,
+          "upper": -21.263536076306753,
+          "percent_of_status_quo_loss": -3.3852121686829313
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.701875,
+        "lower": 0.6934374999999999,
+        "upper": 0.7107600446428572,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.57,
+        "lower": 0.5607589285714285,
+        "upper": 0.5795535714285713,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": -2,
+      "relative_cost": 0.7071067811865476,
+      "status_quo_mean_loss": 1079.8427328024611,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.3841779923614129,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -83.04864107198948,
+          "lower": -91.12027107888122,
+          "upper": -74.71061774436203,
+          "percent_of_status_quo_loss": -7.690808906631945
+        },
+        "policy_specific": {
+          "point": -55.31652799579103,
+          "lower": -69.03407917808407,
+          "upper": -41.07299651605624,
+          "percent_of_status_quo_loss": -5.1226466887665065
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 98.76830378247483,
+          "lower": 83.37233488383232,
+          "upper": 113.89324407426942,
+          "percent_of_status_quo_loss": 9.146545212759497
+        },
+        "policy_specific": {
+          "point": -29.26388628962452,
+          "lower": -53.40567117184415,
+          "upper": -5.879769994425793,
+          "percent_of_status_quo_loss": -2.7100137270616655
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.695625,
+        "lower": 0.6869196428571429,
+        "upper": 0.7045100446428572,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.562857142857143,
+        "lower": 0.5533482142857142,
+        "upper": 0.5725892857142856,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": -1,
+      "relative_cost": 0.8408964152537145,
+      "status_quo_mean_loss": 852.1847897515796,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.2914630897644269,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -88.99232918093016,
+          "lower": -96.46097005773902,
+          "upper": -81.11015165753723,
+          "percent_of_status_quo_loss": -10.442844116810898
+        },
+        "policy_specific": {
+          "point": -125.95092551190079,
+          "lower": -140.8623459894274,
+          "upper": -110.23896518362004,
+          "percent_of_status_quo_loss": -14.779766903445523
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 100.96809844320866,
+          "lower": 86.4220798069533,
+          "upper": 115.57717228954571,
+          "percent_of_status_quo_loss": 11.84814604267249
+        },
+        "policy_specific": {
+          "point": -20.63484620409122,
+          "lower": -45.986613545737754,
+          "upper": 4.045555838623052,
+          "percent_of_status_quo_loss": -2.421405128587954
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.6839732142857141,
+        "lower": 0.6754006696428569,
+        "upper": 0.6928582589285714,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5551785714285714,
+        "lower": 0.5457142857142857,
+        "upper": 0.5649107142857143,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": 0,
+      "relative_cost": 1.0,
+      "status_quo_mean_loss": 618.4841091515441,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.20266626305686353,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -82.06331259234256,
+          "lower": -88.85333828438621,
+          "upper": -74.84435029198272,
+          "percent_of_status_quo_loss": -13.2684593473096
+        },
+        "policy_specific": {
+          "point": -181.87195325420652,
+          "lower": -197.22188363499976,
+          "upper": -165.89391269023918,
+          "percent_of_status_quo_loss": -29.40608344872501
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 98.80655704528228,
+          "lower": 84.9134343761218,
+          "upper": 112.64674552974597,
+          "percent_of_status_quo_loss": 15.97560156894382
+        },
+        "policy_specific": {
+          "point": -6.8023896935742805,
+          "lower": -33.7514105147962,
+          "upper": 19.132794684184926,
+          "percent_of_status_quo_loss": -1.099848741935506
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.6725446428571429,
+        "lower": 0.6636160714285714,
+        "upper": 0.6815178571428571,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5514732142857143,
+        "lower": 0.5419196428571428,
+        "upper": 0.5614743303571429,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": 1,
+      "relative_cost": 1.189207115002721,
+      "status_quo_mean_loss": 412.52558669352817,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.12877049307473123,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -65.48594100353152,
+          "lower": -71.59728867721842,
+          "upper": -59.30121064139736,
+          "percent_of_status_quo_loss": -15.874394974724822
+        },
+        "policy_specific": {
+          "point": -201.56557816141208,
+          "lower": -215.68923493442492,
+          "upper": -186.57123932391391,
+          "percent_of_status_quo_loss": -48.8613517956544
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 81.1044128025697,
+          "lower": 68.8671663146974,
+          "upper": 93.65976049460565,
+          "percent_of_status_quo_loss": 19.660456325300242
+        },
+        "policy_specific": {
+          "point": -8.346608005203354,
+          "lower": -35.85920706721868,
+          "upper": 18.57306111384183,
+          "percent_of_status_quo_loss": -2.0232946208507987
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.6553571428571427,
+        "lower": 0.6461149553571428,
+        "upper": 0.6645982142857143,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5438839285714286,
+        "lower": 0.5341964285714286,
+        "upper": 0.5539285714285713,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": 2,
+      "relative_cost": 1.4142135623730951,
+      "status_quo_mean_loss": 255.23493547170852,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.07517157592225392,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -45.39207433219257,
+          "lower": -50.60028947699574,
+          "upper": -40.28921540466325,
+          "percent_of_status_quo_loss": -17.78442839272841
+        },
+        "policy_specific": {
+          "point": -182.54284981262273,
+          "lower": -196.69998120860788,
+          "upper": -167.75449423689133,
+          "percent_of_status_quo_loss": -71.51953923363155
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 61.25376877765498,
+          "lower": 50.85734602411336,
+          "upper": 72.07598124883559,
+          "percent_of_status_quo_loss": 23.998975165546902
+        },
+        "policy_specific": {
+          "point": -8.93153110727035,
+          "lower": -34.93666958593219,
+          "upper": 16.6261530147846,
+          "percent_of_status_quo_loss": -3.4993372246489995
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.6372767857142857,
+        "lower": 0.6279464285714286,
+        "upper": 0.6464285714285714,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5362053571428571,
+        "lower": 0.5263839285714286,
+        "upper": 0.5461618303571429,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": 3,
+      "relative_cost": 1.681792830507429,
+      "status_quo_mean_loss": 148.20835326450384,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.04066700566107686,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -27.73203556889767,
+          "lower": -31.946869450994363,
+          "upper": -23.7408955567447,
+          "percent_of_status_quo_loss": -18.711519936669816
+        },
+        "policy_specific": {
+          "point": -138.17502663385136,
+          "lower": -151.62046105713318,
+          "upper": -124.62566764110083,
+          "percent_of_status_quo_loss": -93.23025564372458
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 41.658044294500996,
+          "lower": 33.359241861237535,
+          "upper": 50.34923300935936,
+          "percent_of_status_quo_loss": 28.10775734088004
+        },
+        "policy_specific": {
+          "point": -7.654966585726463,
+          "lower": -30.48568827025671,
+          "upper": 15.226114740560101,
+          "percent_of_status_quo_loss": -5.165003467830744
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.6191071428571429,
+        "lower": 0.6098203124999999,
+        "upper": 0.6282154017857143,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5287946428571427,
+        "lower": 0.5189732142857143,
+        "upper": 0.5386618303571429,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": 4,
+      "relative_cost": 2.0,
+      "status_quo_mean_loss": 80.11278785000226,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.02024173224305822,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -15.112913832016057,
+          "lower": -18.11375582200097,
+          "upper": -12.268824448184406,
+          "percent_of_status_quo_loss": -18.86454614500802
+        },
+        "policy_specific": {
+          "point": -90.57226860334639,
+          "lower": -102.3088077554966,
+          "upper": -79.1357076093094,
+          "percent_of_status_quo_loss": -113.05594404345001
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 25.74184909736934,
+          "lower": 19.381368390625376,
+          "upper": 32.571315061911385,
+          "percent_of_status_quo_loss": 32.13201011749414
+        },
+        "policy_specific": {
+          "point": -10.91299941763496,
+          "lower": -30.650826990722518,
+          "upper": 8.58872349430968,
+          "percent_of_status_quo_loss": -13.62204425848682
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.6023214285714286,
+        "lower": 0.5929464285714285,
+        "upper": 0.6116975446428572,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.523705357142857,
+        "lower": 0.5136607142857144,
+        "upper": 0.533705357142857,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": 5,
+      "relative_cost": 2.378414230005442,
+      "status_quo_mean_loss": 39.40823885756186,
+      "small_denominator": false,
+      "developed_share_under_status_quo": 0.009034582857997023,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -7.109853498407915,
+          "lower": -8.954138118253365,
+          "upper": -5.44954254362147,
+          "percent_of_status_quo_loss": -18.04154081613733
+        },
+        "policy_specific": {
+          "point": -55.210786551468225,
+          "lower": -65.75214874554909,
+          "upper": -45.08542509096699,
+          "percent_of_status_quo_loss": -140.09960392044795
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 14.09850336360394,
+          "lower": 9.534096713608179,
+          "upper": 19.192614771716773,
+          "percent_of_status_quo_loss": 35.77552251081792
+        },
+        "policy_specific": {
+          "point": -5.594219844699076,
+          "lower": -21.375949973896287,
+          "upper": 10.382283687114157,
+          "percent_of_status_quo_loss": -14.195559118789769
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.5877232142857143,
+        "lower": 0.5780357142857143,
+        "upper": 0.5970535714285713,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5199107142857143,
+        "lower": 0.51,
+        "upper": 0.5299553571428571,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": 6,
+      "relative_cost": 2.8284271247461903,
+      "status_quo_mean_loss": 17.531191286184463,
+      "small_denominator": true,
+      "developed_share_under_status_quo": 0.003522971997796012,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -2.619860441884855,
+          "lower": -3.4693651181523326,
+          "upper": -1.8710966712027544,
+          "percent_of_status_quo_loss": null
+        },
+        "policy_specific": {
+          "point": -32.69552341591451,
+          "lower": -41.72610379834855,
+          "upper": -24.166515680726523,
+          "percent_of_status_quo_loss": null
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 7.154731439144818,
+          "lower": 3.7125408392841286,
+          "upper": 11.330445970512253,
+          "percent_of_status_quo_loss": null
+        },
+        "policy_specific": {
+          "point": 3.0338439714219008,
+          "lower": -8.73034532479506,
+          "upper": 15.416151388925543,
+          "percent_of_status_quo_loss": null
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.575044642857143,
+        "lower": 0.5654910714285715,
+        "upper": 0.5849107142857143,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5180803571428573,
+        "lower": 0.5081249999999999,
+        "upper": 0.5281261160714286,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": 7,
+      "relative_cost": 3.363585661014858,
+      "status_quo_mean_loss": 7.919641356550939,
+      "small_denominator": true,
+      "developed_share_under_status_quo": 0.001297203813685664,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -0.7144269147174,
+          "lower": -1.0316874640564804,
+          "upper": -0.4603775015172801,
+          "percent_of_status_quo_loss": null
+        },
+        "policy_specific": {
+          "point": -15.930383263346398,
+          "lower": -22.15903943752252,
+          "upper": -10.474993612965962,
+          "percent_of_status_quo_loss": null
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 3.8338643796677854,
+          "lower": 1.0209855782470771,
+          "upper": 7.271807880892052,
+          "percent_of_status_quo_loss": null
+        },
+        "policy_specific": {
+          "point": 3.327272001843471,
+          "lower": -5.4330764011125945,
+          "upper": 12.214497992010081,
+          "percent_of_status_quo_loss": null
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.56375,
+        "lower": 0.5540625,
+        "upper": 0.57375,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.5141071428571429,
+        "lower": 0.5041060267857143,
+        "upper": 0.5241975446428572,
+        "defined_instances": 800
+      }
+    },
+    {
+      "cost_step": 8,
+      "relative_cost": 4.0,
+      "status_quo_mean_loss": 4.312784441619016,
+      "small_denominator": true,
+      "developed_share_under_status_quo": 0.0005582817013605557,
+      "evidence_first_minus_score_first": {
+        "replay": {
+          "point": -0.14059945280580594,
+          "lower": -0.218827437308261,
+          "upper": -0.0818331123308172,
+          "percent_of_status_quo_loss": null
+        },
+        "policy_specific": {
+          "point": -4.9665174099594145,
+          "lower": -7.509806040992877,
+          "upper": -2.808051478222957,
+          "percent_of_status_quo_loss": null
+        }
+      },
+      "probability_only_gain_over_score_first": {
+        "replay": {
+          "point": 2.5564776287324644,
+          "lower": 0.19102272368349169,
+          "upper": 5.5264636955898565,
+          "percent_of_status_quo_loss": null
+        },
+        "policy_specific": {
+          "point": 2.087301367184135,
+          "lower": -3.266269064613281,
+          "upper": 7.608980477169505,
+          "percent_of_status_quo_loss": null
+        }
+      },
+      "predictor_concordance_with_fitting_target": {
+        "point": 0.5550446428571428,
+        "lower": 0.5452678571428571,
+        "upper": 0.5648671875,
+        "defined_instances": 800
+      },
+      "predictor_concordance_under_own_adoption": {
+        "point": 0.511875,
+        "lower": 0.5020524553571428,
+        "upper": 0.5218303571428571,
+        "defined_instances": 800
+      }
+    }
+  ]
+}

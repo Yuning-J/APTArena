@@ -1,0 +1,215 @@
+{
+  "exploratory": true,
+  "seeds": [
+    81000,
+    81059
+  ],
+  "vulnerability_count": 32,
+  "sampler": {
+    "chains": 32,
+    "burn_in_sweeps": 15,
+    "sample_sweeps": 30,
+    "starts": "half of the chains from the empty plan, half from the plan that develops everything",
+    "draws_per_target": 960
+  },
+  "diagnostics": "split R-hat and effective sample size per instance, cost and target policy",
+  "mean_seconds_per_instance": 90.33874319653454,
+  "cost_levels": [
+    {
+      "cost_step": -10,
+      "relative_cost": 0.1767766952966369,
+      "replay_gap": 244.10136168032838,
+      "policy_specific_gap": 469.66465372020474,
+      "loss_under_target": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9856143424169689,
+        "largest_finite_r_hat": 0.9970394971879982,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 960.0
+      },
+      "developed_count": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9775241165043583,
+        "largest_finite_r_hat": 0.9851827270447158,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 960.0
+      },
+      "replay_gap_with_uniform_starts": 244.28459146765957,
+      "policy_specific_gap_with_uniform_starts": 470.6927547336025
+    },
+    {
+      "cost_step": -6,
+      "relative_cost": 0.3535533905932738,
+      "replay_gap": 125.94230432822262,
+      "policy_specific_gap": 476.1650496302051,
+      "loss_under_target": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9818005689540749,
+        "largest_finite_r_hat": 0.9979445472429467,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 960.0
+      },
+      "developed_count": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9778785166066658,
+        "largest_finite_r_hat": 0.9907486490856804,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 960.0
+      },
+      "replay_gap_with_uniform_starts": 126.57614848589573,
+      "policy_specific_gap_with_uniform_starts": 476.2890282931517
+    },
+    {
+      "cost_step": -3,
+      "relative_cost": 0.5946035575013605,
+      "replay_gap": -72.77342045155416,
+      "policy_specific_gap": 379.669048755236,
+      "loss_under_target": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9830628501601479,
+        "largest_finite_r_hat": 1.0396230484931552,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 915.2696341576374
+      },
+      "developed_count": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9821643096921809,
+        "largest_finite_r_hat": 1.030371483054382,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 960.0
+      },
+      "replay_gap_with_uniform_starts": -71.80587786995044,
+      "policy_specific_gap_with_uniform_starts": 382.7709132420311
+    },
+    {
+      "cost_step": -2,
+      "relative_cost": 0.7071067811865476,
+      "replay_gap": -164.42342259574747,
+      "policy_specific_gap": 231.9999216870229,
+      "loss_under_target": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9851250440300576,
+        "largest_finite_r_hat": 1.0440677068291626,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 623.66032235641
+      },
+      "developed_count": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9849890157833225,
+        "largest_finite_r_hat": 1.0431093858277949,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 661.4134912470588
+      },
+      "replay_gap_with_uniform_starts": -163.20962555474895,
+      "policy_specific_gap_with_uniform_starts": 233.7145126814386
+    },
+    {
+      "cost_step": 0,
+      "relative_cost": 1.0,
+      "replay_gap": -289.3443937519813,
+      "policy_specific_gap": -339.34982370205665,
+      "loss_under_target": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 0.9333333333333333,
+        "share_r_hat_at_most_1.10": 0.9833333333333333,
+        "median_r_hat": 0.9921311928222887,
+        "largest_finite_r_hat": 1.2292072837658718,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 283.98822432847436
+      },
+      "developed_count": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 0.95,
+        "share_r_hat_at_most_1.10": 0.9833333333333333,
+        "median_r_hat": 0.9930128964237628,
+        "largest_finite_r_hat": 1.2285848612312225,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 350.21237094379217
+      },
+      "replay_gap_with_uniform_starts": -290.96826512067094,
+      "policy_specific_gap_with_uniform_starts": -337.62964392405104
+    },
+    {
+      "cost_step": 3,
+      "relative_cost": 1.681792830507429,
+      "replay_gap": -131.6449107607132,
+      "policy_specific_gap": -642.1568478861469,
+      "loss_under_target": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9881467029571154,
+        "largest_finite_r_hat": 1.0199102723112954,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 760.172320322777
+      },
+      "developed_count": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9914622336049165,
+        "largest_finite_r_hat": 1.0223115447256697,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 725.5128693238744
+      },
+      "replay_gap_with_uniform_starts": -132.64599275828786,
+      "policy_specific_gap_with_uniform_starts": -641.3168893528489
+    },
+    {
+      "cost_step": 6,
+      "relative_cost": 2.8284271247461903,
+      "replay_gap": -12.390691996908885,
+      "policy_specific_gap": -284.75908478183226,
+      "loss_under_target": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9963252296495405,
+        "largest_finite_r_hat": 1.0147806773603412,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 438.6800267246783
+      },
+      "developed_count": {
+        "chains_diagnosed": 180,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9971354298580128,
+        "largest_finite_r_hat": 1.0153775305994506,
+        "median_effective_sample_size": 960.0,
+        "fifth_percentile_effective_sample_size": 481.3920283749311
+      },
+      "replay_gap_with_uniform_starts": -11.845605377389273,
+      "policy_specific_gap_with_uniform_starts": -282.6161188990111
+    }
+  ]
+}

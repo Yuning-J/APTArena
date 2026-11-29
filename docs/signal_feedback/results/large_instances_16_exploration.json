@@ -1,0 +1,278 @@
+{
+  "exploratory": true,
+  "seeds": [
+    81000,
+    81059
+  ],
+  "vulnerability_count": 16,
+  "configuration": {
+    "score_quality": 0.7,
+    "capacity": "inf",
+    "adoption_share": 1.0,
+    "rationality": 4.0,
+    "listing_delay": 1
+  },
+  "sampler": {
+    "chains": 32,
+    "burn_in_sweeps": 15,
+    "sample_sweeps": 30
+  },
+  "gap": "evidence-first minus score-first loss; positive favors score-first",
+  "sampled": [
+    {
+      "cost_step": -10,
+      "relative_cost": 0.1767766952966369,
+      "status_quo_mean_loss": 2135.232664715979,
+      "replay_gap": {
+        "point": 115.05569338370013,
+        "lower": 66.30749384154966,
+        "upper": 166.29831108896298
+      },
+      "policy_specific_gap": {
+        "point": 220.5209999809308,
+        "lower": 165.66567759345415,
+        "upper": 277.1956745663662
+      },
+      "developed_share_under_status_quo": 0.7637174479166666,
+      "developed_share_under_evidence_first": 0.7768576388888888,
+      "developed_share_under_score_first": 0.7088932291666666
+    },
+    {
+      "cost_step": -6,
+      "relative_cost": 0.3535533905932738,
+      "status_quo_mean_loss": 1913.0629605835397,
+      "replay_gap": {
+        "point": 59.486014585614114,
+        "lower": 12.18837345503185,
+        "upper": 110.18564632057935
+      },
+      "policy_specific_gap": {
+        "point": 216.33569220832197,
+        "lower": 157.21753453665806,
+        "upper": 278.108676847591
+      },
+      "developed_share_under_status_quo": 0.6333105468750001,
+      "developed_share_under_evidence_first": 0.651755642361111,
+      "developed_share_under_score_first": 0.5631152343749999
+    },
+    {
+      "cost_step": -3,
+      "relative_cost": 0.5946035575013605,
+      "status_quo_mean_loss": 1528.3156167213003,
+      "replay_gap": {
+        "point": -28.17250945814951,
+        "lower": -73.37098760313458,
+        "upper": 19.66857060859787
+      },
+      "policy_specific_gap": {
+        "point": 139.58513190082357,
+        "lower": 72.52158200946636,
+        "upper": 211.83916284890762
+      },
+      "developed_share_under_status_quo": 0.45225694444444453,
+      "developed_share_under_evidence_first": 0.468125,
+      "developed_share_under_score_first": 0.3859624565972222
+    },
+    {
+      "cost_step": -2,
+      "relative_cost": 0.7071067811865476,
+      "status_quo_mean_loss": 1327.602990972457,
+      "replay_gap": {
+        "point": -63.09354883038793,
+        "lower": -107.09498714304273,
+        "upper": -17.459364945755503
+      },
+      "policy_specific_gap": {
+        "point": 67.39801475043775,
+        "lower": -5.313065604395243,
+        "upper": 145.48881520554397
+      },
+      "developed_share_under_status_quo": 0.3736664496527778,
+      "developed_share_under_evidence_first": 0.3842816840277778,
+      "developed_share_under_score_first": 0.3200857204861111
+    },
+    {
+      "cost_step": 0,
+      "relative_cost": 1.0,
+      "status_quo_mean_loss": 822.8138728430932,
+      "replay_gap": {
+        "point": -100.65629846912518,
+        "lower": -135.23323312313238,
+        "upper": -66.94931067128788
+      },
+      "policy_specific_gap": {
+        "point": -143.68062871231604,
+        "lower": -222.95804995936703,
+        "upper": -61.12261095396876
+      },
+      "developed_share_under_status_quo": 0.20435872395833335,
+      "developed_share_under_evidence_first": 0.20138129340277777,
+      "developed_share_under_score_first": 0.19642361111111115
+    },
+    {
+      "cost_step": 3,
+      "relative_cost": 1.681792830507429,
+      "status_quo_mean_loss": 198.35689596422975,
+      "replay_gap": {
+        "point": -42.52977568342099,
+        "lower": -60.14050644441946,
+        "upper": -27.346867913164893
+      },
+      "policy_specific_gap": {
+        "point": -243.67159161992512,
+        "lower": -302.75095759800945,
+        "upper": -188.26080836581667
+      },
+      "developed_share_under_status_quo": 0.03868598090277778,
+      "developed_share_under_evidence_first": 0.0369900173611111,
+      "developed_share_under_score_first": 0.06579644097222222
+    },
+    {
+      "cost_step": 6,
+      "relative_cost": 2.8284271247461903,
+      "status_quo_mean_loss": 30.59845615043286,
+      "replay_gap": {
+        "point": -2.2969048783357633,
+        "lower": -4.156460509938387,
+        "upper": -0.9947324438029114
+      },
+      "policy_specific_gap": {
+        "point": -69.83089451927046,
+        "lower": -112.30063047721578,
+        "upper": -33.31933031427889
+      },
+      "developed_share_under_status_quo": 0.0037358940972222225,
+      "developed_share_under_evidence_first": 0.0036100260416666668,
+      "developed_share_under_score_first": 0.011278211805555553
+    }
+  ],
+  "exact": [
+    {
+      "cost_step": -10,
+      "relative_cost": 0.1767766952966369,
+      "status_quo_mean_loss": 2134.9298725104363,
+      "replay_gap": {
+        "point": 114.94503391538589,
+        "lower": 66.1618929308002,
+        "upper": 166.22070235340757
+      },
+      "policy_specific_gap": {
+        "point": 222.08414381889776,
+        "lower": 167.30241726145485,
+        "upper": 278.8667860716528
+      },
+      "developed_share_under_status_quo": 0.7635735878726145,
+      "developed_share_under_evidence_first": 0.7771780431059514,
+      "developed_share_under_score_first": 0.7085767423027362
+    },
+    {
+      "cost_step": -6,
+      "relative_cost": 0.3535533905932738,
+      "status_quo_mean_loss": 1913.7113339295167,
+      "replay_gap": {
+        "point": 59.808027629450244,
+        "lower": 12.315923842945045,
+        "upper": 110.64121815935675
+      },
+      "policy_specific_gap": {
+        "point": 216.6147238725721,
+        "lower": 157.37120171149297,
+        "upper": 278.5208305916949
+      },
+      "developed_share_under_status_quo": 0.6335304175643446,
+      "developed_share_under_evidence_first": 0.6517243410952887,
+      "developed_share_under_score_first": 0.5632236515834727
+    },
+    {
+      "cost_step": -3,
+      "relative_cost": 0.5946035575013605,
+      "status_quo_mean_loss": 1528.0701484272292,
+      "replay_gap": {
+        "point": -28.443281517057574,
+        "lower": -73.64541798727673,
+        "upper": 19.17632694440906
+      },
+      "policy_specific_gap": {
+        "point": 139.63918429626438,
+        "lower": 72.26895428229473,
+        "upper": 212.20595586027406
+      },
+      "developed_share_under_status_quo": 0.4524268095275152,
+      "developed_share_under_evidence_first": 0.46792928495041125,
+      "developed_share_under_score_first": 0.3857060344831019
+    },
+    {
+      "cost_step": -2,
+      "relative_cost": 0.7071067811865476,
+      "status_quo_mean_loss": 1326.6943245954556,
+      "replay_gap": {
+        "point": -63.34490396271861,
+        "lower": -107.03248555275329,
+        "upper": -17.83305750300664
+      },
+      "policy_specific_gap": {
+        "point": 65.55376538189505,
+        "lower": -7.320845843478217,
+        "upper": 143.49115828321425
+      },
+      "developed_share_under_status_quo": 0.37343344807774226,
+      "developed_share_under_evidence_first": 0.38358989305296337,
+      "developed_share_under_score_first": 0.3200382946192449
+    },
+    {
+      "cost_step": 0,
+      "relative_cost": 1.0,
+      "status_quo_mean_loss": 821.6857992180103,
+      "replay_gap": {
+        "point": -100.95004095916413,
+        "lower": -135.43625939051248,
+        "upper": -67.27976774091141
+      },
+      "policy_specific_gap": {
+        "point": -144.07908585622232,
+        "lower": -224.16819783780218,
+        "upper": -61.08282756567936
+      },
+      "developed_share_under_status_quo": 0.20402822060846929,
+      "developed_share_under_evidence_first": 0.20128556444171153,
+      "developed_share_under_score_first": 0.19634334295785122
+    },
+    {
+      "cost_step": 3,
+      "relative_cost": 1.681792830507429,
+      "status_quo_mean_loss": 199.43284326483442,
+      "replay_gap": {
+        "point": -42.60183851661411,
+        "lower": -60.02693986007155,
+        "upper": -27.516410036309345
+      },
+      "policy_specific_gap": {
+        "point": -243.31828390005518,
+        "lower": -302.0246898776221,
+        "upper": -188.06089176382892
+      },
+      "developed_share_under_status_quo": 0.0387962861279788,
+      "developed_share_under_evidence_first": 0.036843856948422044,
+      "developed_share_under_score_first": 0.06579410085160974
+    },
+    {
+      "cost_step": 6,
+      "relative_cost": 2.8284271247461903,
+      "status_quo_mean_loss": 30.549519897059536,
+      "replay_gap": {
+        "point": -2.393392412323766,
+        "lower": -4.411270519154984,
+        "upper": -1.020098942180836
+      },
+      "policy_specific_gap": {
+        "point": -70.34469052465248,
+        "lower": -112.97432156561166,
+        "upper": -33.78391653684856
+      },
+      "developed_share_under_status_quo": 0.0037145767660871796,
+      "developed_share_under_evidence_first": 0.003587403456195218,
+      "developed_share_under_score_first": 0.011315412984047797
+    }
+  ],
+  "largest_mean_gap_between_sampled_and_exact": 1.8442493685427053
+}

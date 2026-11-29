@@ -1,0 +1,201 @@
+{
+  "exploratory": true,
+  "seeds": [
+    81000,
+    81019
+  ],
+  "vulnerability_count": 32,
+  "sampler": {
+    "chains": 32,
+    "burn_in_sweeps": 60,
+    "sample_sweeps": 120,
+    "starts": "half of the chains from the empty plan, half from the plan that develops everything",
+    "draws_per_target": 3840
+  },
+  "diagnostics": "split R-hat and effective sample size per instance, cost and target policy",
+  "mean_seconds_per_instance": 343.8097967812966,
+  "cost_levels": [
+    {
+      "cost_step": -10,
+      "relative_cost": 0.1767766952966369,
+      "replay_gap": 199.8599241201352,
+      "policy_specific_gap": 430.34427889089454,
+      "loss_under_target": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9963365954443039,
+        "largest_finite_r_hat": 0.9996807829577221,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 3840.0
+      },
+      "developed_count": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9942884311567167,
+        "largest_finite_r_hat": 0.996963932284384,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 3840.0
+      }
+    },
+    {
+      "cost_step": -6,
+      "relative_cost": 0.3535533905932738,
+      "replay_gap": 85.2599725568401,
+      "policy_specific_gap": 436.3107023366541,
+      "loss_under_target": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9956529078406514,
+        "largest_finite_r_hat": 1.0004390283952305,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 3840.0
+      },
+      "developed_count": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9944377050296831,
+        "largest_finite_r_hat": 0.9973777448226362,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 3840.0
+      }
+    },
+    {
+      "cost_step": -3,
+      "relative_cost": 0.5946035575013605,
+      "replay_gap": -111.63474210495174,
+      "policy_specific_gap": 345.7649196638105,
+      "loss_under_target": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9956068219161849,
+        "largest_finite_r_hat": 1.00413042612942,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 3825.7915111251964
+      },
+      "developed_count": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9954351815196711,
+        "largest_finite_r_hat": 1.0028224072479486,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 3840.0
+      }
+    },
+    {
+      "cost_step": -2,
+      "relative_cost": 0.7071067811865476,
+      "replay_gap": -201.44866998434503,
+      "policy_specific_gap": 203.56199736273234,
+      "loss_under_target": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9961012938199196,
+        "largest_finite_r_hat": 1.012934540776472,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 1558.5133871949106
+      },
+      "developed_count": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9963586384759973,
+        "largest_finite_r_hat": 1.0139069157895615,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 1667.9082536406545
+      }
+    },
+    {
+      "cost_step": 0,
+      "relative_cost": 1.0,
+      "replay_gap": -321.5413266855536,
+      "policy_specific_gap": -438.82397385582556,
+      "loss_under_target": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9979988798199784,
+        "largest_finite_r_hat": 1.0123852867138465,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 1849.3280234425704
+      },
+      "developed_count": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9986525274527255,
+        "largest_finite_r_hat": 1.012289181398952,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 1920.0287341596525
+      }
+    },
+    {
+      "cost_step": 3,
+      "relative_cost": 1.681792830507429,
+      "replay_gap": -179.08700042115743,
+      "policy_specific_gap": -648.7184431379974,
+      "loss_under_target": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9971534780487527,
+        "largest_finite_r_hat": 1.0021687689910905,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 3818.6638732728925
+      },
+      "developed_count": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9977521640233449,
+        "largest_finite_r_hat": 1.0031108577947985,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 3840.0
+      }
+    },
+    {
+      "cost_step": 6,
+      "relative_cost": 2.8284271247461903,
+      "replay_gap": -23.029344299350868,
+      "policy_specific_gap": -355.12511611230906,
+      "loss_under_target": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9983025651785411,
+        "largest_finite_r_hat": 1.0029357348846981,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 1574.4138006756316
+      },
+      "developed_count": {
+        "chains_diagnosed": 60,
+        "r_hat_not_finite": 0,
+        "share_r_hat_at_most_1.05": 1.0,
+        "share_r_hat_at_most_1.10": 1.0,
+        "median_r_hat": 0.9986004578453636,
+        "largest_finite_r_hat": 1.0031602836057336,
+        "median_effective_sample_size": 3840.0,
+        "fifth_percentile_effective_sample_size": 2494.7358728527734
+      }
+    }
+  ]
+}
