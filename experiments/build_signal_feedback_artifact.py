@@ -18,6 +18,7 @@ from pathlib import Path
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 BUNDLE_DIRECTORY = "supplementary-artifact"
 TRACKED_PATTERNS = (
+    "LICENSE",
     "signal_feedback",
     "experiments/*signal_feedback*",
     "tests/test_signal_feedback_*",

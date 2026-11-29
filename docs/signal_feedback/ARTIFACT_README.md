@@ -44,10 +44,12 @@ From the bundle's root:
 | Ranking by predicted exploitation probability | `EXPLOIT_PREDICTION_SPEC.md` (v8) | `experiments.run_signal_feedback_exploit_prediction` | `exploit_prediction_summary.json` | fit 62000–62399, evaluation 64000–65599 |
 
 Each runner is started from the bundle's root as `python -m <runner> --help` to see its
-arguments. A full run writes its arrays and summary to a new directory and prints their SHA-256
-digests; the digests of the archived runs are in `docs/signal_feedback/results/*_outputs.sha256`.
-The arrays themselves are not part of the bundle because of their size; rerunning a runner with
-the registered seeds regenerates them.
+arguments. A full run writes its arrays and summary to a new directory. The digests of the
+original archived runs are in `docs/signal_feedback/results/*_outputs.sha256`.
+The registered analyses after the model run require the preceding frozen array file, verified
+by SHA-256. Those arrays are outside this bundle. A fresh run may produce numerically equivalent
+results with a different hash. The tests, figure scripts, and public-record input summary use
+only the files in the bundle.
 
 ## Identifiers in the specifications
 
@@ -78,3 +80,14 @@ For the 60-instance run, use `--vulnerability-count 32` and pass the archived
 `large_instances_32_exploration.json` to `--compare`. For the longer run, use
 `--vulnerability-count 32 --instances 20 --burn-in-sweeps 60 --sample-sweeps 120`.
 Use `--output` to write to a fresh path. Wall times are specific to each run.
+
+## Public-record input counts
+
+Run `python -m experiments.summarize_signal_feedback_public_records` from the bundle root.
+It recomputes the publication-cohort counts, both attribute shares and the KEV listing-lag
+quartiles from the bundled monthly counts and lag histogram. The snapshot filenames, source
+URLs, retrieval times and digests are in `docs/signal_feedback/EMPIRICAL_SHARES_INPUTS.tsv`.
+The selection rules for duplicate CVEs, CVSS vectors and SSVC assessments are in Section 2
+of `EMPIRICAL_SHARES_SPEC.md`. To verify the original sources and rebuild the bundled totals,
+add `--source-dir <historical-feed-directory>`. The source URLs serve as provenance for a
+dated snapshot. They may now serve newer files.

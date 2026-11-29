@@ -39,9 +39,19 @@ From the repository root:
 
 ## Rerunning an experiment
 
-Each runner is a module started from the repository root; `python -m <runner> --help` lists its
-arguments. A full run writes its arrays and a summary to a new directory and prints their SHA-256
-digests, which can be compared with the archived lists in `docs/signal_feedback/results/`.
+Each runner is a module started from the repository root. Use `python -m <runner> --help`
+for its arguments. The registered runners after the model run require the previous frozen
+array file, verified by SHA-256. This checkout includes the archived summaries and digest
+lists. The frozen arrays are stored separately. Fresh runs can differ in their file hashes
+even when the results agree numerically.
+
+The public-record inputs can be checked with the bundled aggregate data:
+
+    python -m experiments.summarize_signal_feedback_public_records
+
+The [counting rules](docs/signal_feedback/EMPIRICAL_SHARES_SPEC.md#2-从公开记录数出的比例)
+and [source digests](docs/signal_feedback/EMPIRICAL_SHARES_INPUTS.tsv) describe how to
+recount from the dated NVD and KEV files.
 
 ## License
 
