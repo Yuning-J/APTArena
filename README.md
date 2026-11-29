@@ -3,6 +3,9 @@
 Code, frozen specifications and archived result summaries for the manuscript
 *When Replay Misranks Vulnerability Patching Rules: A Game-Theoretic Analysis of Attacker Response*.
 
+**Start here:** [reproduce the registered experiments](#rerunning-an-experiment) ·
+[artifact guide](docs/signal_feedback/ARTIFACT_README.md) · [run the tests](#running-the-tests)
+
 The manuscript studies a synthetic leader–follower patching game. Defenders commit to a budgeted
 patching rule, an attacker observes it and chooses which exploits to develop at a cost, and observed
 exploitation triggers delayed catalog listing. Two evaluations of a candidate rule are compared:
