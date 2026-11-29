@@ -6,6 +6,7 @@
 > - **Frozen commit** `1e0bd855275f61b09b0e4a2486f8894f6d1c6622`
 > - **Original path** `docs/signal_feedback/SCORE_QUALITY_SPEC.md`
 > - **SHA-256 of the original file bytes** `1bbee1aa2432b3c1e3d135c49dba10fbbb8cc6a3331be9e4cca97799396b0f8f`
+> - **Wording** Planning notes that named unpublished work were reworded in this translation.
 
 **Status.** Version v5.1 was frozen before computing any losses on the registered seeds. Section 12 records the revisions.
 
@@ -164,7 +165,7 @@ The primary implementation, independent specification-only reference, and review
 
 ## 10. Scope
 
-- The four score qualities are synthetic. A future comparison could use ranking concordance measured by VulnAsOf.
+- The four score qualities are synthetic. A future comparison could use ranking concordance measured on empirical scores.
 - ε is independent of all other attributes. Systematic score bias is outside this setup.
 - Selectors use true losses on the selection set. The question is whether tuning a policy parameter under noisy ranking requires anticipating responses. Uncertainty about losses at selection time is outside this setup.
 - The catalog contribution uses the decoupling interpretation in Section 6 of `SPEC.md`.

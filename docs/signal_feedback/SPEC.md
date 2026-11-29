@@ -6,6 +6,7 @@
 > - **Frozen commit** `53ae4c005bb899e5048403c9b00e11cd564ca4fc`
 > - **Original path** `docs/signal_feedback/SPEC.md`
 > - **SHA-256 of the original file bytes** `6081fb3572fad714e9df5ef3637618160a819e67878598fa61aa84118a22b756`
+> - **Wording** Planning notes that named unpublished work were reworded in this translation.
 
 **Status.** The first-round protocol was frozen before computation. The first round uses small synthetic instances without empirical calibration or language-model inference. A vulnerability in this model is a collection of abstract synthetic values. It has no corresponding CVE, real system, or exploitation technique. Section 13 records the revisions.
 
@@ -136,11 +137,11 @@ Vulnerabilities interact through the shared patching budget. Listing one uses re
 - Refine the F grid to study reductions in development cost from AI and the hypothesis that anticipation gaps arise in the middle of the cost range.
 - Study stochastic delays, one exploit development per product, larger instances with approximation error checked on small instances, and sensitivity to the distributions and budget in Sections 3.1 and 4.
 - Seek propositions characterizing when an endogenous catalog changes the optimal policy.
-- Consider using VulnAsOf point-in-time data to calibrate delays, such as the time from evidence of exploitation to KEV listing. Consider Qwen if additional automatability annotations are needed.
+- Consider using dated public vulnerability records to calibrate delays, such as the time from evidence of exploitation to KEV listing, and annotating automatability where labels are missing.
 
 ## 11. First-round deliverables
 
-1. A standalone implementation and tests, independent of VulnAsOf data and the existing simulator, with all three checks in Section 7 passing.
+1. A standalone implementation and tests, independent of empirical data and the existing simulator, with all three checks in Section 7 passing.
 2. For every cell and β, a table of Δ_endo, Δ_exo, the catalog contribution, θ*, θ_F, and θ_PS with nonconvergence marked as appropriate. Include differences in loss units, percentages, intervals, and F_0.
 3. A descriptive examination of changes in the development set and listing dates across θ in the cell with the largest catalog contribution. Compute this after the grid is frozen and keep it outside the decision rule.
 4. A statement of which outcome in Section 9 applies: A, B, or C.
