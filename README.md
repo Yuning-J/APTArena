@@ -9,6 +9,8 @@ exploitation triggers delayed catalog listing. Two evaluations of a candidate ru
 fixed-response replay, which keeps the attacker's response to the status quo, and policy-specific
 evaluation, which lets the attacker respond to the rule itself.
 
+![A synthetic instance feeds the plan simulation and the attacker's response; their outputs give the two evaluations of a candidate rule, fixed-response replay and policy-specific evaluation. Specifications fixed before each run drive the runners, which evaluate the model and pass losses to the registered tests and the archived results.](docs/architecture.svg)
+
 ## Contents
 
 | Path | What it is |

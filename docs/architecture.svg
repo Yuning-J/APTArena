@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 632" width="880" height="632" role="img" aria-labelledby="title description">
+  <title id="title">Architecture of the patching game and its experiments</title>
+  <desc id="description">A synthetic instance feeds a plan simulation and the attacker's response. Their outputs give two evaluations of a candidate patching rule: fixed-response replay and policy-specific evaluation. Specifications fixed before each run drive runners, which evaluate the model and pass losses to registered tests and archived results.</desc>
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#898781"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0b0b0b; }
+      .section { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; fill: #898781; }
+      .heading { font-size: 14px; font-weight: 600; }
+      .body { font-size: 12px; fill: #52514e; }
+      .module { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #898781; }
+      .note { font-size: 11px; fill: #898781; }
+      .box { fill: #faf9f7; stroke: #d9d7d1; stroke-width: 1; }
+      .flow { stroke: #898781; stroke-width: 1.3; fill: none; marker-end: url(#arrowhead); }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="631" rx="12" fill="#ffffff" stroke="#e5e4e0"/>
+
+  <text class="section" x="28" y="40">THE MODEL</text>
+  <text class="module" x="112" y="40">signal_feedback/</text>
+
+  <rect class="box" x="28" y="58" width="256" height="150" rx="8"/>
+  <text class="heading" x="44" y="86">Synthetic instance</text>
+  <text class="body" x="44" y="108">Vulnerabilities with exposure,</text>
+  <text class="body" x="44" y="125">loss weight, publication score</text>
+  <text class="body" x="44" y="142">and development cost.</text>
+  <text class="module" x="44" y="194">instances.py</text>
+
+  <rect class="box" x="312" y="58" width="256" height="150" rx="8"/>
+  <text class="heading" x="328" y="86">Plan simulation</text>
+  <text class="body" x="328" y="108">For every development plan S</text>
+  <text class="body" x="328" y="125">under a patching rule π:</text>
+  <text class="body" x="328" y="142">development → exploitation →</text>
+  <text class="body" x="328" y="159">evidence → listing → repairs.</text>
+  <text class="module" x="328" y="180">plan_simulation.py</text>
+  <text class="module" x="328" y="194">development_schedule.py</text>
+
+  <rect class="box" x="596" y="58" width="256" height="150" rx="8"/>
+  <text class="heading" x="612" y="86">Attacker response</text>
+  <text class="body" x="612" y="108">Logit choice over plans S from</text>
+  <text class="body" x="612" y="125">the loss a plan causes under rule r</text>
+  <text class="body" x="612" y="142">minus its development cost;</text>
+  <text class="body" x="612" y="159">enumerated, or sampled when large.</text>
+  <text class="module" x="612" y="180">attacker_response.py</text>
+  <text class="module" x="612" y="194">plan_sampling.py</text>
+
+  <path class="flow" d="M 286 133 L 309 133"/>
+  <path class="flow" d="M 570 133 L 593 133"/>
+
+  <path class="flow" d="M 440 210 L 440 259"/>
+  <text class="note" x="449" y="239">loss of π on each plan</text>
+  <path class="flow" d="M 724 210 L 724 259"/>
+  <text class="note" x="733" y="239">plan probabilities</text>
+
+  <rect class="box" x="28" y="262" width="824" height="150" rx="8"/>
+  <text class="heading" x="44" y="290">Two evaluations of a candidate rule π</text>
+  <text class="body" x="44" y="309">J(π | r) is the expected loss of π when the attacker's plans follow the response to rule r.</text>
+
+  <rect x="44" y="322" width="388" height="56" rx="6" fill="#e8f7f1" stroke="#1baf7a"/>
+  <text class="heading" x="58" y="345" style="font-size: 13px">Fixed-response replay · J(π | π<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">)</tspan></text>
+  <text class="body" x="58" y="364">r = π<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">: plans follow the response to the status quo.</tspan></text>
+
+  <rect x="448" y="322" width="388" height="56" rx="6" fill="#efedfb" stroke="#6250d6"/>
+  <text class="heading" x="462" y="345" style="font-size: 13px">Policy-specific evaluation · J(π | π)</text>
+  <text class="body" x="462" y="364">r = π: plans follow the response to the rule itself.</text>
+
+  <text class="module" x="44" y="398">response_flip.py · adoption_belief.py · policy_evaluation.py · exploit_prediction_outcomes.py</text>
+
+  <text class="section" x="28" y="446">RUNNING AN EXPERIMENT</text>
+
+  <rect class="box" x="28" y="460" width="185" height="118" rx="8"/>
+  <text class="heading" x="42" y="486">Specifications</text>
+  <text class="body" x="42" y="507">Tests, decision rules and</text>
+  <text class="body" x="42" y="524">seeds, fixed before each</text>
+  <text class="body" x="42" y="541">evaluation run.</text>
+  <text class="module" x="42" y="566">docs/…/*_SPEC.md</text>
+
+  <rect class="box" x="241" y="460" width="185" height="118" rx="8"/>
+  <text class="heading" x="255" y="486">Runners</text>
+  <text class="body" x="255" y="507">Evaluate the model on the</text>
+  <text class="body" x="255" y="524">registered instances;</text>
+  <text class="body" x="255" y="541">checks gate every write.</text>
+  <text class="module" x="255" y="566">experiments/run_*.py</text>
+
+  <rect class="box" x="454" y="460" width="185" height="118" rx="8"/>
+  <text class="heading" x="468" y="486">Tests and verdicts</text>
+  <text class="body" x="468" y="507">Paired bootstrap and the</text>
+  <text class="body" x="468" y="524">registered decision rules.</text>
+  <text class="module" x="468" y="566">*_decision.py</text>
+
+  <rect class="box" x="667" y="460" width="185" height="118" rx="8"/>
+  <text class="heading" x="681" y="486">Results</text>
+  <text class="body" x="681" y="507">JSON summaries, SHA-256</text>
+  <text class="body" x="681" y="524">lists, result notes, figures.</text>
+  <text class="module" x="681" y="566">docs/…/results/</text>
+
+  <path class="flow" d="M 215 519 L 238 519"/>
+  <path class="flow" d="M 428 519 L 451 519"/>
+  <path class="flow" d="M 641 519 L 664 519"/>
+
+  <path class="flow" d="M 333.5 458 L 333.5 415"/>
+  <text class="note" x="342" y="440">evaluate the model</text>
+
+  <text class="note" x="28" y="606">Checks: correctness_checks.py, reference_trace.py (an independent period-by-period implementation) and tests/.</text>
+</svg>
