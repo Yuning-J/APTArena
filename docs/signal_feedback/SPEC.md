@@ -1,4 +1,4 @@
-# Public-signal feedback game, first-round specification v4
+# Public-signal feedback game: first-round protocol
 
 > English translation prepared after the freeze. The Chinese original is held in the private project archive.
 >
@@ -7,7 +7,7 @@
 > - **Original path** `docs/signal_feedback/SPEC.md`
 > - **SHA-256 of the original file bytes** `6081fb3572fad714e9df5ef3637618160a819e67878598fa61aa84118a22b756`
 
-**Status.** Version v4.3 was frozen before computation. The first round uses small synthetic instances without empirical calibration or language-model inference. A vulnerability in this model is a collection of abstract synthetic values. It has no corresponding CVE, real system, or exploitation technique. Section 13 records the revisions.
+**Status.** The first-round protocol was frozen before computation. The first round uses small synthetic instances without empirical calibration or language-model inference. A vulnerability in this model is a collection of abstract synthetic values. It has no corresponding CVE, real system, or exploitation technique. Section 13 records the revisions.
 
 ## 1. Research question
 
@@ -155,6 +155,9 @@ The protocol calls for publishing the criteria and grid to the remote repository
 
 ## 13. Revisions made before any grid results were produced
 
+<details>
+<summary>Protocol revision history</summary>
+
 ### v3 → v4
 
 1. Section 6 defines an exogenous calendar distribution for finite β. Version v3 specified a single frozen calendar, leaving the estimator ambiguous for a distributed status-quo response. The v4 calendar is drawn from the status-quo plan distribution and agrees with v3 at β = ∞. Section 7 check 3 now tests agreement of distributions.
@@ -189,3 +192,5 @@ Version v4.2 completed the full grid. Its unopened output was invalidated and fi
 1. Compute the difference before comparing with the tie tolerance. Adding the tolerance to the minimum first could round a candidate just outside the tolerance into a tie (Section 5).
 2. Require the same selected policy as well as Δ = 0 in the forced-response check (Section 7).
 3. Fail immediately on nonfinite values in check 3, which the previous maximum operation could silently ignore (Section 7).
+
+</details>

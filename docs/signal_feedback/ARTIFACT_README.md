@@ -35,13 +35,15 @@ From the bundle's root:
 
 ## Experiments
 
+Each specification records the freeze tag, commit, and checksum of the original protocol. The GitHub release version identifies the artifact bundle.
+
 | Manuscript | Specification | Runner | Summary | Instances (seeds) |
 | --- | --- | --- | --- | --- |
-| Model | `SPEC.md` (v4.3) | `experiments.run_signal_feedback_round_one` | `round_one_summary.json` | calibration 1000–1049, selection 2000–2049, evaluation 0–49 |
-| Policy selection | `SCORE_QUALITY_SPEC.md` (v5.1) | `experiments.run_signal_feedback_score_quality` | `score_quality_summary.json` | selection 31000–31199, evaluation 30000–30199 |
-| Rule choice across costs and score qualities | `POLICY_BOUNDARY_SPEC.md` (v6.1) | `experiments.run_signal_feedback_policy_boundary` | `policy_boundary_summary.json` | 40000–40399 |
-| Evidence-first versus score-first in replay and after adoption | `RESPONSE_FLIP_SPEC.md` (v7.1) | `experiments.run_signal_feedback_response_flip` | `response_flip_summary.json` | 42000–43599 |
-| Ranking by predicted exploitation probability | `EXPLOIT_PREDICTION_SPEC.md` (v8) | `experiments.run_signal_feedback_exploit_prediction` | `exploit_prediction_summary.json` | fit 62000–62399, evaluation 64000–65599 |
+| Model | [First-round protocol](SPEC.md) | `experiments.run_signal_feedback_round_one` | `round_one_summary.json` | calibration 1000–1049, selection 2000–2049, evaluation 0–49 |
+| Policy selection | [Score quality](SCORE_QUALITY_SPEC.md) | `experiments.run_signal_feedback_score_quality` | `score_quality_summary.json` | selection 31000–31199, evaluation 30000–30199 |
+| Rule choice across costs and score qualities | [Policy boundary](POLICY_BOUNDARY_SPEC.md) | `experiments.run_signal_feedback_policy_boundary` | `policy_boundary_summary.json` | 40000–40399 |
+| Evidence-first versus score-first in replay and after adoption | [Response-dependent ranking reversal](RESPONSE_FLIP_SPEC.md) | `experiments.run_signal_feedback_response_flip` | `response_flip_summary.json` | 42000–43599 |
+| Ranking by predicted exploitation probability | [Exploitation prediction](EXPLOIT_PREDICTION_SPEC.md) | `experiments.run_signal_feedback_exploit_prediction` | `exploit_prediction_summary.json` | fit 62000–62399, evaluation 64000–65599 |
 
 ### Reproduce the registered experiments
 
