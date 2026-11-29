@@ -120,14 +120,14 @@ def plot_prediction_quality(summary, output):
     concordances = concordance_rows(registered, cost_step)
     gains = gain_rows(registered, cost_step)
 
-    figure, (concordance_axis, gain_axis) = plt.subplots(1, 2, figsize=(7.16, 2.05), sharey=True)
+    figure, (concordance_axis, gain_axis) = plt.subplots(1, 2, figsize=(7.16, 2.3), sharey=True)
 
     draw_before_after(concordance_axis, concordances, BEFORE_COLOR, AFTER_COLOR, "{:.3f}")
     style_axis(concordance_axis, len(concordances))
     concordance_axis.set_xlim(0.50, 1.0)
     concordance_axis.set_yticks(range(len(concordances)))
     concordance_axis.set_yticklabels([row.label for row in concordances], fontsize=7.4, color=PRIMARY_INK)
-    concordance_axis.set_title("Predictor's pairwise concordance", fontsize=8.2, color=PRIMARY_INK, loc="left", pad=16)
+    concordance_axis.set_title("Predictor's pairwise concordance", fontsize=8.2, color=PRIMARY_INK, loc="left", pad=27)
     concordance_axis.set_xlabel("Concordance with exploitation probabilities", fontsize=7.4, color=SECONDARY_INK)
     concordance_handles = [
         plt.Line2D([], [], marker="o", markersize=MARKER_SIZE, color=BEFORE_COLOR, linestyle="none"),
@@ -135,15 +135,15 @@ def plot_prediction_quality(summary, output):
     ]
     concordance_axis.legend(
         concordance_handles, ["Response to score-first", "Response to the rule itself"],
-        loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=2, frameon=False, fontsize=6.8, handletextpad=0.2,
-        columnspacing=1.0, borderaxespad=0.1,
+        loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=1, frameon=False, fontsize=6.8, handletextpad=0.2,
+        labelspacing=0.25, borderaxespad=0.1,
     )
 
     gain_axis.axvline(0.0, color=AXIS_COLOR, linewidth=0.8, zorder=1)
     draw_before_after(gain_axis, gains, REPLAY_COLOR, POLICY_SPECIFIC_COLOR, "{:+.1f}")
     style_axis(gain_axis, len(gains))
-    gain_axis.set_xlim(-135, 245)
-    gain_axis.set_title("Rule's gain over score-first", fontsize=8.2, color=PRIMARY_INK, loc="left", pad=16)
+    gain_axis.set_xlim(-135, 265)
+    gain_axis.set_title("Rule's gain over score-first", fontsize=8.2, color=PRIMARY_INK, loc="left", pad=27)
     gain_axis.set_xlabel("Loss points (positive: the rule has lower loss)", fontsize=7.4, color=SECONDARY_INK)
     gain_handles = [
         plt.Line2D([], [], marker="o", markersize=MARKER_SIZE, color=REPLAY_COLOR, linestyle="none"),
@@ -151,11 +151,11 @@ def plot_prediction_quality(summary, output):
     ]
     gain_axis.legend(
         gain_handles, ["Fixed-response replay", "Policy-specific evaluation"],
-        loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=2, frameon=False, fontsize=6.8, handletextpad=0.2,
-        columnspacing=1.0, borderaxespad=0.1,
+        loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=1, frameon=False, fontsize=6.8, handletextpad=0.2,
+        labelspacing=0.25, borderaxespad=0.1,
     )
 
-    figure.subplots_adjust(left=0.20, right=0.985, bottom=0.21, top=0.76, wspace=0.08)
+    figure.subplots_adjust(left=0.20, right=0.985, bottom=0.19, top=0.7, wspace=0.2)
     figure.savefig(output, dpi=300, facecolor="white")
     plt.close(figure)
 

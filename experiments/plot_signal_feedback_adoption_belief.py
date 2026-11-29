@@ -63,8 +63,8 @@ def draw_curves(axis, cost_levels):
         axis.fill_between(shares, lower, upper, color=color, alpha=0.14, linewidth=0)
         axis.plot(shares, points, color=color, linewidth=1.8 if is_highlighted else 1.2, solid_capstyle="round")
         axis.annotate(
-            f"$\\kappa$ = {2 ** (level['cost_step'] / 4):.3g}", xy=(1.0, points[-1]), xytext=(4, 0),
-            textcoords="offset points", ha="left", va="center", fontsize=6.8, color=PRIMARY_INK,
+            f"$\\kappa$ = {2 ** (level['cost_step'] / 4):.3g}", xy=(1.0, upper[-1]), xytext=(-3, 2),
+            textcoords="offset points", ha="right", va="bottom", fontsize=6.8, color=PRIMARY_INK,
         )
         for sign_change in level["sign_changes"]["believed_shares_at_sign_changes"]:
             axis.plot([sign_change], [0.0], marker="o", markersize=5.5, color=color, markeredgecolor="white",
@@ -75,11 +75,17 @@ def draw_curves(axis, cost_levels):
             )
 
     axis.set_xlim(0.0, 1.0)
+    axis.set_ylim(-100.0, 108.0)
     axis.set_xticks([0.0, 0.25, 0.5, 0.75, 1.0])
-    axis.set_xticklabels(["0\n(replay)", "0.25", "0.5", "0.75", "1\n(policy-specific)"])
-    axis.set_xlabel("Adoption share the attacker believes", fontsize=7.4, color=SECONDARY_INK)
+    axis.set_xticklabels(["0", "0.25", "0.5", "0.75", "1"])
+    for share, endpoint_name, alignment in ((0.0, "replay", "left"), (1.0, "policy-specific", "right")):
+        axis.annotate(
+            endpoint_name, xy=(share, 0.0), xycoords=("data", "axes fraction"), xytext=(0, -15),
+            textcoords="offset points", ha=alignment, va="top", fontsize=6.8, color=SECONDARY_INK,
+        )
+    axis.set_xlabel("Adoption share the attacker believes", fontsize=7.4, color=SECONDARY_INK, labelpad=13)
     axis.set_ylabel("Evidence-first minus score-first loss\n(loss points)", fontsize=7.4, color=SECONDARY_INK)
-    axis.set_title("Loss gap along the believed adoption share", fontsize=8.2, color=PRIMARY_INK, loc="left", pad=5)
+    axis.set_title("Loss gap along the believed adoption share", fontsize=8.2, color=PRIMARY_INK, loc="left", pad=16)
     axis.grid(axis="y", color=GRID_COLOR, linewidth=0.6, zorder=0)
     style_axis(axis)
 
@@ -103,18 +109,19 @@ def draw_margins(axis, level):
     axis.set_yticks(row_positions)
     axis.set_yticklabels([row_label for _, row_label in MARGIN_ROWS], fontsize=7.2, color=PRIMARY_INK)
     axis.set_ylim(len(MARGIN_ROWS) - 0.45, -0.6)
-    axis.set_xlim(-112, 122)
+    axis.set_xlim(-128, 122)
     axis.set_xlabel("Change in the rule's loss (loss points)", fontsize=7.4, color=SECONDARY_INK)
     axis.set_title(
         f"Change in each rule's loss, $\\kappa$ = {2 ** (level['cost_step'] / 4):.3g}", fontsize=8.2, color=PRIMARY_INK,
-        loc="left", pad=5,
+        loc="left", pad=16,
     )
     axis.legend(
-        loc="lower right", frameon=False, fontsize=6.8, handlelength=1.2, borderaxespad=0.2,
+        loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=2, frameon=False, fontsize=6.8, handlelength=1.2,
+        columnspacing=1.2, borderaxespad=0.1,
     )
     axis.grid(axis="x", color=GRID_COLOR, linewidth=0.6, zorder=0)
-    axis.tick_params(axis="y", length=0)
     style_axis(axis)
+    axis.tick_params(axis="y", length=0)
     axis.spines["left"].set_visible(False)
 
 
@@ -126,10 +133,10 @@ def intermediate_level(cost_levels):
 
 
 def plot_adoption_belief(summary, output):
-    figure, (curve_axis, margin_axis) = plt.subplots(1, 2, figsize=(7.16, 2.75), gridspec_kw={"width_ratios": (1.0, 1.05)})
+    figure, (curve_axis, margin_axis) = plt.subplots(1, 2, figsize=(7.16, 2.9), gridspec_kw={"width_ratios": (1.0, 1.0)})
     draw_curves(curve_axis, summary["cost_levels"])
     draw_margins(margin_axis, intermediate_level(summary["cost_levels"]))
-    figure.subplots_adjust(left=0.085, right=0.99, bottom=0.215, top=0.9, wspace=0.52)
+    figure.subplots_adjust(left=0.105, right=0.985, bottom=0.2, top=0.85, wspace=0.6)
     figure.savefig(output, dpi=300, facecolor="white")
     plt.close(figure)
 
