@@ -56,6 +56,7 @@ Use a fresh output directory. This command runs all five rounds on the registere
 the registered runners' correctness checks and their scheduled variants. It needs no external
 archives or data. The output contains each round's arrays and summary, plus a `verification.json`
 that records the checks completed at each stage. Allow at least 2 GiB of disk space for the outputs.
+With 8 workers on an arm64 machine the recorded run took about 1 hour 42 minutes.
 
 The four bundled slices in `docs/signal_feedback/results/reproduction/` contain only the
 archived values checked by the successor rounds. The manifest records their shapes, SHA-256

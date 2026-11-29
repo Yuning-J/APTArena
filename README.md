@@ -43,7 +43,8 @@ From the repository root, run all five registered rounds and verify the archived
 
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m experiments.reproduce_signal_feedback_registered --output-directory ./registered-reproduction --workers 8
 
-The command needs only this checkout and the dependencies above. It validates small archived
+The command needs only this checkout and the dependencies above. With 8 workers on an arm64 machine the
+recorded run took about 1 hour 42 minutes; allow 2 GiB of disk space for its outputs. It validates small archived
 slices at every transition and compares the full summaries, with exact checks for policy
 choices and study decisions. The [artifact guide](docs/signal_feedback/ARTIFACT_README.md#reproduce-the-registered-experiments)
 describes the tolerances and output. The individual runners retain strict SHA-256 verification
